@@ -9,16 +9,16 @@
 
 | Показатель | Все файлы | Только сборка |
 |---|---:|---:|
-| Модули .v | 66 | 64 |
+| Модули .v | 67 | 65 |
 | Axiom | 390 | 376 |
 | Parameter | 306 | 292 |
-| Theorem/Lemma/Corollary | 454 | 441 |
+| Theorem/Lemma/Corollary | 464 | 451 |
 | Admitted | 0 | 0 |
 | Abort | 0 | 0 |
 
 Два legacy-модуля `src/Protocols/` (`ForcedReportDecision.v`, `FormalEthicsPrinciples.v`) лежат в дереве, но не входят в `_CoqProject` и не собираются. Их аксиомы входят в колонку «Все файлы» и не входят в «Только сборка».
 
-**Обновление 26.11.2026:** добавлены `src/Quantum/CloningPhase.v` (15 Lemma/Theorem) и `src/Quantum/CloningBridge.v` (5 Lemma/Theorem); 0 Axiom, 0 Parameter. Сборка 64 модуля, всего 66 `.v`, 454 утверждения (441 в сборке). `cloning_loses_phase_info` использует только стандартные аксиомы Reals; bridge дополнительно использует существующие аксиомы `Collapse` (`collapse_probability_sum`, `collapse_probability_nonneg`). Мост к `QState` — параметрический: `qstate_signature` принимает отображение `QState -> QualiaVector`, не утверждая его существование.
+**Обновление 26.11.2026:** добавлены `src/Quantum/CloningPhase.v` (15 Lemma/Theorem), `src/Quantum/CloningBridge.v` (5), `src/Ethics/ConsentRefinement.v` (7) и `Bridge_Next_consensus` (+3 в `CoqTLA_Bridge_Next.v`); 0 Axiom, 0 Parameter. Сборка 65 модулей, всего 67 `.v`, 464 утверждения (451 в сборке). TLA-мост больше не фиксирует `consensus=100`: `Bridge_Next_consensus` работает при фактическом `consensus_of_scores`, если состояние не в ABSTAIN-режиме (`70 <= c` или hard violation). `ConsentRefinement` — representation refinement с явными потерями (scope/proxy identity), не подмена `ValidConsent`.
 
 **Классическая логика:** используется в 6 модулях этики (`ShadowEthics_v3_Alignment`, `_ClinicalAudit`, `_MultiAgent`, `_Operator`, `_ProxyConsent`) и в legacy `FormalEthicsPrinciples.v`. Утверждение «все доказательства конструктивны» для текущего дерева неверно.
 
@@ -28,6 +28,7 @@
 |---|---|---:|---:|---:|---:|---:|---|
 | `src/Complexity/QualiaReducibility.v` | Core | 1 | 4 | 0 | 0 | 0 | да |
 | `src/Ethics/Consent.v` | Ethics | 0 | 0 | 11 | 0 | 0 | да |
+| `src/Ethics/ConsentRefinement.v` | Ethics | 0 | 0 | 7 | 0 | 0 | да |
 | `src/Ethics/ForcedReportDecision_v3.v` | Ethics | 9 | 13 | 8 | 0 | 0 | да |
 | `src/Ethics/GovernanceGraph.v` | Ethics | 0 | 0 | 18 | 0 | 0 | да |
 | `src/Ethics/IntentPreservation.v` | Ethics | 0 | 0 | 60 | 0 | 0 | да |
@@ -84,7 +85,7 @@
 | `tla-spec/CoqTLA_Bridge_Derived_Full.v` | Bridge | 0 | 0 | 0 | 0 | 0 | да |
 | `tla-spec/CoqTLA_Bridge_Extract.v` | Bridge | 0 | 0 | 8 | 0 | 0 | да |
 | `tla-spec/CoqTLA_Bridge_FRState.v` | Bridge | 0 | 0 | 7 | 0 | 0 | да |
-| `tla-spec/CoqTLA_Bridge_Next.v` | Bridge | 0 | 0 | 5 | 0 | 0 | да |
+| `tla-spec/CoqTLA_Bridge_Next.v` | Bridge | 0 | 0 | 8 | 0 | 0 | да |
 | `tla-spec/CoqTLA_Bridge_Protocol.v` | Bridge | 0 | 0 | 4 | 0 | 0 | да |
 | `tla-spec/CoqTLA_Derived.v` | Bridge | 0 | 0 | 1 | 0 | 0 | да |
 | `tla-spec/CoqTLA_Init.v` | Bridge | 0 | 0 | 0 | 0 | 0 | да |
@@ -129,12 +130,12 @@
 | `src/Ethics/Liveness.v` | liveness: контрпример + fairness | 0 | 6 |
 | `src/Ethics/TemporalRefinement.v` | трассы, step simulation, safety на каждом шаге (OB-19) | 0 | 9 |
 | `tla-spec/CoqTLA_Bridge_Derived.v` | `Bridge_Extract_derived` без однородностей | 0 | 2 |
-| `tla-spec/CoqTLA_Bridge_Next.v` | `Bridge_Next`, `Refinement` | 0 | 5 |
+| `tla-spec/CoqTLA_Bridge_Next.v` | `Bridge_Next`, `Refinement`, `Bridge_Next_consensus` | 0 | 8 |
 
 ## 6. Ограничения реестра
 
 - Подсчёт построчный: аксиомы внутри комментариев/строк не различаются; для текущего дерева это не влияет на итог.
 - Категоризация аксиом (физические/структурные/содержательные) из версии 2.0 не переаудирована; старые проценты не переносятся.
 - `Axiom` в этике — это bridge-постулаты (O1–O4, согласие, клинические предикаты), а не физические законы; смешивать их с ядром нельзя.
-- Bridge-модули не содержат аксиом: 13 модулей, 59 утверждений, 0 `Axiom`.
+- Bridge-модули не содержат аксиом: 13 модулей, 62 утверждения, 0 `Axiom`.
 

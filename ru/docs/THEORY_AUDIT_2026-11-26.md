@@ -4,7 +4,7 @@
 **Метод:** сборка Docker `coqorg/coq:8.18` (62/62), `Print Assumptions` для ключевых теорем, статический анализ аксиом/дублей, сверка TLA⁺/TLAPS и документов.
 **Статус:** аудит; код не изменялся. Временные audit-файлы удалены.
 
-> **Постскриптум 26.11:** добавлены `src/Quantum/CloningPhase.v` (0 Axiom/0 Parameter, 15 Lemma/Theorem) и `src/Quantum/CloningBridge.v` (5 Lemma/Theorem): `cloning_loses_phase_info`, corollary для `QualiaVector` (`qualia_vector_has_nontrivial_signature_copy`) и параметрический `qstate_signature` для `QState`. Сборка **64/64**, всего 66 `.v`; bridge использует только существующие аксиомы `Collapse`. Отображение `QState -> QualiaVector` не постулируется: оно передаётся параметром.
+> **Постскриптум 26.11:** добавлены `src/Quantum/CloningPhase.v` (15 Lemma/Theorem), `src/Quantum/CloningBridge.v` (5), `src/Ethics/ConsentRefinement.v` (7) и `Bridge_Next_consensus` (+3 в `CoqTLA_Bridge_Next.v`). Сборка **65/65**, всего 67 `.v`, **451** утверждение в сборке (464 всего); новых Axiom/Parameter нет. `ConsentRefinement` фиксирует потери: scope list → один `Scope`, proxy kind → `ProxySource`, proxy identity не хранится (в embedding `consent_proxy = None`); нормативный `ValidConsent` остаётся абстрактным. `Bridge_Next_consensus` снимает фиксацию `consensus=100`, но не закрывает step-level TLA (0/4) и требует условия отсутствия ABSTAIN-режима.
 
 ---
 
@@ -14,8 +14,8 @@
 |---|---|
 | **P0 — исправлено 26.11** | Две аксиомы были противоречивы: `GlobalParameters.min_profile_variation` и `AlgorithmicEntropy.irreversible_step`; из каждой выводился `False` (проверено `coqc`). Патч: первая удалена, вторая превращена в гипотезу; сборка 62/62. |
 | **P1 — структурно** | Три несвязанных кластера: core/R-теория, этика L2/L3, product/bridge (nat-граф). Нет теорем, связывающих core с product; мост соединяет product с product-абстракцией. |
-| **P1 — дубли** | Два `Consent`, 7 `QuarantineThreshold`, 4 `rho_max`, 5 `phi_crit`, 2 `AuditLog`; `GovernanceGraph` перекрывает имена core-констант другими типами/шкалами. |
-| **P1 — заявления** | `COQ_TLA_BRIDGE_PLAN` обещает «полный refinement / 5 гипотез», код имеет 2 гипотезы и фиксированный `consensus=100`; TLA step-level — 0/4. |
+| **P1 — дубли** | Два `Consent`, 7 `QuarantineThreshold`, 4 `rho_max`, 5 `phi_crit`, 2 `AuditLog`; `GovernanceGraph` перекрывает имена core-констант другими типами/шкалами. Два Consent связаны `ConsentRefinement` (representation, не `ValidConsent`). |
+| **P1 — заявления** | `COQ_TLA_BRIDGE_PLAN` обещает «полный refinement / 5 гипотез»; в коде 2 гипотезы. `Bridge_Next` исторически при `consensus=100`; добавлен `Bridge_Next_consensus` при фактическом consensus и условии отсутствия ABSTAIN-режима. TLA step-level — 0/4. |
 | **P2 — документы** | `AXIOM_REGISTRY` обновлён: 434/421, 390/376; `PROOF_AUDIT_2026-11` оставлен как исторический (48/61, 388, 1 Abort). |
 | **P2 — эмпирика** | `ru/EMPIRICAL/Article.md` прямо говорит: данные **не подтверждают** `δ_min(M)=ln2/M` и `T(ε)`; core-теоремы используют эту формулу. |
 | **P2 — гигиена** | Незакоммиченное изменение `SDTMicrofoundations.v` (замена локального `δ_min=1/1000` на глобальный `ln2/M`) собирается, но не зафиксировано; `cosmoai-formal/` — 38 `.v` вне сборки. |
@@ -138,7 +138,7 @@ PRODUCT/BRIDGE (nat): Consent.v, GovernanceGraph, IntentPreservation, SanctionGa
 **Следствия:**
 - «Теория» — это не один связанный корпус, а три параллельные формализации. Формулировки «доказано для системы» требуют явного указания кластера.
 - `Bridge_Extract_derived` доказывает equivalence `DerivedStateFrom ↔ GovernanceGraph.DerivedState`, но обе стороны — product-шкала `phi_max=10, phi_crit=3, phi_warning=6, QT=2, rho_max=3`; это не core-шкала `φ∈[0,1]`, `QT=ln2`, `rho_max=0.85`.
-- `Refinement`/`Bridge_Next` — не TLA-refinement и не связь core↔product; это утверждение о `Reachable_Full` при `consensus=100`.
+- `Refinement`/`Bridge_Next` — не полный TLA-refinement и не связь core↔product; это утверждение о `Reachable_Full` при `consensus=100`. `Bridge_Next_consensus` снимает фиксацию 100, но требует, чтобы состояние не было в ABSTAIN-режиме (`70 <= c` или hard violation), потому что TLA Combined не моделирует ABSTAIN.
 
 ---
 
