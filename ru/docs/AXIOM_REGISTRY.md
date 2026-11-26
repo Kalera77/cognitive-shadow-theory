@@ -12,13 +12,13 @@
 | Модули .v | 67 | 65 |
 | Axiom | 386 | 372 |
 | Parameter | 305 | 291 |
-| Theorem/Lemma/Corollary | 475 | 462 |
+| Theorem/Lemma/Corollary | 476 | 463 |
 | Admitted | 0 | 0 |
 | Abort | 0 | 0 |
 
 Два legacy-модуля `src/Protocols/` (`ForcedReportDecision.v`, `FormalEthicsPrinciples.v`) лежат в дереве, но не входят в `_CoqProject` и не собираются. Их аксиомы входят в колонку «Все файлы» и не входят в «Только сборка».
 
-**Обновление 26.11.2026:** добавлены `src/Quantum/CloningPhase.v` (15 Lemma/Theorem), `src/Quantum/CloningBridge.v` (5), `src/Ethics/ConsentRefinement.v` (10) и `Bridge_Next_consensus` (+3 в `CoqTLA_Bridge_Next.v`); 0 Axiom, 0 Parameter. Сборка 65 модулей, всего 67 `.v`, 475 утверждений (462 в сборке); Axiom 386/372, Parameter 305/291. TLA-мост больше не фиксирует `consensus=100`: `Bridge_Next_consensus` работает при фактическом `consensus_of_scores`, если состояние не в ABSTAIN-режиме (`70 <= c` или hard violation). `ConsentRefinement` — representation refinement; в нормативный `Consent` добавлен `consent_revoked_at`, `ValidConsent` теперь Definition (revocation/expiry/proxy), 4 прежние аксиомы согласованности стали леммами. Axiom -4, Parameter -1.
+**Обновление 26.11.2026:** добавлены `src/Quantum/CloningPhase.v` (15 Lemma/Theorem), `src/Quantum/CloningBridge.v` (5), `src/Ethics/ConsentRefinement.v` (10) и `Bridge_Next_consensus` (+3 в `CoqTLA_Bridge_Next.v`); 0 Axiom, 0 Parameter. Сборка 65 модулей, всего 67 `.v`, 476 утверждений (463 в сборке); Axiom 386/372, Parameter 305/291. TLA-мост больше не фиксирует `consensus=100`: `Bridge_Next_consensus` работает при фактическом `consensus_of_scores`, если состояние не в ABSTAIN-режиме (`70 <= c` или hard violation). `ConsentRefinement` — representation refinement; в нормативный `Consent` добавлен `consent_revoked_at`, `ValidConsent` теперь Definition (revocation/expiry/proxy), 4 прежние аксиомы согласованности стали леммами. Axiom -4, Parameter -1.
 
 **Классическая логика:** используется в 6 модулях этики (`ShadowEthics_v3_Alignment`, `_ClinicalAudit`, `_MultiAgent`, `_Operator`, `_ProxyConsent`) и в legacy `FormalEthicsPrinciples.v`. Утверждение «все доказательства конструктивны» для текущего дерева неверно.
 
@@ -28,7 +28,7 @@
 |---|---|---:|---:|---:|---:|---:|---|
 | `src/Complexity/QualiaReducibility.v` | Core | 1 | 4 | 0 | 0 | 0 | да |
 | `src/Ethics/Consent.v` | Ethics | 0 | 0 | 11 | 0 | 0 | да |
-| `src/Ethics/ConsentRefinement.v` | Ethics | 0 | 0 | 10 | 0 | 0 | да |
+| `src/Ethics/ConsentRefinement.v` | Ethics | 0 | 0 | 11 | 0 | 0 | да |
 | `src/Ethics/ForcedReportDecision_v3.v` | Ethics | 9 | 13 | 8 | 0 | 0 | да |
 | `src/Ethics/GovernanceGraph.v` | Ethics | 0 | 0 | 18 | 0 | 0 | да |
 | `src/Ethics/IntentPreservation.v` | Ethics | 0 | 0 | 60 | 0 | 0 | да |
