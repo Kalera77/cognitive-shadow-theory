@@ -10,15 +10,15 @@
 | Показатель | Все файлы | Только сборка |
 |---|---:|---:|
 | Модули .v | 67 | 65 |
-| Axiom | 390 | 376 |
-| Parameter | 306 | 292 |
-| Theorem/Lemma/Corollary | 467 | 454 |
+| Axiom | 386 | 372 |
+| Parameter | 305 | 291 |
+| Theorem/Lemma/Corollary | 473 | 460 |
 | Admitted | 0 | 0 |
 | Abort | 0 | 0 |
 
 Два legacy-модуля `src/Protocols/` (`ForcedReportDecision.v`, `FormalEthicsPrinciples.v`) лежат в дереве, но не входят в `_CoqProject` и не собираются. Их аксиомы входят в колонку «Все файлы» и не входят в «Только сборка».
 
-**Обновление 26.11.2026:** добавлены `src/Quantum/CloningPhase.v` (15 Lemma/Theorem), `src/Quantum/CloningBridge.v` (5), `src/Ethics/ConsentRefinement.v` (10) и `Bridge_Next_consensus` (+3 в `CoqTLA_Bridge_Next.v`); 0 Axiom, 0 Parameter. Сборка 65 модулей, всего 67 `.v`, 467 утверждений (454 в сборке). TLA-мост больше не фиксирует `consensus=100`: `Bridge_Next_consensus` работает при фактическом `consensus_of_scores`, если состояние не в ABSTAIN-режиме (`70 <= c` или hard violation). `ConsentRefinement` — representation refinement с явными потерями (scope/proxy identity); в нормативный `Consent` добавлен `consent_revoked_at`, embedding его сохраняет (`revocation_distinguishes_embedding`). `ValidConsent` остаётся `Parameter`; аксиомы «revoked ⇒ invalid» пока нет.
+**Обновление 26.11.2026:** добавлены `src/Quantum/CloningPhase.v` (15 Lemma/Theorem), `src/Quantum/CloningBridge.v` (5), `src/Ethics/ConsentRefinement.v` (10) и `Bridge_Next_consensus` (+3 в `CoqTLA_Bridge_Next.v`); 0 Axiom, 0 Parameter. Сборка 65 модулей, всего 67 `.v`, 473 утверждения (460 в сборке); Axiom 386/372, Parameter 305/291. TLA-мост больше не фиксирует `consensus=100`: `Bridge_Next_consensus` работает при фактическом `consensus_of_scores`, если состояние не в ABSTAIN-режиме (`70 <= c` или hard violation). `ConsentRefinement` — representation refinement; в нормативный `Consent` добавлен `consent_revoked_at`, `ValidConsent` теперь Definition (revocation/expiry/proxy), 4 прежние аксиомы согласованности стали леммами. Axiom -4, Parameter -1.
 
 **Классическая логика:** используется в 6 модулях этики (`ShadowEthics_v3_Alignment`, `_ClinicalAudit`, `_MultiAgent`, `_Operator`, `_ProxyConsent`) и в legacy `FormalEthicsPrinciples.v`. Утверждение «все доказательства конструктивны» для текущего дерева неверно.
 
@@ -37,7 +37,7 @@
 | `src/Ethics/ShadowEthics_v3_Alignment.v` | Ethics | 15 | 10 | 12 | 0 | 0 | да |
 | `src/Ethics/ShadowEthics_v3_Arbitration.v` | Ethics | 0 | 0 | 15 | 0 | 0 | да |
 | `src/Ethics/ShadowEthics_v3_ClinicalAudit.v` | Ethics | 6 | 3 | 12 | 0 | 0 | да |
-| `src/Ethics/ShadowEthics_v3_Foundations.v` | Ethics | 23 | 26 | 3 | 0 | 0 | да |
+| `src/Ethics/ShadowEthics_v3_Foundations.v` | Ethics | 19 | 25 | 9 | 0 | 0 | да |
 | `src/Ethics/ShadowEthics_v3_MultiAgent.v` | Ethics | 18 | 11 | 12 | 0 | 0 | да |
 | `src/Ethics/ShadowEthics_v3_Operator.v` | Ethics | 8 | 9 | 10 | 0 | 0 | да |
 | `src/Ethics/ShadowEthics_v3_ProxyConsent.v` | Ethics | 4 | 12 | 1 | 0 | 0 | да |
