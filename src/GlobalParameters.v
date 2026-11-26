@@ -142,30 +142,7 @@ Axiom H_min_pos : H_min > 0.
 Inductive Component : Set := Sens | Sem | Rel | Refl.
 
 (* =============================================================== *)
-(* Axiom of minimal profile variation for interfaces               *)
-(* (follows from quantum stochasticity and finite resolution)      *)
-(* =============================================================== *)
-Axiom min_profile_variation :
-  forall (alpha_comp beta_comp : Component -> R)
-         (C Sel : forall (A : Type) (t : nat), Component -> R)
-         (use intent noise : forall (A : Type) (t : nat), Component -> R),
-    (forall k, alpha_comp k > 0) ->
-    (forall k, beta_comp k > 0) ->
-    (forall (A : Type) (t : nat),
-        alpha_comp Sens * C A t Sens + alpha_comp Sem * C A t Sem +
-        alpha_comp Rel * C A t Rel + alpha_comp Refl * C A t Refl +
-        beta_comp Sens * Sel A t Sens + beta_comp Sem * Sel A t Sem +
-        beta_comp Rel * Sel A t Rel + beta_comp Refl * Sel A t Refl <= R_max) ->
-    forall (A : Type) (t : nat),
-    delta_min <=
-    alpha_comp Sens * Rabs (C A (S t) Sens - C A t Sens) +
-    alpha_comp Sem  * Rabs (C A (S t) Sem  - C A t Sem) +
-    alpha_comp Rel  * Rabs (C A (S t) Rel  - C A t Rel) +
-    alpha_comp Refl * Rabs (C A (S t) Refl - C A t Refl) +
-    beta_comp Sens * Rabs (Sel A (S t) Sens - Sel A t Sens) +
-    beta_comp Sem  * Rabs (Sel A (S t) Sem  - Sel A t Sem) +
-    beta_comp Rel  * Rabs (Sel A (S t) Rel  - Sel A t Rel) +
-    beta_comp Refl * Rabs (Sel A (S t) Refl - Sel A t Refl).
+(* P0 2026-11-26: inconsistent axiom min_profile_variation removed; canonical definition lives in cognitive-shadow-theorem. *)
 
 (* Helper tactic *)
 Ltac Rsimpl := repeat (rewrite Rplus_0_l || rewrite Rplus_0_r || rewrite Rmult_0_l || rewrite Rmult_0_r || rewrite Rmult_1_l || rewrite Rmult_1_r).

@@ -411,7 +411,10 @@ Qed.
 Parameter evolve : ShadowState -> nat -> ShadowState.
 Axiom entropy_nonneg : forall s, entropy s >= 0.
 Axiom evolve_base : forall s, evolve s 0 = s.
-Axiom irreversible_step :
+
+(* Irreversible step is a hypothesis, not a global axiom (P0 audit 26.11):
+   as a global axiom over arbitrary evolve/entropy it was refutable. *)
+Definition IrreversibleStep : Prop :=
   forall (s : ShadowState) (t : nat), (t > 0)%nat ->
     entropy (evolve s t) - entropy (evolve s (t-1)) >= delta_min.
 
@@ -421,15 +424,16 @@ Proof. intros n. rewrite Nat.sub_1_r. apply Nat.pred_succ. Qed.
 
 (* Theorem: linear lower bound on entropy growth *)
 Theorem entropy_linear_bound :
+  IrreversibleStep ->
   forall (s : ShadowState) (t : nat),
     entropy (evolve s t) >= entropy s + INR t * delta_min.
 Proof.
-  intros s t. generalize dependent s. induction t as [| t' IH]; intros s.
+  intros Hstep s t. generalize dependent s. induction t as [| t' IH]; intros s.
   - rewrite evolve_base, INR_0. ring_simplify. apply Rle_refl.
   - rewrite S_INR. ring_simplify.
     assert (H_pos : (S t' > 0)%nat) by apply Nat.lt_0_succ.
     assert (H_step : entropy (evolve s (S t')) - entropy (evolve s (S t' - 1)) >= delta_min).
-    { apply (irreversible_step s (S t') H_pos). }
+    { apply (Hstep s (S t') H_pos). }
     rewrite sub1_S in H_step.
     apply Rge_le in H_step.
     assert (H_sum : entropy (evolve s t') + delta_min <= entropy (evolve s (S t'))).
@@ -484,10 +488,11 @@ Qed.
 Theorem CognitiveHorizon :
   forall (s : ShadowState) (H_min : R),
     H_min > 0 ->
+    IrreversibleStep ->
     exists T : nat,
       forall t, (t >= T)%nat -> predictability s t H_min <= 0.51.
 Proof.
-  intros s H_min Hmin_pos.
+  intros s H_min Hmin_pos Hstep.
   set (H0 := entropy s).
   set (delta := delta_min).
   assert (H_delta_pos : delta > 0) by apply delta_min_pos.
@@ -510,7 +515,7 @@ Proof.
     intros t Ht.
     apply predictability_horizon_aux; auto.
     apply Rge_trans with (H0 + INR t * delta).
-    + apply entropy_linear_bound.
+    + apply (entropy_linear_bound Hstep).
     + apply Rle_ge.
       assert (H_ineq : (H_target - H0) / delta <= IZR T_raw).
       { destruct (archimed ((H_target - H0) / delta)) as [H_up_gt _].
@@ -545,7 +550,7 @@ Proof.
     intros t Ht.
     apply predictability_horizon_aux; auto.
     apply Rge_trans with (H0 + INR t * delta).
-    + apply entropy_linear_bound.
+    + apply (entropy_linear_bound Hstep).
     + apply Rle_ge.
       apply Rle_trans with H0.
       * apply Rlt_le, H_gt.

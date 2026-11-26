@@ -31,11 +31,12 @@ Section AlgorithmicEntropy.
   Axiom evolve_base  : forall s, evolve s 0 = s.
 
   (*
-     Irreversible step axiom: entropy increases by at least δ_min(M)
-     per tick. This follows from finite state resolution (M) and the
-     second law of thermodynamics.
+     Irreversible step is a HYPOTHESIS of the entropy theorem, not a global
+     axiom: as a global axiom over arbitrary [evolve]/[entropy] it was
+     refutable (constant entropy), hence inconsistent.  Keep the same
+     mathematical content, but make it explicit in the statement.
   *)
-  Axiom irreversible_step :
+  Definition IrreversibleStep : Prop :=
     forall (s : ShadowState) (t : nat), (t > 0)%nat ->
       entropy (evolve s t) - entropy (evolve s (t-1)) >= delta_min.
 
@@ -52,10 +53,11 @@ Section AlgorithmicEntropy.
      H(evolve s t) ≥ H(s) + t·δ_min(M).
   *)
   Theorem entropy_linear_bound :
+    IrreversibleStep ->
     forall (s : ShadowState) (t : nat),
       entropy (evolve s t) >= entropy s + INR t * delta_min.
   Proof.
-    intros s t. generalize dependent s.
+    intros Hstep s t. generalize dependent s.
     induction t as [| t' IH]; intros s.
     - (* t = 0 *)
       rewrite evolve_base, INR_0. ring_simplify. apply Rle_refl.
@@ -63,7 +65,7 @@ Section AlgorithmicEntropy.
       rewrite S_INR. ring_simplify.
       assert (H_pos : (S t' > 0)%nat) by apply Nat.lt_0_succ.
       assert (H_step : entropy (evolve s (S t')) - entropy (evolve s (S t' - 1)) >= delta_min).
-      { apply (irreversible_step s (S t') H_pos). }
+      { apply (Hstep s (S t') H_pos). }
       rewrite sub1_S in H_step.
       apply Rge_le in H_step.
       assert (H_sum : entropy (evolve s t') + delta_min <= entropy (evolve s (S t'))).

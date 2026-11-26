@@ -640,7 +640,7 @@ Definition enforcer_fail_closed
   sanction = NotDelivered -> signing_allowed = false.
 ```
 
-**Статус.** `Definition`, не `Theorem`. Код теперь выполняет требование: `SanctionGate` фиксирует `FAILED`/`BLOCKED`, `GuardedSigner` передаёт `sanction_ok` в `GuardVM.check`, отказ — до nonce. Оговорки: TTL 1 ч, in-memory, wiring обязателен.
+**Статус.** `Definition`, не `Theorem`. Код выполняет требование: `SanctionGate` фиксирует `FAILED`/`BLOCKED`, `GuardedSigner` передаёт `sanction_ok` в `GuardVM.check`, отказ — до nonce. C1–C4 сняты: `FAILED/BLOCKED` не истекают, `guard()` сериализует запись и подпись, Redis даёт cross-process, `build_runtime`/`gate_from_env` связывают AIA и Oracle. E261.
 
 ---
 
