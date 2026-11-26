@@ -10,7 +10,7 @@
 | Показатель | Все файлы | Только сборка |
 |---|---:|---:|
 | Модули .v | 67 | 65 |
-| Axiom | 386 | 372 |
+| Axiom | 385 | 371 |
 | Parameter | 305 | 291 |
 | Theorem/Lemma/Corollary | 477 | 464 |
 | Admitted | 0 | 0 |
@@ -40,7 +40,7 @@
 | `src/Ethics/ShadowEthics_v3_Foundations.v` | Ethics | 19 | 25 | 11 | 0 | 0 | да |
 | `src/Ethics/ShadowEthics_v3_MultiAgent.v` | Ethics | 18 | 11 | 12 | 0 | 0 | да |
 | `src/Ethics/ShadowEthics_v3_Operator.v` | Ethics | 8 | 9 | 10 | 0 | 0 | да |
-| `src/Ethics/ShadowEthics_v3_ProxyConsent.v` | Ethics | 4 | 12 | 1 | 0 | 0 | да |
+| `src/Ethics/ShadowEthics_v3_ProxyConsent.v` | Ethics | 3 | 12 | 1 | 0 | 0 | да |
 | `src/Ethics/ShadowEthics_v3_Relational.v` | Ethics | 10 | 5 | 11 | 0 | 0 | да |
 | `src/Ethics/TemporalRefinement.v` | Ethics | 0 | 0 | 13 | 0 | 0 | да |
 | `src/Expansion/A20_ICU_NoiseBound.v` | Dynamics | 9 | 6 | 5 | 0 | 0 | да |
