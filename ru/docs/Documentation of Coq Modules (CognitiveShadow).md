@@ -154,7 +154,7 @@ Bridge-модули: **0 `Axiom`**, 59 утверждений.
 | `Abort` | 0 |
 | `Axiom` (сборка) | 372 |
 | `Parameter` (сборка) | 291 |
-| `Theorem/Lemma/Corollary` (сборка) | 460 |
+| `Theorem/Lemma/Corollary` (сборка) | 462 |
 | Классическая логика | 6 модулей этики |
 | Сборка | `✅ All modules compiled successfully!` |
 
