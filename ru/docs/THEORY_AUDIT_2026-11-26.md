@@ -4,7 +4,7 @@
 **Метод:** сборка Docker `coqorg/coq:8.18` (62/62), `Print Assumptions` для ключевых теорем, статический анализ аксиом/дублей, сверка TLA⁺/TLAPS и документов.
 **Статус:** аудит; код не изменялся. Временные audit-файлы удалены.
 
-> **Постскриптум 26.11:** после аудита добавлен `src/Quantum/CloningPhase.v` (0 Axiom/0 Parameter, 15 Lemma/Theorem): `cloning_loses_phase_info` — копия с той же публичной сигнатурой меняет хотя бы одну амплитуду. Сборка **63/63**, всего 65 `.v`; `Print Assumptions` — только стандартные аксиомы Reals. Это отдельная модель, мост к core `QState` ещё не построен.
+> **Постскриптум 26.11:** добавлены `src/Quantum/CloningPhase.v` (0 Axiom/0 Parameter, 15 Lemma/Theorem) и `src/Quantum/CloningBridge.v` (4 Lemma/Theorem): `cloning_loses_phase_info` и его corollary для `QualiaVector` (`qualia_vector_has_nontrivial_signature_copy`). Сборка **64/64**, всего 66 `.v`; bridge использует только существующие аксиомы `Collapse`. Мост к `QState` (в отличие от `QualiaVector`) ещё не построен.
 
 ---
 
