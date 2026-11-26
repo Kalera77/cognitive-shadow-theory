@@ -4,7 +4,7 @@
 **Метод:** сборка Docker `coqorg/coq:8.18` (62/62), `Print Assumptions` для ключевых теорем, статический анализ аксиом/дублей, сверка TLA⁺/TLAPS и документов.
 **Статус:** аудит; код не изменялся. Временные audit-файлы удалены.
 
-> **Постскриптум 26.11:** добавлены `src/Quantum/CloningPhase.v` (15 Lemma/Theorem), `src/Quantum/CloningBridge.v` (5), `src/Ethics/ConsentRefinement.v` (8) и `Bridge_Next_consensus` (+3 в `CoqTLA_Bridge_Next.v`). Сборка **65/65**, всего 67 `.v`, **452** утверждения в сборке (465 всего); новых Axiom/Parameter нет. `ConsentRefinement` фиксирует потери: scope list → один `Scope`, proxy kind → `ProxySource`, proxy identity не хранится (в embedding `consent_proxy = None`); `revocation_not_representable` доказывает, что `revoked_at` нельзя отразить в нормативном record без расширения. `Bridge_Next_consensus` снимает фиксацию `consensus=100`, но не закрывает step-level TLA (0/4) и требует условия отсутствия ABSTAIN-режима.
+> **Постскриптум 26.11:** добавлены `src/Quantum/CloningPhase.v` (15 Lemma/Theorem), `src/Quantum/CloningBridge.v` (5), `src/Ethics/ConsentRefinement.v` (9) и `Bridge_Next_consensus` (+3 в `CoqTLA_Bridge_Next.v`). Сборка **65/65**, всего 67 `.v`, **453** утверждения в сборке (466 всего); новых Axiom/Parameter нет. `ConsentRefinement` фиксирует потери: scope list → один `Scope`, proxy kind → `ProxySource`, proxy identity не хранится (в embedding `consent_proxy = None`); `revocation_not_representable` доказывает, что `revoked_at` нельзя отразить в нормативном record без расширения. `Bridge_Next_consensus` снимает фиксацию `consensus=100`, но не закрывает step-level TLA (0/4) и требует условия отсутствия ABSTAIN-режима.
 
 ---
 
