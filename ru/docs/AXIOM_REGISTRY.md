@@ -12,13 +12,13 @@
 | Модули .v | 66 | 64 |
 | Axiom | 390 | 376 |
 | Parameter | 306 | 292 |
-| Theorem/Lemma/Corollary | 453 | 440 |
+| Theorem/Lemma/Corollary | 454 | 441 |
 | Admitted | 0 | 0 |
 | Abort | 0 | 0 |
 
 Два legacy-модуля `src/Protocols/` (`ForcedReportDecision.v`, `FormalEthicsPrinciples.v`) лежат в дереве, но не входят в `_CoqProject` и не собираются. Их аксиомы входят в колонку «Все файлы» и не входят в «Только сборка».
 
-**Обновление 26.11.2026:** добавлены `src/Quantum/CloningPhase.v` (15 Lemma/Theorem) и `src/Quantum/CloningBridge.v` (4 Lemma/Theorem); 0 Axiom, 0 Parameter. Сборка 64 модуля, всего 66 `.v`, 453 утверждения (440 в сборке). `cloning_loses_phase_info` использует только стандартные аксиомы Reals; bridge дополнительно использует существующие аксиомы `Collapse` (`collapse_probability_sum`, `collapse_probability_nonneg`).
+**Обновление 26.11.2026:** добавлены `src/Quantum/CloningPhase.v` (15 Lemma/Theorem) и `src/Quantum/CloningBridge.v` (5 Lemma/Theorem); 0 Axiom, 0 Parameter. Сборка 64 модуля, всего 66 `.v`, 454 утверждения (441 в сборке). `cloning_loses_phase_info` использует только стандартные аксиомы Reals; bridge дополнительно использует существующие аксиомы `Collapse` (`collapse_probability_sum`, `collapse_probability_nonneg`). Мост к `QState` — параметрический: `qstate_signature` принимает отображение `QState -> QualiaVector`, не утверждая его существование.
 
 **Классическая логика:** используется в 6 модулях этики (`ShadowEthics_v3_Alignment`, `_ClinicalAudit`, `_MultiAgent`, `_Operator`, `_ProxyConsent`) и в legacy `FormalEthicsPrinciples.v`. Утверждение «все доказательства конструктивны» для текущего дерева неверно.
 
@@ -77,7 +77,7 @@
 | `src/Quantum/QuantumQualiaMap.v` | Quantum | 8 | 4 | 2 | 0 | 0 | да |
 | `src/Quantum/QuantumState.v` | Quantum | 1 | 6 | 0 | 0 | 0 | да |
 | `src/Quantum/CloningPhase.v` | Quantum | 0 | 0 | 15 | 0 | 0 | да |
-| `src/Quantum/CloningBridge.v` | Quantum | 0 | 0 | 4 | 0 | 0 | да |
+| `src/Quantum/CloningBridge.v` | Quantum | 0 | 0 | 5 | 0 | 0 | да |
 | `src/Theorem11_FORCED_REPORT_Safety.v` | Core | 4 | 3 | 3 | 0 | 0 | да |
 | `tla-spec/CoqTLA_Bridge.v` | Bridge | 0 | 0 | 6 | 0 | 0 | да |
 | `tla-spec/CoqTLA_Bridge_Derived.v` | Bridge | 0 | 0 | 2 | 0 | 0 | да |
