@@ -9,14 +9,16 @@
 
 | Показатель | Все файлы | Только сборка |
 |---|---:|---:|
-| Модули .v | 64 | 62 |
+| Модули .v | 65 | 63 |
 | Axiom | 390 | 376 |
 | Parameter | 306 | 292 |
-| Theorem/Lemma/Corollary | 434 | 421 |
+| Theorem/Lemma/Corollary | 449 | 436 |
 | Admitted | 0 | 0 |
 | Abort | 0 | 0 |
 
 Два legacy-модуля `src/Protocols/` (`ForcedReportDecision.v`, `FormalEthicsPrinciples.v`) лежат в дереве, но не входят в `_CoqProject` и не собираются. Их аксиомы входят в колонку «Все файлы» и не входят в «Только сборка».
+
+**Обновление 26.11.2026:** добавлен `src/Quantum/CloningPhase.v` — 0 Axiom, 0 Parameter, 15 Theorem/Lemma; сборка 63 модуля, всего 65 `.v`. Теорема `cloning_loses_phase_info` использует только стандартные аксиомы Reals.
 
 **Классическая логика:** используется в 6 модулях этики (`ShadowEthics_v3_Alignment`, `_ClinicalAudit`, `_MultiAgent`, `_Operator`, `_ProxyConsent`) и в legacy `FormalEthicsPrinciples.v`. Утверждение «все доказательства конструктивны» для текущего дерева неверно.
 
@@ -74,6 +76,7 @@
 | `src/Quantum/QuantumErrorCorrection.v` | Quantum | 3 | 6 | 2 | 0 | 0 | да |
 | `src/Quantum/QuantumQualiaMap.v` | Quantum | 8 | 4 | 2 | 0 | 0 | да |
 | `src/Quantum/QuantumState.v` | Quantum | 1 | 6 | 0 | 0 | 0 | да |
+| `src/Quantum/CloningPhase.v` | Quantum | 0 | 0 | 15 | 0 | 0 | да |
 | `src/Theorem11_FORCED_REPORT_Safety.v` | Core | 4 | 3 | 3 | 0 | 0 | да |
 | `tla-spec/CoqTLA_Bridge.v` | Bridge | 0 | 0 | 6 | 0 | 0 | да |
 | `tla-spec/CoqTLA_Bridge_Derived.v` | Bridge | 0 | 0 | 2 | 0 | 0 | да |
