@@ -83,17 +83,6 @@ Section A29_Orchestrator_Stability.
      4. Сохранение ресурсного ограничения
      ======================================================================== *)
 
-  Axiom A29_resource_preservation : forall A t,
-    (alpha * C A t Sens + alpha * C A t Sem + alpha * C A t Rel + alpha * C A t Refl +
-     beta  * Sel A t Sens + beta  * Sel A t Sem + beta  * Sel A t Rel + beta  * Sel A t Refl <= R_max) ->
-    (alpha * C A (S t) Sens + alpha * C A (S t) Sem + alpha * C A (S t) Rel + alpha * C A (S t) Refl +
-     beta  * Sel A (S t) Sens + beta  * Sel A (S t) Sem + beta  * Sel A (S t) Rel + beta  * Sel A (S t) Refl <= R_max).
-
-  Axiom orchestrator_preserves_resource_weight : forall A t,
-    alpha * (compute_delta_C A t Sens + compute_delta_C A t Sem +
-             compute_delta_C A t Rel + compute_delta_C A t Refl) +
-    beta  * (compute_delta_Sel A t Sens + compute_delta_Sel A t Sem +
-             compute_delta_Sel A t Rel + compute_delta_Sel A t Refl) = 0.
 
   (* ========================================================================
      5. Вспомогательные леммы о границах приращений
@@ -265,6 +254,12 @@ Section A29_Orchestrator_Stability.
   (* ========================================================================
      7. Лемма о суммарной границе за один шаг
      ======================================================================== *)
+
+  (* Removed unused Axioms:
+     - A29_resource_preservation (never used);
+     - orchestrator_preserves_resource_weight: unfolding gives
+       LHS = - delta_max * total_weighted_gradient, so it is false
+       whenever the weighted gradient is non-zero.  It was unused. *)
 
   Lemma C_step_abs : forall A t C_opt k,
       (0 <= C_opt k <= 1) ->

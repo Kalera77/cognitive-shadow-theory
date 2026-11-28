@@ -28,7 +28,7 @@
 - **Theorem 10:** AUC ∈ (0.5, 1) for any consciousness classifier  
 
 **Formal verification / Формальная верификация:**
-- **Coq 8.18+ snapshot:** 43 modules, 0 `admit`, 0 `Abort`, **344 Axioms / 289 Parameters**; synced to canonical, not independently built here.
+- **Coq 8.18+ snapshot:** 43 modules, 0 `admit`, 0 `Abort`, **342 Axioms / 289 Parameters**; synced to canonical, not independently built here.
 - **TLA⁺ 2.19 (TLC):** one snapshot spec, 225,000 distinct states, depth 22; bounded check, not a proof for all specs (`tla-spec/`)
 - **3/4 SDT bridge theorems proven** (immiseration→P2, elite→P2, fiscal→P3); 1 bridge axiom (SG→P6) documented in `ru/EXTENSIONS/Microfoundations_for_SDT.md` §6.10
 
