@@ -1,4 +1,7 @@
 # Документация модулей Coq (CognitiveShadow) — версия 2026-11
+> **Сверка 2026-11-28.** Актуальный formal snapshot: **43 `.v`, 307 Axioms, 288 Parameters, 0 `Abort`**, 0 `admit`; независимая сборка в theory не запускалась. Цифры 65/421/371/291 ниже — исторические. Theorem 8 — model theorem; остаётся `A28_plasticity`.
+
+
 
 **Обновлено:** 24 ноября 2026 г.
 **Репозиторий:** приватный `cognitive-shadow-theorem` (доступ по запросу)
