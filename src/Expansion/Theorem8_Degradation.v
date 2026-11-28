@@ -363,7 +363,6 @@ Section Theorem8_Degradation.
     forall (A : Agent) (t0 t1 : Time),
       (t0 < t1)%nat ->
       normal_profile A t0 ->
-      (forall t, (t0 <= t < t1)%nat -> inputs_not_exceeding_norm A t Refl) ->
       let L := cumulative_load A t0 t1 in
       L > Delta_crit ->
       phi_refl A t1 <= phi_refl A t0 - eta_refl * (L - Delta_crit).
@@ -453,8 +452,7 @@ Section Theorem8_Degradation.
       phi_refl A t1 <=
       phi_refl A t0 +
       (C A t1 Refl - C A t0 Refl) +
-      (Sel A t1 Refl - Sel A t0 Refl) +
-      (I A t1 Refl - I A t0 Refl).
+      (Sel A t1 Refl - Sel A t0 Refl).
 
   (* Quantitative Theorem 8 under the linear upper-bound model; no A28. *)
   Theorem Theorem_8_degradation_quantitative_linear :
@@ -462,12 +460,11 @@ Section Theorem8_Degradation.
     forall (A : Agent) (t0 t1 : Time),
       (t0 < t1)%nat ->
       normal_profile A t0 ->
-      (forall t, (t0 <= t < t1)%nat -> inputs_not_exceeding_norm A t Refl) ->
       let L := cumulative_load A t0 t1 in
       L > Delta_crit ->
       phi_refl A t1 <= phi_refl A t0 - eta_refl * (L - Delta_crit).
   Proof.
-    intros Hlin A t0 t1 Hlt Hnorm Hinputs L Hgt.
+    intros Hlin A t0 t1 Hlt Hnorm L Hgt.
     assert (HnormC : C A t0 Refl = C_norm Refl) by apply Hnorm.
     assert (HnormS : Sel A t0 Refl = Sel_norm Refl) by apply Hnorm.
     destruct (A28_plasticity A t0 t1 Refl Hlt) as [_ Hstress].
@@ -481,49 +478,36 @@ Section Theorem8_Degradation.
     assert (HSdiff : Sel A t1 Refl - Sel A t0 Refl <=
                      - eta_refl * (cumulative_load A t0 t1 - Delta_crit)).
     { rewrite HnormS. lra. }
-    assert (HIdiff : I A t1 Refl - I A t0 Refl <= 0)
-      by (pose proof (I_refl_non_increasing A t0 t1 Hlt Hnorm Hinputs); lra).
     pose proof (Hlin A t0 t1) as Hphi.
     unfold L.
     lra.
   Qed.
 
-  (* Compatibility requirement: the linear upper-bound model plus the normal
-     value of phi_refl forces I to be non-decreasing between normal profiles. *)
-  Lemma linear_upper_normal_implies_I_le :
-    phi_refl_linear_upper ->
-    (forall (A : Agent) (t : Time), normal_profile A t -> phi_refl A t = phi_norm) ->
+  (* Compatibility check: on normal profiles the C/Sel deltas are zero, so the
+     linear model adds no spurious term and is consistent with phi_refl_norm_value. *)
+  Lemma linear_upper_normal_zero_delta :
     forall (A : Agent) (t0 t1 : Time),
       normal_profile A t0 ->
       normal_profile A t1 ->
-      I A t0 Refl <= I A t1 Refl.
+      (C A t1 Refl - C A t0 Refl) + (Sel A t1 Refl - Sel A t0 Refl) = 0.
   Proof.
-    intros Hlin Hnv A t0 t1 Hn0 Hn1.
-    pose proof (Hlin A t0 t1) as H.
-    rewrite (Hnv A t0 Hn0), (Hnv A t1 Hn1) in H.
+    intros A t0 t1 Hn0 Hn1.
     destruct Hn0 as [HC0 [HS0 _]].
     destruct Hn1 as [HC1 [HS1 _]].
-    rewrite (HC0 Refl), (HC1 Refl), (HS0 Refl), (HS1 Refl) in H.
-    lra.
+    rewrite (HC0 Refl), (HC1 Refl), (HS0 Refl), (HS1 Refl).
+    ring.
   Qed.
 
-  (* If I is non-increasing along the same normal path, the linear model
-     forces I to be constant there. *)
-  Lemma linear_upper_normal_I_eq :
+  Lemma linear_upper_normal_nonincrease :
     phi_refl_linear_upper ->
-    (forall (A : Agent) (t : Time), normal_profile A t -> phi_refl A t = phi_norm) ->
     forall (A : Agent) (t0 t1 : Time),
-      (t0 < t1)%nat ->
       normal_profile A t0 ->
       normal_profile A t1 ->
-      (forall t, (t0 <= t < t1)%nat -> inputs_not_exceeding_norm A t Refl) ->
-      I A t0 Refl = I A t1 Refl.
+      phi_refl A t1 <= phi_refl A t0.
   Proof.
-    intros Hlin Hnv A t0 t1 Hlt Hn0 Hn1 Hinputs.
-    assert (Hle : I A t0 Refl <= I A t1 Refl)
-      by (apply (linear_upper_normal_implies_I_le Hlin Hnv); auto).
-    assert (Hge : I A t1 Refl <= I A t0 Refl)
-      by (apply I_refl_non_increasing; auto).
+    intros Hlin A t0 t1 Hn0 Hn1.
+    pose proof (Hlin A t0 t1) as H.
+    pose proof (linear_upper_normal_zero_delta A t0 t1 Hn0 Hn1) as Hdelta.
     lra.
   Qed.
 
