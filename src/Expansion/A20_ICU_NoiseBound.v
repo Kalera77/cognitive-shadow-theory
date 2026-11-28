@@ -33,10 +33,6 @@ Section A20_ICU_NoiseBound.
 
   (* Три источника шума: калибровочный, физиологический, ICU *)
   Parameter sigma_cal_max sigma_phys_max sigma_ICU_max : R.
-  Axiom sigma_cal_max_ge_0 : sigma_cal_max >= 0.
-  Axiom sigma_phys_max_ge_0 : sigma_phys_max >= 0.
-  Axiom sigma_ICU_max_ge_0 : sigma_ICU_max >= 0.
-
   Parameter phi_of_interfaces : R -> R -> R -> R.
   (* ========================================================================
      2. Определение полной границы ошибки ε_φ
