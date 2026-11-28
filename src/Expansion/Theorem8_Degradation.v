@@ -368,6 +368,39 @@ Section Theorem8_Degradation.
       L > Delta_crit ->
       phi_refl A t1 <= phi_refl A t0 - eta_refl * (L - Delta_crit).
 
+  (* Theorem 8a: non-increase of phi_refl under critical cumulative load.
+     Derived from A28_plasticity and I_refl_non_increasing; no A28 circularity. *)
+  Theorem Theorem_8_degradation_nonincrease :
+    forall (A : Agent) (t0 t1 : Time),
+      (t0 < t1)%nat ->
+      normal_profile A t0 ->
+      (forall t, (t0 <= t < t1)%nat -> inputs_not_exceeding_norm A t Refl) ->
+      let L := cumulative_load A t0 t1 in
+      L >= Delta_crit ->
+      phi_refl A t1 <= phi_refl A t0.
+  Proof.
+    intros A t0 t1 Hlt Hnorm Hinputs L Hge.
+    assert (HnormC : C A t0 Refl = C_norm Refl) by apply Hnorm.
+    assert (HnormS : Sel A t0 Refl = Sel_norm Refl) by apply Hnorm.
+    destruct (A28_plasticity A t0 t1 Refl Hlt) as [_ Hstress].
+    destruct (Hstress Hge t1 (le_refl t1)) as [HC HS].
+    assert (HCle : C A t1 Refl <= C A t0 Refl).
+    { rewrite HnormC.
+      apply Rle_trans with (C_norm Refl - eta_refl * (L - Delta_crit)); [exact HC|].
+      assert (Hterm : 0 <= eta_refl * (L - Delta_crit))
+        by (apply Rmult_le_pos; [apply Rlt_le; exact eta_refl_pos | lra]).
+      lra. }
+    assert (HSle : Sel A t1 Refl <= Sel A t0 Refl).
+    { rewrite HnormS.
+      apply Rle_trans with (Sel_norm Refl - eta_refl * (L - Delta_crit)); [exact HS|].
+      assert (Hterm : 0 <= eta_refl * (L - Delta_crit))
+        by (apply Rmult_le_pos; [apply Rlt_le; exact eta_refl_pos | lra]).
+      lra. }
+    assert (HIle : I A t1 Refl <= I A t0 Refl)
+      by (apply I_refl_non_increasing; auto).
+    apply (phi_refl_monotonic A t1 t0); assumption.
+  Qed.
+
   (* Theorem 8: degradation of reflexive formalizability under accumulated load *)
   Theorem Theorem_8_degradation_under_A28 :
     A28_stress_degradation ->
