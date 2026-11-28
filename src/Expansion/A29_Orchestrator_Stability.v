@@ -266,13 +266,94 @@ Section A29_Orchestrator_Stability.
      7. Лемма о суммарной границе за один шаг
      ======================================================================== *)
 
- Axiom total_step_bound : forall A t C_opt Sel_opt,
+  Lemma C_step_abs : forall A t C_opt k,
+      (0 <= C_opt k <= 1) ->
+      Rabs (C A (S t) k - C_opt k) <=
+      Rabs (C A t k - C_opt k) + delta_max * (1 + (alpha + beta) / alpha).
+  Proof.
+    intros A t C_opt k Hk.
+    rewrite A29_C_evol.
+    apply Rle_trans with (Rabs (C A t k - C_opt k) + Rabs (compute_delta_C A t k)).
+    - apply Hc_aux. exact Hk.
+    - apply Rplus_le_compat_l. apply step_bound_C.
+  Qed.
+
+  Lemma Sel_step_abs : forall A t Sel_opt k,
+      (0 <= Sel_opt k <= 1) ->
+      Rabs (Sel A (S t) k - Sel_opt k) <=
+      Rabs (Sel A t k - Sel_opt k) + delta_max * (1 + (alpha + beta) / beta).
+  Proof.
+    intros A t Sel_opt k Hk.
+    rewrite A29_Sel_evol.
+    apply Rle_trans with (Rabs (Sel A t k - Sel_opt k) + Rabs (compute_delta_Sel A t k)).
+    - apply Hc_aux. exact Hk.
+    - apply Rplus_le_compat_l. apply step_bound_Sel.
+  Qed.
+
+  Lemma total_step_bound : forall A t C_opt Sel_opt,
     (forall k, 0 <= C_opt k <= 1) ->
     (forall k, 0 <= Sel_opt k <= 1) ->
     profile_distance_to_opt A (S t) C_opt Sel_opt <=
     profile_distance_to_opt A t C_opt Sel_opt +
     4 * (alpha + beta) * delta_max *
       (1 + (alpha + beta) / Rmin alpha beta).
+  Proof.
+    intros A t C_opt Sel_opt HC HS.
+    unfold profile_distance_to_opt.
+    pose proof (C_step_abs A t C_opt Sens (HC Sens)) as HC1.
+    pose proof (C_step_abs A t C_opt Sem (HC Sem)) as HC2.
+    pose proof (C_step_abs A t C_opt Rel (HC Rel)) as HC3.
+    pose proof (C_step_abs A t C_opt Refl (HC Refl)) as HC4.
+    pose proof (Sel_step_abs A t Sel_opt Sens (HS Sens)) as HS1.
+    pose proof (Sel_step_abs A t Sel_opt Sem (HS Sem)) as HS2.
+    pose proof (Sel_step_abs A t Sel_opt Rel (HS Rel)) as HS3.
+    pose proof (Sel_step_abs A t Sel_opt Refl (HS Refl)) as HS4.
+    set (CT := Rabs (C A t Sens - C_opt Sens) + Rabs (C A t Sem - C_opt Sem) +
+               Rabs (C A t Rel - C_opt Rel) + Rabs (C A t Refl - C_opt Refl)) in *.
+    set (ST := Rabs (Sel A t Sens - Sel_opt Sens) + Rabs (Sel A t Sem - Sel_opt Sem) +
+               Rabs (Sel A t Rel - Sel_opt Rel) + Rabs (Sel A t Refl - Sel_opt Refl)) in *.
+    set (dC := delta_max * (1 + (alpha + beta) / alpha)) in *.
+    set (dS := delta_max * (1 + (alpha + beta) / beta)) in *.
+    set (K := delta_max * (1 + (alpha + beta) / Rmin alpha beta)) in *.
+    assert (HCS : Rabs (C A (S t) Sens - C_opt Sens) + Rabs (C A (S t) Sem - C_opt Sem) +
+                  Rabs (C A (S t) Rel - C_opt Rel) + Rabs (C A (S t) Refl - C_opt Refl)
+                  <= CT + 4 * dC) by (unfold CT; lra).
+    assert (HSS : Rabs (Sel A (S t) Sens - Sel_opt Sens) + Rabs (Sel A (S t) Sem - Sel_opt Sem) +
+                  Rabs (Sel A (S t) Rel - Sel_opt Rel) + Rabs (Sel A (S t) Refl - Sel_opt Refl)
+                  <= ST + 4 * dS) by (unfold ST; lra).
+    assert (Hrpos : 0 < Rmin alpha beta) by (apply Rmin_pos; [apply alpha_pos | apply beta_pos]).
+    assert (Hra : Rmin alpha beta <= alpha) by apply Rmin_l.
+    assert (Hrb : Rmin alpha beta <= beta) by apply Rmin_r.
+    assert (Hdelta_nonneg : 0 <= delta_max) by (apply Rlt_le; exact delta_max_pos).
+    assert (Hab_nonneg : 0 <= alpha + beta) by (apply Rplus_le_le_0_compat; apply Rlt_le; [exact alpha_pos | exact beta_pos]).
+    assert (HdC : dC <= K).
+    { unfold dC, K. apply Rmult_le_compat_l; [exact Hdelta_nonneg|].
+      apply Rplus_le_compat_l. unfold Rdiv.
+      apply Rmult_le_compat_l; [exact Hab_nonneg|].
+      apply Rinv_le_contravar; [exact Hrpos | exact Hra]. }
+    assert (HdS : dS <= K).
+    { unfold dS, K. apply Rmult_le_compat_l; [exact Hdelta_nonneg|].
+      apply Rplus_le_compat_l. unfold Rdiv.
+      apply Rmult_le_compat_l; [exact Hab_nonneg|].
+      apply Rinv_le_contravar; [exact Hrpos | exact Hrb]. }
+    assert (Halpha_dC : alpha * dC <= alpha * K)
+      by (apply Rmult_le_compat_l; [apply Rlt_le; exact alpha_pos | exact HdC]).
+    assert (Hbeta_dS : beta * dS <= beta * K)
+      by (apply Rmult_le_compat_l; [apply Rlt_le; exact beta_pos | exact HdS]).
+    assert (Hmain : alpha * (CT + 4 * dC) + beta * (ST + 4 * dS) <=
+                    alpha * CT + beta * ST + 4 * (alpha + beta) * K) by lra.
+    apply Rle_trans with (alpha * (CT + 4 * dC) + beta * (ST + 4 * dS)).
+    - apply Rplus_le_compat.
+      + apply Rmult_le_compat_l; [apply Rlt_le; exact alpha_pos | exact HCS].
+      + apply Rmult_le_compat_l; [apply Rlt_le; exact beta_pos | exact HSS].
+    - replace (alpha * CT + beta * ST +
+                 4 * (alpha + beta) * delta_max *
+                   (1 + (alpha + beta) / Rmin alpha beta))
+        with (alpha * CT + beta * ST + 4 * (alpha + beta) * K)
+        by (unfold K; ring).
+      exact Hmain.
+  Qed.
+
   (* ========================================================================
      8. Основная теорема устойчивости оркестратора
      ======================================================================== *)
