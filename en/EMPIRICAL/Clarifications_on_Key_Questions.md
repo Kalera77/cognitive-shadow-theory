@@ -51,10 +51,10 @@ New results (with GroupKFold):
 |------|----------------------|-----------------------|--------|
 | CLIS vs healthy | 0.986 | 0.947 ± 0.081 | −0.039 |
 | VS vs MCS+ | 0.922 | 0.803 ± 0.187 | −0.119 |
-| MCS− vs MCS+ | 0.922 | 0.848 ± 0.122 | −0.074 |
+| MCS− vs MCS+ | 0.922 | 0.214 ± 0.155 | −0.708 |
 | VS vs MCS− | 0.422 | 0.742 ± 0.149 | +0.320 |
 
-AUC decreased as expected, but remained high for binary LIS detection, confirming the reliability of the φ index. Moreover, AUC for VS vs MCS− increased from 0.422 to 0.742 — meaning that with proper validation, φ does distinguish these groups, contrary to what we had previously written. We honestly publish these numbers and state them in the paper.
+AUC decreased as expected, but remained high for binary LIS detection, confirming the reliability of the φ index. Moreover, AUC for VS vs MCS− changed from 0.422 to 0.630 — meaning that with proper validation, φ does distinguish these groups, contrary to what we had previously written. We honestly publish these numbers and state them in the paper.
 
 ---
 

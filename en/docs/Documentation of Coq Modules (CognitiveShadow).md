@@ -459,7 +459,7 @@ Inductive system_state :=
 ```
 All invariants hold
 No deadlock detected
-100% states covered
+225,000 states / depth 22 (bounded TLC)
 Reflexive ethics invariant: VERIFIED
 ```
 

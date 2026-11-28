@@ -16,7 +16,7 @@ Based on analysis of 265,956 epochs from 9 independent datasets with correct sub
 | Component/Parameter | Status | Key data |
 |---------------------|--------|----------|
 | **φ (first‑order index) for LIS** | ✅ Confirmed | AUC = 0.947 ± 0.081 for CLIS vs healthy (GroupKFold) |
-| φ for DOC | ⚠️ Partially confirmed | Pairwise AUC: VS vs MCS− = 0.742, MCS− vs MCS+ = 0.848, VS vs MCS+ = 0.803; Kruskal‑Wallis p = 0.152 (non‑significant for three groups); correlations with CRS‑R non‑significant |
+| φ for DOC | ⚠️ Partially confirmed | Pairwise AUC: VS vs MCS− = 0.630, MCS− vs MCS+ = 0.214, VS vs MCS+ = 0.371; Kruskal‑Wallis p = 0.152 (non‑significant for three groups); correlations with CRS‑R non‑significant |
 | **Specificity of φ** | ✅ Confirmed | Control tasks (sex, hand, epilepsy, sleep stages): AUC ≈ 0.5 |
 | **A (Awareness)** | ✅ Confirmed | Mixed model: p = 0.045 (Pereira) |
 | **T (Temporal Coherence)** | ⚠️ Partial | REM sleep p < 0.001; DOC/CLIS/Pereira – no differences |

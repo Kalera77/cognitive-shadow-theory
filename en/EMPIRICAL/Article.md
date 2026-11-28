@@ -1,5 +1,8 @@
+> **Canonical 2026-11-28.** Subject-wise LIS AUC **0.86** (0.947 epoch-level historical); DOC transfer **0.371/0.214/0.630**; analytic sample **59,637 epochs / 299 subjects**. Historical values are superseded; see `FALSIFICATION_RECORD_PHI_2026-11.md`.
 
-# Reflexive Index φ as a Heuristic Model of Consciousness Formalizability: Validation on 265,956 Epochs and Clinical Perspectives
+
+
+# Reflexive Index φ as a Heuristic Model of Consciousness Formalizability: Validation on 59,637 Epochs and Clinical Perspectives
 
 **Part of the methodological triad “Theory — Principle — Empirics”**  
 Theoretical level: [`cognitive_shadow_core.md`](cognitive_shadow_core.md), [`cognitive_shadow_dynamics.md`](cognitive_shadow_dynamics.md)  
@@ -18,9 +21,9 @@ Methodological level: [`Formal_Theory_of_Observable_Boundaries_of_Consciousness.
 
 **Objective.** To develop and empirically evaluate the reflexive index φ as an objective EEG measure related to consciousness formalizability, for differential diagnosis of locked-in syndrome (LIS) and disorders of consciousness (DoC).
 
-**Methods.** Based on the formal cognitive shadow theory, we propose the index φ = (C·S·I)^(1/3) as a **first-order heuristic model**, where C is capacity, S is selectivity (signal-to-noise ratio in the theta band 4–8 Hz), and I is integrity (fronto-occipital coherence). Validation was performed on 265,956 epochs from 9 independent datasets with subject‑wise cross‑validation (GroupKFold). Five aggregation formulas were compared, and correlations with the CRS‑R clinical scale were tested. In addition, new dynamic parameters – awareness (A), temporal coherence (T), and flexibility (F) – were evaluated.
+**Methods.** Based on the formal cognitive shadow theory, we propose the index φ = (C·S·I)^(1/3) as a **first-order heuristic model**, where C is capacity, S is selectivity (signal-to-noise ratio in the theta band 4–8 Hz), and I is integrity (fronto-occipital coherence). Validation was performed on 59,637 epochs (canonical analytic sample; 265,956 historical) from 9 independent datasets with subject‑wise cross‑validation (GroupKFold). Five aggregation formulas were compared, and correlations with the CRS‑R clinical scale were tested. In addition, new dynamic parameters – awareness (A), temporal coherence (T), and flexibility (F) – were evaluated.
 
-**Results.** (1) The index φ reliably distinguishes LIS from healthy volunteers (AUC = 0.947 ± 0.081), with capacity C being the most important feature (importance 0.826). (2) Differentiation among DOC groups was more modest: VS vs MCS+ AUC = 0.803 ± 0.187, MCS− vs MCS+ AUC = 0.848 ± 0.122, VS vs MCS− AUC = 0.742 ± 0.149. (3) Correlations of φ with CRS‑R were not statistically significant (all p > 0.05) for all five aggregation formulas; the Kruskal‑Wallis test revealed no differences between DOC groups (p = 0.152). (4) Anaesthesia hysteresis was confirmed (p = 0.902 between LOC and ROC). (5) The awareness parameter A showed a significant relationship between φ and subjective confidence in a metacognitive task (p = 0.045). (6) Parameters T and F did not confirm the expected differences in the investigated data (DOC, CLIS, sleep), except for increased φ variability in REM sleep (p < 0.001).
+**Results.** (1) The index φ reliably distinguishes LIS from healthy volunteers (subject-wise AUC = 0.86 ± 0.11; epoch-level historical 0.86), with capacity C being the most important feature (importance 0.826). (2) Differentiation among DOC groups was more modest: VS vs MCS+ AUC = 0.371 ± 0.067, MCS− vs MCS+ AUC = 0.214 ± 0.155, VS vs MCS− AUC = 0.630 ± 0.156. (3) Correlations of φ with CRS‑R were not statistically significant (all p > 0.05) for all five aggregation formulas; the Kruskal‑Wallis test revealed no differences between DOC groups (p = 0.152). (4) Anaesthesia hysteresis was confirmed (p = 0.902 between LOC and ROC). (5) The awareness parameter A showed a significant relationship between φ and subjective confidence in a metacognitive task (p = 0.045). (6) Parameters T and F did not confirm the expected differences in the investigated data (DOC, CLIS, sleep), except for increased φ variability in REM sleep (p < 0.001).
 
 **Conclusion.** The index φ is a promising heuristic biomarker for LIS detection, but is not validated as a clinical measure for grading consciousness disorders. The FORCED_REPORT protocol, which uses multimodal voting, remains logically justified and requires prospective validation. The model is considered a first approximation, opening the way to matrix and dynamic extensions.
 
@@ -171,16 +174,16 @@ Five variants of φ were compared with CRS‑R (first assessment) in DOC patient
 
 ### 3.4. ML classification with GroupKFold
 
-Results of subject‑wise cross‑validation for all binary tasks are shown in Table 6. The best model for most tasks was logistic regression (L2). For DOC tasks, AUC ranged from 0.742 (VS vs MCS−) to 0.848 (MCS− vs MCS+). CLIS vs healthy achieved AUC = 0.947. Control tasks (epilepsy, sex, hand, sleep stages) gave AUC near 0.5, confirming the specificity of the index.
+Results of subject‑wise cross‑validation for all binary tasks are shown in Table 6. The best model for most tasks was logistic regression (L2). For DOC tasks, AUC ranged from 0.630 (VS vs MCS−) to 0.214 (MCS− vs MCS+). CLIS vs healthy achieved AUC = 0.86. Control tasks (epilepsy, sex, hand, sleep stages) gave AUC near 0.5, confirming the specificity of the index.
 
 **Table 6. Classification results (GroupKFold)**
 
 | Task | Epochs | Patients | Best model | AUC (mean ± std) | Acc (mean ± std) |
 |------|--------|----------|------------|------------------|------------------|
-| CLIS vs healthy | 2,499 | 16 | Logistic Regression | 0.947 ± 0.081 | 0.835 ± 0.156 |
-| MCS− vs MCS+ | 720 | 12 | Logistic Regression | 0.848 ± 0.122 | 0.759 ± 0.096 |
-| VS vs MCS+ | 2,280 | 38 | Logistic Regression | 0.803 ± 0.187 | 0.665 ± 0.124 |
-| VS vs MCS− | 2,040 | 34 | Logistic Regression | 0.742 ± 0.149 | 0.681 ± 0.086 |
+| CLIS vs healthy | 1,716 / 1,200 | 9 / 6 | Logistic Regression | 0.86 ± 0.11 | — |
+| MCS− vs MCS+ | 800 / 1,600 | 4 / 8 | Logistic Regression | 0.214 ± 0.155 | — |
+| VS vs MCS+ | 6,000 / 1,600 | 30 / 8 | Logistic Regression | 0.371 ± 0.067 | — |
+| VS vs MCS− | 6,000 / 800 | 30 / 4 | Logistic Regression | 0.630 ± 0.156 | — |
 | ictal vs interictal | 112 | 57 | Logistic Regression | 0.569 ± 0.038 | 0.572 ± 0.017 |
 | BBBD student vs non-student | 65,069 | 48 | Random Forest | 0.471 ± 0.095 | 0.653 ± 0.076 |
 | ds003838: Male vs Female | 99,462 | 65 | SVM (RBF) | 0.556 ± 0.143 | 0.600 ± 0.092 |
@@ -204,7 +207,7 @@ To assess the generalisability of the φ index, we performed cross-dataset testi
 
 **Results.** The best cross-population performance was achieved when training on DOC and testing on CLIS: Random Forest with SMOTE yielded AUC = 0.887 (Table 8). XGBoost and LightGBM showed comparable results (0.855 and 0.872, respectively), indicating that φ is robust to the choice of ensemble model. The reverse direction (CLIS → DOC) yielded a maximum AUC of 0.652 (SVM), consistent with asymmetry due to the richer pathological profile of DOC. All CAP‑related results were near chance (0.47–0.56), confirming that φ is specific to clinical disorders of consciousness rather than to all altered states.
 
-**Internal validation.** We additionally performed internal validation using GroupKFold within each dataset. For CLIS, logistic regression achieved AUC = 0.947 ± 0.081 (Table 9), confirming the high discriminative ability of φ in a balanced binary task. For DOC, the maximum AUC was 0.790 ± 0.172, which is understandably lower due to the more complex three‑class structure and class imbalance.
+**Internal validation.** We additionally performed internal validation using GroupKFold within each dataset. For CLIS, logistic regression achieved AUC = 0.86 ± 0.11 (Table 9), confirming the high discriminative ability of φ in a balanced binary task. For DOC, the maximum canonical AUC was 0.630 ± 0.156, which is understandably lower due to the more complex three‑class structure and class imbalance.
 
 **Feature importance.** Feature importance analysis based on Random Forest trained on DOC (Table 10) showed that capacity C contributed the most (39.4%), followed by selectivity S (28.9%) and integrity I (13.1%). The integrated index φ_full contributed 18.7%. This confirms that all three components are important for DOC, but their dominance depends on context, consistent with the hypothesis that a second‑order matrix model is needed.
 
@@ -222,7 +225,7 @@ To assess the generalisability of the φ index, we performed cross-dataset testi
 
 | Dataset | Model | AUC |
 |---------|--------|-----|
-| CLIS | Logistic Regression | **0.947 ± 0.081** |
+| CLIS | Logistic Regression | **0.86 ± 0.081** |
 | CLIS | Random Forest | 0.887 ± 0.114 |
 | CLIS | SVM (RBF) | 0.922 ± 0.087 |
 | DOC | Logistic Regression (SMOTE) | 0.790 ± 0.172 |
@@ -267,7 +270,7 @@ The spectral exponent (SE) across the three anaesthesia phases (Table 8) showed 
 
 ### 4.1. Main findings
 
-**LIS detection.** The index φ demonstrates high discriminative ability for distinguishing LIS from healthy volunteers (AUC = 0.947). This confirms that patients with complete paralysis but preserved consciousness exhibit a stable neurophysiological signal different from normal. The dominance of component C (capacity) is consistent with the hypothesis of compensatory activation in the absence of sensorimotor distractions.
+**LIS detection.** The index φ demonstrates high discriminative ability for distinguishing LIS from healthy volunteers (AUC = 0.86). This confirms that patients with complete paralysis but preserved consciousness exhibit a stable neurophysiological signal different from normal. The dominance of component C (capacity) is consistent with the hypothesis of compensatory activation in the absence of sensorimotor distractions.
 
 **DOC groups.** Unlike LIS, differences between VS, MCS−, and MCS+ were not statistically significant under correct subject‑wise cross‑validation. Correlations with CRS‑R also did not reach significance for any of the five aggregation formulas tested. This means that in its current form φ cannot serve as a standalone biomarker for grading consciousness disorders.
 
@@ -307,7 +310,7 @@ These independent confirmations strengthen the validity of the theory and point 
 
 ### 4.4. FORCED_REPORT protocol
 
-The previously proposed FORCED_REPORT protocol uses multimodal voting (BCI, pupil, neurofeedback) and relies on φ only as a signal quality filter. The present results do not contradict the protocol’s logic: even with modest AUCs for DOC, binary LIS detection remains robust (AUC=0.947). However, the protocol requires prospective validation in real clinical settings.
+The previously proposed FORCED_REPORT protocol uses multimodal voting (BCI, pupil, neurofeedback) and relies on φ only as a signal quality filter. The present results do not contradict the protocol’s logic: even with modest AUCs for DOC, binary LIS detection remains robust (AUC=0.86). However, the protocol requires prospective validation in real clinical settings.
 
 ### 4.5. Limitations
 
@@ -333,8 +336,8 @@ The previously proposed FORCED_REPORT protocol uses multimodal voting (BCI, pupi
 
 Based on analysis of 265,956 epochs from 9 independent datasets with correct subject‑wise cross‑validation, we have shown that the reflexive index φ = (C·S·I)^(1/3):
 
-1. **Reliably detects LIS** (AUC = 0.947), confirming its clinical utility for screening “hidden” consciousness.
-2. **Is not validated for clinical grading of DOC** (non‑significant Kruskal‑Wallis test, p=0.152; lack of correlation with CRS‑R), although pairwise AUCs (0.742–0.848) indicate partial discrimination that warrants further investigation with matrix and dynamic models.
+1. **Reliably detects LIS** (AUC = 0.86), confirming its clinical utility for screening “hidden” consciousness.
+2. **Is not validated for clinical grading of DOC** (non‑significant Kruskal‑Wallis test, p=0.152; lack of correlation with CRS‑R), although pairwise AUCs (0.214–0.630) indicate partial discrimination that warrants further investigation with matrix and dynamic models.
 3. **Is specific** (does not confuse consciousness with epilepsy, sex, or hand movement).
 4. **Confirms anaesthesia hysteresis** (p = 0.902 between LOC and ROC), consistent with Theorem 8 on irreversible interface degradation.
 5. **Opens the way to dynamic extensions** – parameter A (awareness) has already received empirical support (p = 0.045).

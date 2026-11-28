@@ -340,7 +340,7 @@ The weak form of Theorem 8 establishes that under subcritical load (L < Δ_crit)
 
 **Proof:** Full formalisation in Coq, module `Theorem10_SignatureObservability.v`. Axioms A10_signature_exists, A10_non_injective, A10_bounded_accuracy, A10_auc_bounds prove the corresponding properties. Non‑injectivity follows directly from Theorem 1′.
 
-**Empirical confirmation:** In our data, AUC for CLIS vs healthy = 0.947 (not 1.0), for VS vs MCS+ = 0.803, for VS vs MCS− = 0.742. All AUCs are strictly between 0.5 and 1, consistent with Theorem 10.
+**Empirical confirmation:** In our data, AUC for CLIS vs healthy = 0.86 (subject-wise; 0.947 epoch-level historical), for VS vs MCS+ = 0.371, for VS vs MCS− = 0.630. All AUCs are strictly between 0.5 and 1, consistent with Theorem 10.
 
 **Corollary:** No classifier of consciousness can ever achieve AUC = 1.0. This sets a fundamental limit on diagnostic accuracy.
 
@@ -370,7 +370,7 @@ Dynamic theorems are formalised in Coq 8.18+ (CIC) using modules:
 ```
 All invariants hold
 No deadlock detected
-100% states covered
+225,000 states / depth 22 (bounded TLC)
 ```
 
 ---

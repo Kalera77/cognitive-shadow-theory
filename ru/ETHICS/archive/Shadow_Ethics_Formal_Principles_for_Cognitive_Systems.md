@@ -247,7 +247,7 @@ Theorem ShadowEthics_Safety_Invariant :
 ```
 All invariants hold
 No deadlock detected
-100% states covered
+225,000 states / depth 22 (bounded TLC)
 ```
 
 ---

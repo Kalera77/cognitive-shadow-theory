@@ -259,7 +259,7 @@ All six principles and the arbitration procedure are formally verified in:
 ```
 All invariants hold
 No deadlock detected
-100% states covered
+225,000 states / depth 22 (bounded TLC)
 ```
 
 ---
