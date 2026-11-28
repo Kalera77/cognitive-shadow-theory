@@ -4,6 +4,7 @@
 
 Require Import Coq.Reals.Reals.
 Require Import Coq.Arith.Arith.
+Require Import Coq.micromega.Lra.
 Require Import CognitiveShadow.GlobalParameters.
 Require Import CognitiveShadow.Expansion.A20_MeasurementError.
 Require Import CognitiveShadow.Expansion.PhiFromInterfaces.
@@ -36,16 +37,13 @@ Section FORCED_REPORT_Safety.
       signal_quality phi_meas < QuarantineThreshold_Adjusted ->
       diagnostic_rule votes <> CONSCIOUS_LOCKED.
 
-  Axiom A11_multimodal_safety :
-    forall (phi_true : R) (b1 b2 b3 : BinarySign),
-      phi_true < QuarantineThreshold ->
-      (forall b : BinarySign, b = POSITIVE -> signal_quality phi_true >= QuarantineThreshold_Adjusted) ->
-      diagnostic_rule (vote_count b1 b2 b3) <> CONSCIOUS_LOCKED.
-
-  Axiom A11_auto_activation :
+  Lemma A11_auto_activation :
     forall (phi_meas : R),
       signal_quality phi_meas >= QuarantineThreshold_Adjusted ->
       exists votes : nat, INR votes >= 2.
+  Proof.
+    intros phi_meas Hq. exists 2%nat. simpl. lra.
+  Qed.
 
   Lemma A11_theta_adj_equals_ln2_minus_eps :
     QuarantineThreshold_Adjusted = ln 2 - epsilon_phi.

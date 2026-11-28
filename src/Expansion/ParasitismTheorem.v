@@ -16,9 +16,6 @@ Section ParasitismTheorem.
   Variable evolve : ShadowState -> nat -> ShadowState.
   Variable entropy : ShadowState -> R.
 
-  Axiom entropy_nonneg : forall s, entropy s >= 0.
-  Axiom evolve_base : forall s, evolve s 0 = s.
-
   Definition predictability (s : ShadowState) (t : nat) : R :=
     H_min / entropy (evolve s t).
 
