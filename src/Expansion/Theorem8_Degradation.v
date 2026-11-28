@@ -424,6 +424,28 @@ Section Theorem8_Degradation.
     - rewrite HnormS. lra.
   Qed.
 
+  (* Theorem 8c: strict decrease of every C/Sel component under
+     supercritical load. *)
+  Theorem Theorem_8_all_profiles_strict_decrease :
+    forall (A : Agent) (t0 t1 : Time),
+      (t0 < t1)%nat ->
+      normal_profile A t0 ->
+      let L := cumulative_load A t0 t1 in
+      L > Delta_crit ->
+      forall k, C A t1 k < C A t0 k /\ Sel A t1 k < Sel A t0 k.
+  Proof.
+    intros A t0 t1 Hlt Hnorm L Hgt k.
+    destruct Hnorm as [HC0 [HS0 _]].
+    destruct (A28_plasticity A t0 t1 k Hlt) as [_ Hstress].
+    assert (Hge : cumulative_load A t0 t1 >= Delta_crit) by (unfold L in Hgt; lra).
+    destruct (Hstress Hge t1 (le_refl t1)) as [HC HS].
+    assert (Hdrop : 0 < eta_refl * (cumulative_load A t0 t1 - Delta_crit))
+      by (apply Rmult_lt_0_compat; [exact eta_refl_pos | unfold L in Hgt; lra]).
+    split.
+    - rewrite (HC0 k). lra.
+    - rewrite (HS0 k). lra.
+  Qed.
+
   (* Theorem 8: degradation of reflexive formalizability under accumulated load *)
   Theorem Theorem_8_degradation_under_A28 :
     A28_stress_degradation ->
