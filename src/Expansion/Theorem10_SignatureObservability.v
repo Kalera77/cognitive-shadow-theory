@@ -62,22 +62,9 @@ Section SignatureObservability.
      ======================================================================== *)
   
   (** physical_dist неотрицательна *)
-  Axiom physical_dist_nonneg :
-    forall p1 p2 : PhysicalStates, physical_dist p1 p2 >= 0.
-  
   (** physical_dist симметрична *)
-  Axiom physical_dist_sym :
-    forall p1 p2 : PhysicalStates, physical_dist p1 p2 = physical_dist p2 p1.
-  
   (** physical_dist удовлетворяет неравенству треугольника *)
-  Axiom physical_dist_triangle :
-    forall p1 p2 p3 : PhysicalStates,
-      physical_dist p1 p3 <= physical_dist p1 p2 + physical_dist p2 p3.
-  
   (** physical_dist тождественна *)
-  Axiom physical_dist_id :
-    forall p : PhysicalStates, physical_dist p p = 0.
-
   (* ========================================================================
      3. Аксиомы отображения сигнатур
      ======================================================================== *)
