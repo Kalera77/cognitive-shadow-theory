@@ -488,6 +488,45 @@ Section Theorem8_Degradation.
     lra.
   Qed.
 
+  (* Compatibility requirement: the linear upper-bound model plus the normal
+     value of phi_refl forces I to be non-decreasing between normal profiles. *)
+  Lemma linear_upper_normal_implies_I_le :
+    phi_refl_linear_upper ->
+    (forall (A : Agent) (t : Time), normal_profile A t -> phi_refl A t = phi_norm) ->
+    forall (A : Agent) (t0 t1 : Time),
+      normal_profile A t0 ->
+      normal_profile A t1 ->
+      I A t0 Refl <= I A t1 Refl.
+  Proof.
+    intros Hlin Hnv A t0 t1 Hn0 Hn1.
+    pose proof (Hlin A t0 t1) as H.
+    rewrite (Hnv A t0 Hn0), (Hnv A t1 Hn1) in H.
+    destruct Hn0 as [HC0 [HS0 _]].
+    destruct Hn1 as [HC1 [HS1 _]].
+    rewrite (HC0 Refl), (HC1 Refl), (HS0 Refl), (HS1 Refl) in H.
+    lra.
+  Qed.
+
+  (* If I is non-increasing along the same normal path, the linear model
+     forces I to be constant there. *)
+  Lemma linear_upper_normal_I_eq :
+    phi_refl_linear_upper ->
+    (forall (A : Agent) (t : Time), normal_profile A t -> phi_refl A t = phi_norm) ->
+    forall (A : Agent) (t0 t1 : Time),
+      (t0 < t1)%nat ->
+      normal_profile A t0 ->
+      normal_profile A t1 ->
+      (forall t, (t0 <= t < t1)%nat -> inputs_not_exceeding_norm A t Refl) ->
+      I A t0 Refl = I A t1 Refl.
+  Proof.
+    intros Hlin Hnv A t0 t1 Hlt Hn0 Hn1 Hinputs.
+    assert (Hle : I A t0 Refl <= I A t1 Refl)
+      by (apply (linear_upper_normal_implies_I_le Hlin Hnv); auto).
+    assert (Hge : I A t1 Refl <= I A t0 Refl)
+      by (apply I_refl_non_increasing; auto).
+    lra.
+  Qed.
+
   (* Theorem 8: degradation of reflexive formalizability under accumulated load *)
   Theorem Theorem_8_degradation_under_A28 :
     A28_stress_degradation ->
