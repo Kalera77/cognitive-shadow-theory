@@ -562,6 +562,27 @@ Section Theorem8_Degradation.
     lra.
   Qed.
 
+  Lemma A28_nolet :
+    forall (A : Agent) (t0 t1 : Time),
+      (t0 < t1)%nat ->
+      normal_profile A t0 ->
+      cumulative_load A t0 t1 > Delta_crit ->
+      phi_refl A t1 <= phi_refl A t0 - eta_refl * (cumulative_load A t0 t1 - Delta_crit).
+  Proof.
+    intros A t0 t1 Hlt Hnorm Hcum.
+    unfold phi_refl, phi_refl_model.
+    apply (Theorem_8_degradation_model A t0 t1 Hlt Hnorm).
+    exact Hcum.
+  Qed.
+
+  Theorem A28_stress_degradation_holds : A28_stress_degradation.
+  Proof.
+    unfold A28_stress_degradation.
+    intros A t0 t1 Hlt Hnorm Hinputs.
+    cbn.
+    exact (A28_nolet A t0 t1 Hlt Hnorm Hinputs).
+  Qed.
+
   (* Theorem 8: degradation of reflexive formalizability under accumulated load *)
   Theorem Theorem_8_degradation_under_A28 :
     A28_stress_degradation ->
@@ -593,6 +614,19 @@ Section Theorem8_Degradation.
     - (* L > Delta_crit *)
       rewrite Rmax_right; [|lra].
       apply HA28; auto.
+  Qed.
+
+  Corollary Theorem_8_degradation :
+    forall (A : Agent) (t0 t1 : Time),
+      (t0 < t1)%nat ->
+      normal_profile A t0 ->
+      (forall t, (t0 <= t < t1)%nat -> inputs_not_exceeding_norm A t Refl) ->
+      let L := cumulative_load A t0 t1 in
+      phi_refl A t1 <= phi_refl A t0 - eta_refl * Rmax 0 (L - Delta_crit).
+  Proof.
+    intros A t0 t1 Hlt Hnorm Hinputs.
+    apply (Theorem_8_degradation_under_A28 A28_stress_degradation_holds
+             A t0 t1 Hlt Hnorm Hinputs).
   Qed.
 
   (* Metacognitive paradox *)
