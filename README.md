@@ -4,6 +4,7 @@
 > snapshot, not the canonical formal source and not a build. Canonical source:
 > the private `cognitive-shadow-theorem` repository. See
 > `src/READ_ONLY_SNAPSHOT.md`. Formal counts and claims below are historical.
+> **Public scope:** see [`PUBLIC_SCOPE.md`](PUBLIC_SCOPE.md) for the 35 `.v` / 3 `.tla` public subset and the private modules moved to `cognitive-shadow-theorem`.
 
 
 > The Cognitive Shadow Theory establishes **formal limits on the complete digitization of consciousness**.  
@@ -28,7 +29,7 @@
 - **Theorem 10:** AUC ∈ (0.5, 1) for any consciousness classifier  
 
 **Formal verification / Формальная верификация:**
-- **Coq 8.18+ snapshot:** 43 modules, 0 `admit`, 0 `Abort`, **307 Axioms / 288 Parameters**; synced to canonical, not independently built here.
+- **Coq 8.18+ snapshot:** 35 modules (public subset), 0 `admit`, 0 `Abort`, **261 Axioms / 251 Parameters**; full canonical 43/307/288 in private theorem; synced to canonical, not independently built here.
 - **TLA⁺ 2.19 (TLC):** one snapshot spec, 225,000 distinct states, depth 22; bounded check, not a proof for all specs (`tla-spec/`)
 - **3/4 SDT bridge theorems proven** (immiseration→P2, elite→P2, fiscal→P3); 1 bridge axiom (SG→P6) documented in `ru/EXTENSIONS/Microfoundations_for_SDT.md` §6.10
 

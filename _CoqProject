@@ -30,10 +30,7 @@ src/Expansion/InterfacesTheorem6.v
 src/Expansion/InterfacesTheorem7.v
 src/Expansion/Interfaces_Deadband.v
 src/Expansion/PhiFromInterfaces.v
-src/Expansion/A20_MeasurementError.v
-src/Expansion/A20_ICU_NoiseBound.v           
 src/Expansion/InterfacesMatrix.v             
-src/Expansion/A29_Orchestrator_Stability.v    
 src/Expansion/PhiHierarchy.v
 src/Expansion/ComputationalSynergy.v
 src/Expansion/QuarantineSynergyLimit.v
@@ -59,7 +56,6 @@ src/Expansion/CognitiveShadow_Complete.v
 # ============================================================
 # Уровень 6: Теорема 11 (зависит от протоколов)
 # ============================================================
-src/Theorem11_FORCED_REPORT_Safety.v          
 # ============================================================
 # Уровень 7: Этика v3 (порядок зависимостей!)
 # ============================================================
@@ -67,13 +63,9 @@ src/Ethics/ShadowEthics_v3_Foundations.v
 src/Ethics/ShadowEthics_v3_Relational.v
 src/Ethics/ShadowEthics_v3_Arbitration.v
 src/Ethics/ShadowEthics_v3_ProxyConsent.v
-src/Ethics/ShadowEthics_v3_Operator.v
 src/Ethics/ShadowEthics_v3_Alignment.v
 src/Ethics/ShadowEthics_v3_MultiAgent.v
-src/Ethics/ForcedReportDecision_v3.v
-src/Ethics/ShadowEthics_v3_ClinicalAudit.v
 # ============================================================
 # Уровень 8: Расширения 
 # ============================================================
 src/Extensions/ShadowEthicsInvariants.v
-src/Extensions/SDTMicrofoundations.v

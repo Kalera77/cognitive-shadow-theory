@@ -30,7 +30,7 @@
 - **Теорема 10:** AUC любого классификатора сознания ∈ (0.5, 1) — условно, при 5 A10 Axioms
 
 **Формальная верификация:**
-- **Coq 8.18+ snapshot:** 43 модуля, 0 `admit`, **0 `Abort`**; независимая сборка в theory не запускалась
+- **Coq 8.18+ snapshot:** 35 модулей (public subset), 0 `admit`, **0 `Abort`**; полный canonical 43/307/288 — в private theorem
 - **TLA⁺ 2.19 (TLC):** 225 000 различных состояний, глубина 22 — bounded check; C2/C3 в исходной форме false, C6 7-field refuted (`tla-spec/`)
 - **3 из 4 SDT-мостов доказаны** как теоремы (immiseration→P2, elite→P2, fiscal→P3); 1 мост-аксиома (SG→P6) документирован в `EXTENSIONS/Microfoundations_for_SDT.md` §6.10
 
@@ -56,12 +56,11 @@
   - `shadow_masks_genius_vanity_addiction.md`
   - `shadow_masks_dynamics_resources.md`
   - `shadow_masks_civilization.md`
-- `src/` — формальные доказательства Coq (43 модуля, 0 `admit`, 0 `Abort`; независимая сборка не запускалась)
+- `src/` — публичное ядро Coq (35 модулей, 0 `admit`, 0 `Abort`; независимая сборка не запускалась)
   - `src/Quantum/`, `src/Phenomenological/`, `src/Principles/`,
     `src/Complexity/`, `src/HigherHilbert/`, `src/Expansion/` — ядро теории
-  - `src/Ethics/` — этика v3 (9 модулей: Foundations, Relational, Arbitration,
-    ProxyConsent, Operator, Alignment, MultiAgent, ForcedReportDecision_v3, ClinicalAudit)
-  - `src/Extensions/` — `ShadowEthicsInvariants.v`, `SDTMicrofoundations.v`
+  - `src/Ethics/` — этика v3 (6 модулей: Foundations, Relational, Arbitration, ProxyConsent, Alignment, MultiAgent)
+  - `src/Extensions/` — `ShadowEthicsInvariants.v`
 - `tla-spec/` — TLA⁺ спецификации инвариантов Shadow Ethics
   - `ShadowEthicsInvariants.tla` — v2.0 (consent-aware, per-agent P6, CloneKind для P1)
   - `ShadowEthicsInvariants.cfg` — конфигурация TLC
@@ -76,7 +75,7 @@
 docker-compose run --rm coq
 # или локально:
 coq_makefile -f _CoqProject -o Makefile && make -j$(nproc)
-Ожидание: 43 модуля, 0 admit, 0 Abort; независимая сборка в theory не запускалась.
+Ожидание: 35 модулей, 0 admit, 0 Abort; независимая сборка в theory не запускалась.
 
 TLA⁺ (TLC):
 
@@ -139,6 +138,6 @@ bibtex
   month = {November},
   version = {3.2},
   url = {https://github.com/Kalera77/cognitive-shadow-theory},
-  note = {v3.2: 43 Coq modules (0 admit), TLA+ verified (225,000 states)}
+  note = {v3.2: 35 public Coq modules (0 admit); full canonical 43 in private theorem}
 }
 Лицензия: тексты и формальные доказательства — CC BY-NC 4.0; код — proprietary; коммерческое использование теории — только по лицензии.
