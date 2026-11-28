@@ -1,8 +1,8 @@
 # Документация модулей Coq (CognitiveShadow) — версия 2026-11
 
 **Обновлено:** 24 ноября 2026 г.
-**Репозиторий:** `D:\cognitive-shadow-theorem`
-**Сборка:** 62 модуля (49 `src` + 13 `tla-spec`), `Admitted`/`Abort` — 0.
+**Репозиторий:** приватный `cognitive-shadow-theorem` (доступ по запросу)
+**Сборка:** 62 модуля (49 `src` + 13 `tla-spec`), `Admitted` — 0; в этом snapshot остаётся 1 открытый `Abort` (canonical исправлен).
 **Логика:** ядро и динамика — конструктивные; 6 модулей этики используют `Coq.Logic.Classical_Prop`.
 **Легаси:** `src/Protocols/*` (2 файла) не входят в `_CoqProject`.
 
