@@ -22,8 +22,42 @@ Open Scope R_scope.
 (* ================================================================ *)
 (* Аксиома для clamp_01 (основное свойство)                        *)
 (* ================================================================ *)
-Axiom Hc_aux : forall x d y, 0 <= y <= 1 ->
+Lemma clamp_01_ge1 : forall x, 1 <= x -> clamp_01 x = 1.
+Proof.
+  intros x Hx. unfold clamp_01.
+  assert (Hmax : Rmax x 0 = x) by (apply Rmax_left; lra).
+  rewrite Hmax. apply Rmin_right; lra.
+Qed.
+
+Lemma clamp_01_closest : forall z y, 0 <= y <= 1 ->
+  Rabs (clamp_01 z - y) <= Rabs (z - y).
+Proof.
+  intros z y [Hy0 Hy1].
+  destruct (Rle_dec z 0) as [Hz0 | Hz0].
+  - rewrite clamp_01_nonpos by lra.
+    replace (0 - y) with (- y) by ring.
+    rewrite (Rabs_left1 (- y)) by lra.
+    rewrite (Rabs_left1 (z - y)) by lra.
+    lra.
+  - destruct (Rle_dec 1 z) as [Hz1 | Hz1].
+    + rewrite clamp_01_ge1 by lra.
+      rewrite (Rabs_right (1 - y)) by lra.
+      rewrite (Rabs_right (z - y)) by lra.
+      lra.
+    + assert (Hz01 : 0 <= z <= 1) by lra.
+      rewrite (proj2 (clamp_01_spec z) Hz01).
+      apply Rle_refl.
+Qed.
+
+Lemma Hc_aux : forall x d y, 0 <= y <= 1 ->
   Rabs (clamp_01 (x + d) - y) <= Rabs (x - y) + Rabs d.
+Proof.
+  intros x d y Hy.
+  apply Rle_trans with (Rabs ((x + d) - y)).
+  - apply clamp_01_closest. exact Hy.
+  - replace ((x + d) - y) with ((x - y) + d) by ring.
+    apply Rabs_triang.
+Qed.
 
 Section A29_Orchestrator_Stability.
 
@@ -40,7 +74,6 @@ Section A29_Orchestrator_Stability.
 
   Parameter delta_max : R.
   Axiom delta_max_pos : delta_max > 0.
-  Axiom delta_max_small : delta_max < Rmin alpha beta.
 
   (* ========================================================================
      2. Функции вычисления приращений
