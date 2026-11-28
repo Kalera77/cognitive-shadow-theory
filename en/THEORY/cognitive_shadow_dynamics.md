@@ -121,7 +121,7 @@ where `ΔDim = dim_shadow(merge(s₁, s₂)) - dim_shadow(s₁) - dim_shadow(s�
 **Remark on separating measurement noise and structural degradation.**  
 The drop in metacognitive accuracy under acute stress, documented in Reyes et al. (2020) and Silva et al. (2015), may partially be explained not by a true drop in `φ(refl)` but by increased measurement error related to autonomic lability. As shown in a recent methodological study by Raghav et al. (2026) on genetic analysis of the connectome, ignoring measurement error leads to systematic overestimation of the contribution of the unique environment. In our model, this corresponds to **unaccounted channel noise (`noise_k`)** creating an illusion of structural degradation.
 
-However, when cumulative load `L` exceeds the critical threshold `Δ_crit`, cortisol‑dependent mechanisms cause true degradation of the astrocytic‑glutamatergic interface: dendritic retraction, astrocyte apoptosis, and glutamate excitotoxicity. This gives direct biological justification for axiom A28_stress_degradation, which postulates that when `L > Δ_crit`, the value of `φ(refl)` drops by at least `η_refl·(L – Δ_crit)`. Thus, distinguishing measurement noise from true structural deficit has not only methodological but direct clinical significance.
+However, when cumulative load `L` exceeds the critical threshold `Δ_crit`, cortisol‑dependent mechanisms cause true degradation of the astrocytic‑glutamatergic interface: dendritic retraction, astrocyte apoptosis, and glutamate excitotoxicity. This gives direct biological justification for A28_stress_degradation (proved); A28_plasticity remains, which postulates that when `L > Δ_crit`, the value of `φ(refl)` drops by at least `η_refl·(L – Δ_crit)`. Thus, distinguishing measurement noise from true structural deficit has not only methodological but direct clinical significance.
 
 6. **Link to formalizability φ(k).** The degree of formalizability of component `k` is a function of interface parameters:
    ```
@@ -308,8 +308,8 @@ The quantity `δ_min(M) = (ln 2)/M` can be estimated through dimensionality anal
 
 **Statement.** Let agent `A` at `t0` be in the normal profile. Over `[t0, t1)` it experiences chronic imbalance with instantaneous deviation `ΔE(t)` at least `δ_min(M)/2` and affecting the reflexive component. Let `L = Σ ΔE(t)` be cumulative load.
 
-**Justification of axiom A28_stress_degradation.**  
-The weak form of Theorem 8 establishes that under subcritical load (L < Δ_crit), formalizability φ(refl) can recover, whereas under supercritical load, a permanent deficit remains. The second (strong) part of the theorem relies on axiom A28_stress_degradation, which postulates that when L > Δ_crit, the value of φ(refl) drops by at least η_refl·(L – Δ_crit). This axiom formalises a well‑documented neurobiological mechanism: chronic stress leads to glutamate excitotoxicity, dendritic retraction, and astrocyte apoptosis — processes that destroy the physical substrate of the interface between the cognitive shadow and formal representations. Adopting this axiom allows the proof of Theorem 8 to be completed without unjustified assumptions and makes it empirically testable: the linear dependence of the deficit on the excess load can be tested in longitudinal studies of metacognitive accuracy under controlled stress with cortisol measurement.
+**Justification of A28_plasticity (primitive); A28_stress_degradation is proved.**  
+The weak form of Theorem 8 establishes that under subcritical load (L < Δ_crit), formalizability φ(refl) can recover, whereas under supercritical load, a permanent deficit remains. The second (strong) part relies on A28_plasticity (primitive C/Sel dynamics); from it A28_stress_degradation is proved, giving that when L > Δ_crit, φ(refl) drops by at least η_refl·(L – Δ_crit). This model assumption formalises a well‑documented neurobiological mechanism: chronic stress leads to glutamate excitotoxicity, dendritic retraction, and astrocyte apoptosis — processes that destroy the physical substrate of the interface between the cognitive shadow and formal representations. Adopting A28_plasticity allows the proof of Theorem 8 to be completed without unjustified assumptions and makes it empirically testable: the linear dependence of the deficit on the excess load can be tested in longitudinal studies of metacognitive accuracy under controlled stress with cortisol measurement.
 
 1. **Reversible fatigue phase** (if `L < Δ_crit`):
    - `φ(refl, t1) ≤ φ(refl, t0)`.
@@ -323,7 +323,7 @@ The weak form of Theorem 8 establishes that under subcritical load (L < Δ_crit)
 
 **Empirical update (July 2026):** The MCS− < VS paradox (mean φ: MCS− = 0.154, VS = 0.168) persists but is not statistically significant under correct cross‑validation (Kruskal‑Wallis p = 0.152). This indicates that Theorem 8 requires testing on more sensitive dynamic parameters (R — Resilience), not static φ.
 
-**Proof.** Constructive in `Theorem8_Degradation.v`. Uses axioms A27, A28 and monotonicity/Lipschitz properties.
+**Proof.** Constructive in `Theorem8_Degradation.v`. Uses A27 and A28_plasticity and monotonicity/Lipschitz properties.
 
 ### 2.14 Theorem 9 (Recursive stability and metacognitive collapse)
 
@@ -353,7 +353,7 @@ Dynamic theorems are formalised in Coq 8.18+ (CIC) using modules:
 - `AlgorithmicEntropy.v` – derivation of `δ_min(M)` and linear entropy bound.
 - `ParasitismTheorem.v` – unconditional parasitism limit with parameter `M`.
 - `InterfacesTheorem6.v`, `InterfacesTheorem7.v` – axioms A27, A27.5 and Theorems 6–7.
-- `Theorem8_Degradation.v` – axiom A28 and full proof of Theorem 8.
+- `Theorem8_Degradation.v` – A28 proved; A28_plasticity primitive of Theorem 8.
 - `RecursiveStabilityTheorem.v` – Theorem 9 (weak and strong forms).
 - `CascadeMergeStability.v` – Theorem 5.
 - `Homotopy.v`, `QuantumErrorCorrection.v` – topology and QECC.

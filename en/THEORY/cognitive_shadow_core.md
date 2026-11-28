@@ -291,10 +291,10 @@ The Principle of Liberating Incomprehensibility is the ontological basis for all
 | 5   | Stability of cascade merging             | Restriction on associativity of merge             | CascadeMergeStability.v            | ✅ Proved |
 | 6   | On redistribution of interface resources | Dynamics of C, S, I under imbalance               | InterfacesTheorem6.v               | ✅ Proved |
 | 7   | On the limit of interface controllability| Minimum switching time for profiles               | InterfacesTheorem7.v               | ✅ Proved |
-| 8   | On degradation of φ(refl)                | Chronic imbalance → irreversible degradation      | Theorem8_Degradation.v             | ✅ Proved |
+| 8   | On degradation of φ(refl)                | Chronic imbalance → irreversible degradation      | Theorem8_Degradation.v             | ✅ Proved in C/Sel model; A28_plasticity primitive |
 | 9   | On recursive stability                   | When φ(refl) ≤ φ_crit, collapse ensues            | RecursiveStabilityTheorem.v        | ✅ Proved |
-| 10  | On the signature observability principle | Non‑injectivity of signatures, AUC ∈ (0.5, 1)     | Theorem10_SignatureObservability.v | ✅ Proved |
-| 11  | On the safety of FORCED_REPORT           | No false positives when protocol is followed      | ForcedReportDecision.v             | ✅ Proved |
+| 10  | On the signature observability principle | Non‑injectivity of signatures, AUC ∈ (0.5, 1)     | Theorem10_SignatureObservability.v | ⚠️ Conditional: 5 A10 Axioms |
+| 11  | On the safety of FORCED_REPORT           | No false positives when protocol is followed      | ForcedReportDecision.v             | ⚠️ Conditional: 1 A11 Axiom |
 
 ---
 
