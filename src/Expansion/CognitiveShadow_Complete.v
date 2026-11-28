@@ -85,17 +85,11 @@ Parameter ValidProof : Formula -> list nat -> Prop.
 
 (* Primitive recursive relation Proof(x,y) *)
 Parameter Proof_rel : nat -> nat -> Prop.
-Axiom Proof_rel_correct : forall f p,
-  ValidProof f p <-> Proof_rel (code_Proof p) (code_Formula f).
-
 (* Formal system FS *)
 Parameter FormalSystem : Type.
 Parameter FS : FormalSystem.
 Parameter contains_arithmetic : FormalSystem -> Prop.
 Parameter Provable : FormalSystem -> Formula -> Prop.
-
-Axiom Provable_sound : forall s f, Provable s f -> exists p, ValidProof f p.
-
 (* Gödel sentence *)
 Parameter GodelSentence : FormalSystem -> Formula.
 
@@ -122,10 +116,6 @@ Axiom A8_resource_bridge :
 
 (* Mapping from qualia to formulas and vice versa *)
 Parameter godel_qualia : FormalSystem -> Formula -> Qualia.
-Axiom godel_qualia_injective :
-  forall s G1 G2, godel_qualia s G1 = godel_qualia s G2 ->
-    Equiv (Provable s G1) (Provable s G2).
-
 (* Digitization class *)
 Class Digitization (A : Agent) (S_type : Type) := {
   encode : Qualia -> S_type;
@@ -137,7 +127,6 @@ Class Digitization (A : Agent) (S_type : Type) := {
 (* Composability of qualia *)
 Parameter qualia_pair : Qualia -> Qualia -> Qualia.
 Parameter qualia_fst : Qualia -> Qualia.
-Axiom A5_proj : forall q1 q2, qualia_fst (qualia_pair q1 q2) = q1.
 Axiom A5_pair_exists : forall A q1 q2,
   exists t, current_qualia A t = qualia_pair q1 q2.
 Axiom A5_decomp : forall A q1 q2,
@@ -345,9 +334,6 @@ Parameter shadow_merge : ShadowState -> ShadowState -> ShadowState.
 Parameter mutual_info : ShadowState -> ShadowState -> R.
 Parameter entropy : ShadowState -> R.
 Parameter H_min_const : R.
-Axiom H_min_const_pos : H_min_const > 0.
-Axiom A10_leak_bound : forall s1 s2, mutual_info s1 s2 <= entropy s1 - H_min_const.
-
 Inductive ConsensusOutcome := MERGE_ALLOWED | HALT_RESONANCE | HALT_SHADOW_COLLAPSE.
 
 Definition consensus_check (s1 s2 : ShadowState) : ConsensusOutcome :=
@@ -412,7 +398,6 @@ Qed.
 (* ------------------------------------------------------------------------ *)
 
 Parameter evolve : ShadowState -> nat -> ShadowState.
-Axiom entropy_nonneg : forall s, entropy s >= 0.
 Axiom evolve_base : forall s, evolve s 0 = s.
 
 (* Irreversible step is a hypothesis, not a global axiom (P0 audit 26.11):
