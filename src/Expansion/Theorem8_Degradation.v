@@ -511,6 +511,49 @@ Section Theorem8_Degradation.
     lra.
   Qed.
 
+  (* Explicit equality model: phi_refl is determined by C/Sel. *)
+  Definition phi_refl_model (A : Agent) (t : Time) : R :=
+    phi_norm - (C_norm Refl - C A t Refl) - (Sel_norm Refl - Sel A t Refl).
+
+  Lemma phi_refl_model_normal :
+    forall (A : Agent) (t : Time),
+      normal_profile A t -> phi_refl_model A t = phi_norm.
+  Proof.
+    intros A t Hn.
+    destruct Hn as [HC [HS _]].
+    unfold phi_refl_model.
+    rewrite (HC Refl), (HS Refl). ring.
+  Qed.
+
+  Theorem Theorem_8_degradation_model :
+    forall (A : Agent) (t0 t1 : Time),
+      (t0 < t1)%nat ->
+      normal_profile A t0 ->
+      let L := cumulative_load A t0 t1 in
+      L > Delta_crit ->
+      phi_refl_model A t1 <= phi_refl_model A t0 - eta_refl * (L - Delta_crit).
+  Proof.
+    intros A t0 t1 Hlt Hnorm L Hgt.
+    assert (HnormC : C A t0 Refl = C_norm Refl) by apply Hnorm.
+    assert (HnormS : Sel A t0 Refl = Sel_norm Refl) by apply Hnorm.
+    destruct (A28_plasticity A t0 t1 Refl Hlt) as [_ Hstress].
+    assert (Hge : cumulative_load A t0 t1 >= Delta_crit) by (unfold L in Hgt; lra).
+    destruct (Hstress Hge t1 (le_refl t1)) as [HC HS].
+    assert (Hdrop : 0 < eta_refl * (cumulative_load A t0 t1 - Delta_crit))
+      by (apply Rmult_lt_0_compat; [exact eta_refl_pos | unfold L in Hgt; lra]).
+    assert (HCdiff : C A t1 Refl - C A t0 Refl <=
+                     - eta_refl * (cumulative_load A t0 t1 - Delta_crit)).
+    { rewrite HnormC. lra. }
+    assert (HSdiff : Sel A t1 Refl - Sel A t0 Refl <=
+                     - eta_refl * (cumulative_load A t0 t1 - Delta_crit)).
+    { rewrite HnormS. lra. }
+    assert (Hphi_diff : phi_refl_model A t1 - phi_refl_model A t0 =
+      (C A t1 Refl - C A t0 Refl) + (Sel A t1 Refl - Sel A t0 Refl))
+      by (unfold phi_refl_model; ring).
+    unfold L.
+    lra.
+  Qed.
+
   (* Theorem 8: degradation of reflexive formalizability under accumulated load *)
   Theorem Theorem_8_degradation_under_A28 :
     A28_stress_degradation ->
