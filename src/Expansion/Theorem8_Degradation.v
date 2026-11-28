@@ -401,6 +401,29 @@ Section Theorem8_Degradation.
     apply (phi_refl_monotonic A t1 t0); assumption.
   Qed.
 
+  (* Theorem 8b: strict decrease of the reflexive profile C/Sel under
+     supercritical load, derived from A28_plasticity. *)
+  Theorem Theorem_8_profile_strict_decrease :
+    forall (A : Agent) (t0 t1 : Time),
+      (t0 < t1)%nat ->
+      normal_profile A t0 ->
+      let L := cumulative_load A t0 t1 in
+      L > Delta_crit ->
+      C A t1 Refl < C A t0 Refl /\ Sel A t1 Refl < Sel A t0 Refl.
+  Proof.
+    intros A t0 t1 Hlt Hnorm L Hgt.
+    assert (HnormC : C A t0 Refl = C_norm Refl) by apply Hnorm.
+    assert (HnormS : Sel A t0 Refl = Sel_norm Refl) by apply Hnorm.
+    destruct (A28_plasticity A t0 t1 Refl Hlt) as [_ Hstress].
+    assert (Hge : cumulative_load A t0 t1 >= Delta_crit) by (unfold L in Hgt; lra).
+    destruct (Hstress Hge t1 (le_refl t1)) as [HC HS].
+    assert (Hdrop : 0 < eta_refl * (cumulative_load A t0 t1 - Delta_crit))
+      by (apply Rmult_lt_0_compat; [exact eta_refl_pos | unfold L in Hgt; lra]).
+    split.
+    - rewrite HnormC. lra.
+    - rewrite HnormS. lra.
+  Qed.
+
   (* Theorem 8: degradation of reflexive formalizability under accumulated load *)
   Theorem Theorem_8_degradation_under_A28 :
     A28_stress_degradation ->
