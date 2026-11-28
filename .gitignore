@@ -1,0 +1,14 @@
+# large third-party / generated research data
+ru/EMPIRICAL/SDT_ENT/data_raw/
+ru/EMPIRICAL/SDT_ENT/data_processed/
+ru/EMPIRICAL/SDT_ENT/results/
+*.zip
+*.xlsx
+*.csv
+*.vo
+*.glob
+.tlacache/
+
+# local caches
+__pycache__/
+.pytest_cache/

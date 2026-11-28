@@ -1,5 +1,11 @@
 # Cognitive Shadow Theorem · Теорема Когнитивной Тени
 
+> **Public snapshot notice (2026-11-28).** This is a curated documentation
+> snapshot, not the canonical formal source and not a build. Canonical source:
+> the private `cognitive-shadow-theorem` repository. See
+> `src/READ_ONLY_SNAPSHOT.md`. Formal counts and claims below are historical.
+
+
 > The Cognitive Shadow Theory establishes **formal limits on the complete digitization of consciousness**.  
 > Теория когнитивной тени устанавливает **формальные пределы полной оцифровки сознания**.
 
@@ -17,13 +23,13 @@
 ## 🚀 Key Results / Ключевые результаты
 
 **Empirical / Эмпирика:**
-- **AUC = 0.947** (LIS vs healthy) · **AUC = 0.887** (cross‑population)  
+- **AUC = 0.947** (LIS vs healthy; original result); a subject-wise CV revision gives **0.86** — see `ru/EMPIRICAL/Article.md`  
 - Specificity confirmed / Специфичность подтверждена: AUC ≈ 0.5 for controls  
 - **Theorem 10:** AUC ∈ (0.5, 1) for any consciousness classifier  
 
 **Formal verification / Формальная верификация:**
-- **Coq 8.18+:** 43 modules, **0 `admit`, 0 errors** (`src/`)
-- **TLA⁺ 2.19 (TLC):** 225,000 distinct states verified, depth 22, **no violations, no deadlock** (`tla-spec/`)
+- **Coq 8.18+ snapshot:** 43 modules, 0 `admit`, **1 open `Abort`**; the canonical repo has fixed it. This tree is not built here.
+- **TLA⁺ 2.19 (TLC):** one snapshot spec, 225,000 distinct states, depth 22; bounded check, not a proof for all specs (`tla-spec/`)
 - **3/4 SDT bridge theorems proven** (immiseration→P2, elite→P2, fiscal→P3); 1 bridge axiom (SG→P6) documented in `ru/EXTENSIONS/Microfoundations_for_SDT.md` §6.10
 
 ---
