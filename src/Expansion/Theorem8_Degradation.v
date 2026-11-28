@@ -208,21 +208,29 @@ Section Theorem8_Degradation.
         let Sel_new := Sel_norm k - eta_refl * (L - Delta_crit) in
         (forall t, (t >= t1)%nat -> C A t k <= C_new /\ Sel A t k <= Sel_new)).
 
-  (* Reflexive formalizability *)
-  Parameter phi_refl : Agent -> Time -> R.
+  (* Reflexive formalizability: explicit C/Sel model. *)
+  Parameter phi_norm : R.
 
-  (* Monotonicity of phi_refl *)
-  Axiom phi_refl_monotonic :
+  Definition phi_refl (A : Agent) (t : Time) : R :=
+    phi_norm - (C_norm Refl - C A t Refl) - (Sel_norm Refl - Sel A t Refl).
+
+  Lemma phi_refl_monotonic :
     forall A t1 t2,
       C A t1 Refl <= C A t2 Refl ->
       Sel A t1 Refl <= Sel A t2 Refl ->
       I A t1 Refl <= I A t2 Refl ->
       phi_refl A t1 <= phi_refl A t2.
+  Proof.
+    intros A t1 t2 HC HS HI. unfold phi_refl. lra.
+  Qed.
 
-  (* Lipschitz property of phi_refl *)
-  Parameter phi_norm : R.
-  Axiom phi_refl_norm_value :
+  Lemma phi_refl_norm_value :
     forall A t, normal_profile A t -> phi_refl A t = phi_norm.
+  Proof.
+    intros A t Hn.
+    destruct Hn as [HC [HS _]].
+    unfold phi_refl. rewrite (HC Refl), (HS Refl). ring.
+  Qed.
 
   (* Input signals do not exceed normal values *)
   Definition inputs_not_exceeding_norm (A : Agent) (t : Time) (k : Component) : Prop :=
