@@ -4,7 +4,7 @@
 **Affiliation:** Independent Researcher (ORCID: 0009-0003-0610-5137)
 **Contact:** kalera77@gmail.com
 **Date:** September 2026
-**Patent Application:** No. 2026124758 (filed August 12, 2026)
+**Patent Application:** number and date not published (private)
 **Repository:** [github.com/Kalera77/cognitive-shadow-theory](https://github.com/Kalera77/cognitive-shadow-theory)
 
 ---
@@ -611,7 +611,7 @@ The author thanks the open-source repository community and researchers whose wor
 
 ## Conflict of Interest
 
-The author is the author of patent application No. 2026124758, describing the predictive formula $T$ and its application to monitoring and predicting degradation of complex systems, including AI agents. The patent application was filed on August 12, 2026.
+The author is the author of a patent application describing the predictive formula $T$ and its application to monitoring and predicting degradation of complex systems. Number and date are not published.
 
 ## Funding
 
@@ -624,13 +624,11 @@ The research was performed with personal support from the author. No funding fro
 - Formal proofs in Coq 8.18+ and TLA⁺ specifications: available at [github.com/Kalera77/cognitive-shadow-theory](https://github.com/Kalera77/cognitive-shadow-theory) under MIT license.
 - Public datasets used in experiments: CIC-Bell-DNS-EXF-2021, CIFAR-10, UNSW-NB15, CIC-MalMem-2022, Atomic Red Team, and RAGEN-2.
 - Experimental results (JSON logs, CSV metrics): available upon request for academic verification.
-- Patent application No. 2026124758 (filed August 12, 2026): publicly available through Rospatent.
+- Patent formula: private; number and date are not published.
 
-**Protected components (trade secret):**
+**Closed components.**
 
-- Industrial implementation code (Python, Rust): proprietary, provided under licensing agreements.
-- Optimization algorithms and architectural details: protected as commercially confidential information.
-- Integration modules (SIEM, agent frameworks): provided only to licensed clients.
+- Industrial implementation details are not part of the public theory; access is under a private agreement.
 
 This dual model ensures scientific reproducibility at the theoretical level while protecting the commercial value of the engineering implementation. Researchers can verify the mathematical foundations and reproduce experiments on public datasets, while the production-ready implementation remains a competitive advantage.
 
@@ -676,7 +674,7 @@ This dual model ensures scientific reproducibility at the theoretical level whil
 
 Full formal verification reports are available in the public repository.
 
-**Coq validation.** Twenty-seven modules, all theorems proven constructively without using `Classical`, `LEM`, or `admit` axioms. Key verified results: Theorem 3.9 (Parasitism Limit), Theorem 4 (Cognitive Horizon), Theorem 10 (Signature Observability Principle), formal ethical invariants, and soundness of the decision rule.
+**Coq validation.** 43 modules, 307 Axioms / 288 Parameters, 0 `Abort`/`admit`; Theorem 10 is conditional (5 A10 Axioms), Theorem 3.9 covers primitive parasitism only. Key verified results: Theorem 3.9 (Parasitism Limit), Theorem 4 (Cognitive Horizon), Theorem 10 (Signature Observability Principle), formal ethical invariants, and soundness of the decision rule.
 
 **TLA⁺ model checking.** Five models, all invariants satisfied, no deadlocks, 100% state coverage. Key verified properties: absence of deadlocks, absence of starvation, satisfaction of all ethical invariants. The five-layer architecture (event capture → semantic compression → entropy engine → detection → reversible isolation) was formally verified in TLA⁺.
 

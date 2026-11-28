@@ -34,7 +34,7 @@ The Cognitive Shadow Theory establishes **formal limits on the complete digitiza
 
 ### 1. Scientific Use (free, no NDA)
 - All theoretical documentation, empirics, ethics, formal Coq proofs, TLA⁺
-- License: CC BY-NC 4.0 (texts) + MIT (code)
+- License: CC BY-NC 4.0 (texts); code is closed/proprietary; commercial use of theory requires a license
 - Mandatory citation
 
 ### 2. Non‑Commercial Research (free, with NDA)
@@ -77,4 +77,4 @@ We invite neuroscientists, clinicians, mathematicians, philosophers, engineers, 
   url = {https://github.com/Kalera77/cognitive-shadow-theory}
 }
 
-License: texts — CC BY-NC 4.0; formal proofs — MIT.
+License: texts and formal proofs — CC BY-NC 4.0; code — proprietary; commercial use of theory requires a license.

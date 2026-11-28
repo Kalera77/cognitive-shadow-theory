@@ -1,10 +1,11 @@
 
 # `ShadowEthics_v3_Specification.md`
 
-**Статус:** Прозаическое зеркало Coq-модулей v3.0. Один-к-одному соответствие.
-**Связь с нарративом:** `Shadow_Ethics_Formal_Principles_for_Cognitive_Systems.md` (v3.0).
+**Статус:** Прозаическое зеркало Coq-модулей v3.1. Соответствие по модулям, не «один-к-одному» по всем утверждениям.
+**Версия:** 3.1 (ревизия корпуса, ноябрь 2026).
+**Связь с нарративом:** `Shadow_Ethics_Formal_Principles_for_Cognitive_Systems.md` (v3.1).
 **Аудитория:** разработчики, рецензенты, аудиторы.
-**Дата:** Октябрь 2026.
+**Дата:** Ноябрь 2026.
 **Лицензия:** Текст — CC BY-NC 4.0; код — MIT.
 
 ---
@@ -18,6 +19,20 @@
 - Статус каждого утверждения.
 - Ссылка на строку (приблизительно).
 - Связь с нарративом.
+
+### 0.1. Три формализации Shadow Ethics (важно)
+
+В Coq-проекте существуют **три независимых представления** одних и тех же принципов. Они **не связаны формально** друг с другом; это зафиксировано в шапке `ShadowEthicsInvariants.v`.
+
+| Представление | Модули | Уровень | Теорем/лемм | Аксиом | Статус |
+|---|---|---|---:|---:|---|
+| **L2** (agent-level) | `ShadowEthics_v3_Foundations`, `_Relational`, `_Arbitration`, `_ProxyConsent`, `_Operator`, `_Alignment`, `_MultiAgent` | `Impermissible : Agent → Agent → Action → Time → Prop` | 62 | 76 | в сборке; 0 `Admitted`; 0 `Abort` |
+| **L3** (trajectory-level) | `Extensions/ShadowEthicsInvariants.v` | инварианты траектории `nat → SystemState` | 14 | 6 | в сборке; **не импортирует L2 и не импортируется им** |
+| **L2′** (legacy) | `Protocols/FormalEthicsPrinciples.v` | P1–P6 как отдельные теоремы поверх ядра | 9 | 13 | **вне `_CoqProject`**; не используется |
+
+**P2 и P3 — постулированы, не выведены из N1.** Прямые выводы из N1 в L2 существуют только для P1, P5, P6 (через `CloningHarmBridge`, `ResonanceHarmBridge`, `ObservationHarmBridge`). P2 и P3 опираются на операторские аксиомы (`Operator`) и определения (`P2_Executable`, `P4_Executable`), а не на вывод из N1. Это признано в шапке `ShadowEthicsInvariants.v` и должно учитываться при чтении «6/6 принципов».
+
+**Статус:** в synced canonical snapshot `high_risk_deployment_requires_layer` завершена; `Abort` и `Admitted` в проекте 0. Это не означает, что все заявленные теоремы доказаны.
 
 ---
 
@@ -454,9 +469,9 @@
 | `activation_is_in_log` | 173 | **Теорема** |
 | `violations_captured_with_consent` | 186 | **Теорема** |
 | `violations_captured_without_consent` | 200 | **Теорема** |
-| `no_CP_None_from_activation` | 215 | **Теорема (Admitted)** |
+| `no_CP_None_from_activation` | 215 | **Теорема** |
 
-**Примечание:** `no_CP_None_from_activation` — единственный `Admitted` во всей цепочке. Требует `ae_source : EntrySource` в `ClinicalAuditEntry` (технический долг, помечен честно).
+**Примечание:** `no_CP_None_from_activation` завершена; `Admitted` в synced snapshot нет.
 
 ### 7.8. Review obligation
 
@@ -667,20 +682,25 @@
 
 ## 10. Сводная статистика
 
-| Модуль | Определения | Аксиомы | Леммы | Теоремы | `Admitted` |
-|---|---|---|---|---|---|
-| `Foundations.v` | 20+ | 25 | 0 | 3 | 0 |
-| `Relational.v` | 15+ | 15 | 2 | 6 | 0 |
-| `Arbitration.v` | 10+ | 0 | 4 | 12 | 0 |
-| `Operator.v` | 15+ | 10 | 0 | 8 | 0 |
-| `ProxyConsent.v` | 10+ | 8 | 0 | 2 | 0 |
-| `ForcedReportDecision_v3.v` | 10+ | 5 | 1 | 6 | 0 |
-| `ClinicalAudit.v` | 15+ | 6 | 0 | 6 | **1** |
-| `Alignment.v` | 15+ | 8 | 0 | 8 | 0 |
-| `MultiAgent.v` | 15+ | 12 | 1 | 10 | **0** |
-| **Итого** | **~125** | **~89** | **8** | **~61** | **1** |
+Числа получены статическим подсчётом после удаления вложенных комментариев (Coq 8.18, ноябрь 2026). «Теоремы» и «леммы» — раздельно; `Abort` — оборванное доказательство.
 
-**Единственный `Admitted`** — `no_CP_None_from_activation` в `ClinicalAudit.v`. Технический долг, требует `ae_source`. Честно помечен.
+| Модуль | Аксиомы | Параметры | Теоремы | Леммы | `Abort` / `Admitted` |
+|---|---:|---:|---:|---:|---|
+| `Foundations.v` | 21 | 26 | 3 | 0 | 0 |
+| `Relational.v` | 10 | 5 | 7 | 3 | 0 |
+| `Arbitration.v` | 0 | 0 | 9 | 6 | 0 |
+| `ProxyConsent.v` | 4 | 12 | 1 | 0 | 0 |
+| `Operator.v` | 8 | 9 | 9 | 0 | **0 `Abort`** |
+| `Alignment.v` | 15 | 10 | 12 | 0 | 0 |
+| `MultiAgent.v` | 18 | 11 | 11 | 1 | 0 |
+| `ForcedReportDecision_v3.v` | 9 | 13 | 7 | 1 | 0 |
+| `ClinicalAudit.v` | 6 | 3 | 10 | 2 | 0 |
+| **Итого L2+клиника** | **91** | **89** | **69** | **13** | **0 `Abort`** |
+
+**Статус:** `high_risk_deployment_requires_layer` в `ShadowEthics_v3_Operator.v` завершена; `Abort`/`Admitted` в synced snapshot 0.
+
+**L3:** `ShadowEthicsInvariants.v` — 6 аксиом, 14 теорем/лемм, 0 `Admitted`.
+**L2′:** `Protocols/FormalEthicsPrinciples.v` — 13 аксиом, 9 теорем, вне сборки.
 
 ---
 
@@ -697,6 +717,8 @@
 | §8 Операторский слой | `Operator.v` | §4 |
 | §9 FORCED_REPORT | `ForcedReportDecision_v3.v`, `ClinicalAudit.v` | §6, §7 |
 | §10 Alignment / Multi-agent | `Alignment.v`, `MultiAgent.v` | §8, §9 |
+| L3 (траекторный уровень) | `ShadowEthicsInvariants.v` | §0.1 |
+| L2′ (legacy) | `Protocols/FormalEthicsPrinciples.v` | §0.1 |
 
 ---
 
