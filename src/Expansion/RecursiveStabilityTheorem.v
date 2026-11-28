@@ -75,21 +75,10 @@ Section RecursiveStability.
 
   (* Orchestrator parameters *)
   Parameter K_orch : R.
-  Axiom K_orch_pos : K_orch > 0.
   Parameter eps_reg : R.
-  Axiom eps_reg_pos : eps_reg > 0.
-
   (* Error bound for orchestrator tracking of ideal intent *)
-  Axiom Orchestrator_Error_Bound : forall A t k,
-    Rabs (intent A t k - ideal_intent A t k (INR t)) <= K_orch / (phi_refl A t + eps_reg).
-
   Parameter external_support : Agent -> nat -> R.
-  Axiom support_nonneg : forall A t, external_support A t >= 0.
-
   Parameter phi_norm_ref : R.
-  Axiom phi_norm_ref_pos : phi_norm_ref > 0.
-  Axiom phi_start_le_norm : forall A t, phi_refl A t <= phi_norm_ref.
-
   (* Cumulative load defined as sum of absolute deviations from phi_norm_ref *)
   Fixpoint cumulative_load (A : Agent) (t0 t1 : nat) : R :=
     match t1 with
@@ -101,19 +90,7 @@ Section RecursiveStability.
     end.
 
   Parameter Delta_crit : R.
-  Axiom Delta_crit_pos : Delta_crit > 0.
-
   (* Plasticity hysteresis: after critical load, interfaces decay exponentially *)
-  Axiom A28_Plasticity_Hysteresis :
-    forall (A : Agent) (t0 t : nat),
-      (t0 < t)%nat ->
-      let L := cumulative_load A t0 t in
-      (L >= Delta_crit ->
-         exists decay_factor : R, 0 < decay_factor < 1 /\
-         C A t Refl <= decay_factor * C A t0 Refl /\
-         Sel A t Refl <= decay_factor * Sel A t0 Refl /\
-         I A t Refl <= I A t0 Refl).
-
   (* ========== EXPLICIT PREMISES ========== *)
 
   (* Critical threshold for phi_refl *)
@@ -132,21 +109,8 @@ Section RecursiveStability.
 
   (* ========== AXIOMS FOR I BEHAVIOR UNDER COLLAPSE ========== *)
   (* Axiom: integrity does not increase when phi_refl is low *)
-  Axiom I_decrease_under_low_phi :
-    forall A t,
-      phi_refl A t <= phi_crit ->
-      I A (S t) Refl <= I A t Refl.
-
   (* ========== MONOTONICITY OF FORMALIZABILITY ========== *)
   (* Axiom: phi_of_interfaces is monotone decreasing in each argument *)
-  Axiom phi_of_interfaces_monotone :
-    forall (c1 c2 s1 s2 i1 i2 : R),
-      c_min <= c1 <= 1 -> c_min <= c2 <= 1 ->
-      c_min <= s1 <= 1 -> c_min <= s2 <= 1 ->
-      c_min <= i1 <= 1 -> c_min <= i2 <= 1 ->
-      c2 <= c1 -> s2 <= s1 -> i2 <= i1 ->
-      phi_of_interfaces c2 s2 i2 <= phi_of_interfaces c1 s1 i1.
-
   (* ========== DYNAMICS LEMMAS ========== *)
 
   (* Lemma: capacity C does not increase under low phi_refl *)

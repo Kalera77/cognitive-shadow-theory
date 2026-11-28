@@ -158,19 +158,12 @@ Section Theorem8_Degradation.
 
   (* Normal profile *)
   Parameter C_norm Sel_norm : Component -> R.
-  Axiom C_norm_bounded : forall k, 0 <= C_norm k <= 1.
-  Axiom Sel_norm_bounded : forall k, 0 <= Sel_norm k <= 1.
-
   Definition normal_profile (A : Agent) (t : Time) : Prop :=
     (forall k, C A t k = C_norm k) /\
     (forall k, Sel A t k = Sel_norm k) /\
     (forall k, use A t k = use_norm k) /\
     (forall k, intent A t k = intent_norm k) /\
     (forall k, noise A t k = noise_norm k).
-
-  Axiom normal_fixed_point :
-    forall A t, normal_profile A t -> normal_profile A (S t).
-
   (* Imbalance measure *)
   Definition imbalance (A : Agent) (t : Time) : R :=
     alpha_comp Sens * Rabs (C A t Sens - C_norm Sens) +
@@ -181,9 +174,6 @@ Section Theorem8_Degradation.
     beta_comp Sem * Rabs (Sel A t Sem - Sel_norm Sem) +
     beta_comp Rel * Rabs (Sel A t Rel - Sel_norm Rel) +
     beta_comp Refl * Rabs (Sel A t Refl - Sel_norm Refl).
-
-  Axiom imbalance_nonneg : forall A t, 0 <= imbalance A t.
-
   (* Cumulative load over an interval *)
   Fixpoint cumulative_load (A : Agent) (t0 t1 : Time) : R :=
     match t1 with
@@ -230,11 +220,6 @@ Section Theorem8_Degradation.
       phi_refl A t1 <= phi_refl A t2.
 
   (* Lipschitz property of phi_refl *)
-  Axiom phi_refl_lipschitz :
-    forall A t1 t2,
-      Rabs (phi_refl A t1 - phi_refl A t2) <=
-      eta_refl * (Rabs (C A t1 Refl - C A t2 Refl) + Rabs (Sel A t1 Refl - Sel A t2 Refl)).
-
   Parameter phi_norm : R.
   Axiom phi_refl_norm_value :
     forall A t, normal_profile A t -> phi_refl A t = phi_norm.
@@ -283,12 +268,6 @@ Section Theorem8_Degradation.
   Qed.
 
   (* Axiom: integrity does not improve under non‑normal conditions *)
-  Axiom I_refl_preserved_or_worse :
-    forall A (t1 t2 : Time),
-      (t1 <= t2)%nat ->
-      (forall t : Time, (t1 <= t < t2)%nat -> normal_profile A t -> False) ->
-      I A t2 Refl <= I A t1 Refl.
-
   (* Lemma: exponential decay of C and Sel under subcritical load and normal periods *)
   Lemma exp_decay_C_Sel :
     forall (A : Agent) (t0 t1 t : Time),
