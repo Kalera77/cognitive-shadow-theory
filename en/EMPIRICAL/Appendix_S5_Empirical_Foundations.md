@@ -1,4 +1,7 @@
 # Appendix S5: Empirical Foundations – Full English Version
+> **Canonical 2026-11-28.** Historical values below: epoch-level AUC 0.947 and 265,956 epochs. Canonical: subject-wise LIS AUC **0.86**; DOC transfer **0.371/0.214/0.630**; analytic sample **59,637 / 299**. See `Article.md` and `FALSIFICATION_RECORD_PHI_2026-11.md`.
+
+
 
 > **Status:** Working document for integration into preprints and experiment planning  
 > **Date:** July 8, 2026 (updated with new empirical results and formal verification)  

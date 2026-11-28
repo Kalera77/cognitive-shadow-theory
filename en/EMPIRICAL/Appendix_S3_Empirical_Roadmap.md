@@ -1,4 +1,7 @@
 # Appendix S3: Empirical Roadmap – Full English Version
+> **Canonical 2026-11-28.** Historical values below: epoch-level AUC 0.947 and 265,956 epochs. Canonical: subject-wise LIS AUC **0.86**; DOC transfer **0.371/0.214/0.630**; analytic sample **59,637 / 299**. See `Article.md` and `FALSIFICATION_RECORD_PHI_2026-11.md`.
+
+
 
 > **Status:** Updated to align with the cognitive shadow theory (version of July 8, 2026).  
 > **Contains:** Detailed proposals for empirical validation, calibration of parameter `M`, the FORCED_REPORT protocol, formalisation of the orchestrator (A29), information‑theoretic interpretation of `φ(k)`, as well as integration with new empirical results (GroupKFold, A, T, F) and links to formal verification.  
