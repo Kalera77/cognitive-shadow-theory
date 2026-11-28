@@ -13,7 +13,8 @@ The Cognitive Shadow Theory establishes **formal limits on the complete digitiza
 
 ### Key Results
 
-- **AUC = 0.947** for LIS vs healthy detection (GroupKFold)
+- **AUC = 0.947** for LIS vs healthy detection (GroupKFold; original analysis)
+- **AUC = 0.86** under subject-wise cross-validation (revised; see `ru/EMPIRICAL/Article.md`)
 - **AUC = 0.887** under cross‑population validation (Random Forest + SMOTE)
 - **Specificity confirmed:** AUC ≈ 0.5 for control tasks (sleep, sex, epilepsy)
 - **Parameter A (Awareness)** confirmed (p = 0.045)
