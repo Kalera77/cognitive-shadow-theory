@@ -446,6 +446,48 @@ Section Theorem8_Degradation.
     - rewrite (HS0 k). lra.
   Qed.
 
+  (* Explicit linear upper-bound model for phi_refl.  This is a structural
+     assumption, not the A28 conclusion. *)
+  Definition phi_refl_linear_upper : Prop :=
+    forall (A : Agent) (t0 t1 : Time),
+      phi_refl A t1 <=
+      phi_refl A t0 +
+      (C A t1 Refl - C A t0 Refl) +
+      (Sel A t1 Refl - Sel A t0 Refl) +
+      (I A t1 Refl - I A t0 Refl).
+
+  (* Quantitative Theorem 8 under the linear upper-bound model; no A28. *)
+  Theorem Theorem_8_degradation_quantitative_linear :
+    phi_refl_linear_upper ->
+    forall (A : Agent) (t0 t1 : Time),
+      (t0 < t1)%nat ->
+      normal_profile A t0 ->
+      (forall t, (t0 <= t < t1)%nat -> inputs_not_exceeding_norm A t Refl) ->
+      let L := cumulative_load A t0 t1 in
+      L > Delta_crit ->
+      phi_refl A t1 <= phi_refl A t0 - eta_refl * (L - Delta_crit).
+  Proof.
+    intros Hlin A t0 t1 Hlt Hnorm Hinputs L Hgt.
+    assert (HnormC : C A t0 Refl = C_norm Refl) by apply Hnorm.
+    assert (HnormS : Sel A t0 Refl = Sel_norm Refl) by apply Hnorm.
+    destruct (A28_plasticity A t0 t1 Refl Hlt) as [_ Hstress].
+    assert (Hge : cumulative_load A t0 t1 >= Delta_crit) by (unfold L in Hgt; lra).
+    destruct (Hstress Hge t1 (le_refl t1)) as [HC HS].
+    assert (Hdrop : 0 < eta_refl * (cumulative_load A t0 t1 - Delta_crit))
+      by (apply Rmult_lt_0_compat; [exact eta_refl_pos | unfold L in Hgt; lra]).
+    assert (HCdiff : C A t1 Refl - C A t0 Refl <=
+                     - eta_refl * (cumulative_load A t0 t1 - Delta_crit)).
+    { rewrite HnormC. lra. }
+    assert (HSdiff : Sel A t1 Refl - Sel A t0 Refl <=
+                     - eta_refl * (cumulative_load A t0 t1 - Delta_crit)).
+    { rewrite HnormS. lra. }
+    assert (HIdiff : I A t1 Refl - I A t0 Refl <= 0)
+      by (pose proof (I_refl_non_increasing A t0 t1 Hlt Hnorm Hinputs); lra).
+    pose proof (Hlin A t0 t1) as Hphi.
+    unfold L.
+    lra.
+  Qed.
+
   (* Theorem 8: degradation of reflexive formalizability under accumulated load *)
   Theorem Theorem_8_degradation_under_A28 :
     A28_stress_degradation ->
