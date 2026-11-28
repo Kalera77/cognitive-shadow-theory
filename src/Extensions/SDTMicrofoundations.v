@@ -41,6 +41,7 @@ Require Import ZArith.
 Require Import Coq.Reals.RIneq.
 Require Import Coq.Reals.Rfunctions.
 Require Import CognitiveShadow.Extensions.ShadowEthicsInvariants.
+Require Import CognitiveShadow.GlobalParameters.
 Import ListNotations.
 Local Open Scope R_scope.
 
@@ -85,14 +86,14 @@ Definition civ_traj (tr : CivTrajectory) : Trajectory :=
 
 Definition SDT_threshold : R := 7/10.
 Definition SG_crit : R := 5/10.
-Definition delta_min : R := 1/1000.
+(* delta_min импортируется из GlobalParameters (ln 2 / M) — единый источник.
+   Локальное Definition delta_min := 1/1000 удалено (затеняло глобальное,
+   см. рецензию корпуса п. 2.6 / PROOF_AUDIT C6). Положительность — глобальная
+   лемма GlobalParameters.delta_min_pos. *)
 Definition kappa : R := 1.
 
 Definition SDT_rate : R :=
   delta_min + kappa * (SDT_threshold * SDT_threshold * SDT_threshold).
-
-Lemma delta_min_pos : delta_min > 0.
-Proof. unfold delta_min. lra. Qed.
 
 Lemma kappa_pos : kappa > 0.
 Proof. unfold kappa. lra. Qed.

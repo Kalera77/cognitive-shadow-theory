@@ -614,7 +614,7 @@ Proof.
            ++ apply stable_implies_P6. exact H.
 Qed.
 
-Theorem survival_iff_principles :
+Theorem survival_iff_principles_under_bridges :
   forall (tr : Trajectory),
     stable tr <-> satisfies_all_principles tr.
 Proof.
@@ -670,7 +670,7 @@ Definition is_parasitic (tr : Trajectory) : Prop :=
 
     ДОКАЗАНО (разбор случаев):
     - violation_implies_collapse: 6-way destruct на мостовых аксиомах.
-    - survival_iff_principles: обратное направление через nn_forall_nat_dec
+    - survival_iff_principles_under_bridges: обратное направление через nn_forall_nat_dec
       + те же 6 аксиом.
 
     МОСТОВЫЕ АКСИОМЫ (6) — содержательный claim, не доказательство:

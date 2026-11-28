@@ -27,6 +27,7 @@
 Require Import Coq.Reals.Reals.
 Require Import Coq.Arith.Arith.
 Require Import Coq.Lists.List.
+Require Import Coq.Logic.Classical_Prop.
 Require Import CognitiveShadow.Ethics.ShadowEthics_v3_Foundations.
 Require Import CognitiveShadow.Ethics.ShadowEthics_v3_Relational.
 Require Import CognitiveShadow.Ethics.ShadowEthics_v3_Arbitration.
@@ -368,6 +369,22 @@ Proof.
 Qed.
 
 (* Without operator layer, high-risk deployment is negligent *)
+
+(* Classical decomposition: a missing layer means at least one
+   missing obligation. This is the only classical step in the file. *)
+Lemma not_layer_components : forall op ai,
+  ~ OperatorLayer op ai ->
+  ~ O1_Monitoring op ai \/ ~ O2_ProxyConsent op ai \/
+  ~ O3_SupportPlan op ai \/ ~ O4_Audit op.
+Proof.
+  intros op ai H. unfold OperatorLayer in H.
+  destruct (classic (O1_Monitoring op ai)) as [H1 | H1]; [| now left].
+  destruct (classic (O2_ProxyConsent op ai)) as [H2 | H2]; [| now right; left].
+  destruct (classic (O3_SupportPlan op ai)) as [H3 | H3]; [| now right; right; left].
+  destruct (classic (O4_Audit op)) as [H4 | H4]; [| now right; right; right].
+  exfalso. apply H. repeat split; assumption.
+Qed.
+
 Theorem high_risk_deployment_requires_layer :
   forall (op ai : Agent),
     HighRiskSystem ai ->
@@ -380,18 +397,16 @@ Theorem high_risk_deployment_requires_layer :
       Impermissible op b act t.
 Proof.
   intros op ai Hrisk Hdep Hdepl Hno.
-  (* Constructive existence: use the negligence axiom *)
-  (* This is existential over potential harms, not actual ones *)
-  exists (ai), (observe ai), (0%nat).
+  exists ai, (observe ai), 0%nat.
   intros Himp.
-  apply (OperatorNegligence_missing_O1 op ai ai (observe ai) 0%nat);
-    auto.
+  apply (OperatorNegligence op ai ai (observe ai) 0%nat).
+  - exact Hdep.
   - apply Operators_are_humans. left. exact Hdep.
-  - (* Need ~ O1 from ~ OperatorLayer *)
-    intro HO1. apply Hno. unfold OperatorLayer.
-    (* Classical reasoning needed: ~(A/\B/\C/\D) + A doesn't give ~(B/\C/\D) constructively *)
-    (* This is a genuine classical step; skip or admit *)
-Abort.
+  - exact Hdepl.
+  - exact Hrisk.
+  - exact Himp.
+  - apply not_layer_components. exact Hno.
+Qed.
 
 (* ============================================================
    PART 10: What this file does NOT solve
@@ -433,11 +448,11 @@ Abort.
       human monitoring? Not resolved.
    
    9. CLASSICAL REASONING. The theorem
-      high_risk_deployment_requires_layer needs classical
-      reasoning to go from ~(A/\B/\C/\D) to a specific
-      missing component. This is honest: the axiom
-      OperatorNegligence handles the disjunctive case
-      directly, so the theorem is not needed.
+      high_risk_deployment_requires_layer uses classical
+      case analysis (Coq.Logic.Classical_Prop) to go from
+      ~(A/\B/\C/\D) to a specific missing component. The
+      axiom OperatorNegligence is the bridge from that
+      missing component to operator impermissibility.
    ============================================================ *)
 
 (* ============================================================

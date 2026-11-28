@@ -18,13 +18,7 @@ Section RecursiveStability.
   Variable C Sel I : Agent -> nat -> Component -> R.
   Parameter use intent noise : Agent -> nat -> Component -> R.
 
-  Parameter gamma delta_ eta epsilon theta_S zeta : R.
-  Axiom gamma_pos : gamma > 0.
-  Axiom delta_pos : delta_ > 0.
-  Axiom eta_pos : eta > 0.
-  Axiom epsilon_pos : epsilon > 0.
-  Axiom zeta_pos : zeta > 0.
-  Axiom theta_S_val : theta_S > 0.
+  (* Dynamics constants: use GlobalParameters, no local shadowing. *)
 
   Parameter U_max I_max N_max : R.
   Axiom use_bound : forall A t k, 0 <= use A t k <= U_max.
@@ -206,7 +200,7 @@ Section RecursiveStability.
       { apply Rle_trans with (0+0); [| lra].
         apply Rplus_le_compat.
         - replace (epsilon * (0 - theta_S)) with (-(epsilon * theta_S)) by ring.
-          rewrite <- Ropp_0; apply Ropp_le_contravar; apply Rmult_le_pos; [apply Rlt_le, epsilon_pos | apply Rlt_le, theta_S_val].
+          rewrite <- Ropp_0; apply Ropp_le_contravar; apply Rmult_le_pos; [apply Rlt_le, epsilon_pos | rewrite theta_S_val; lra].
         - rewrite <- Ropp_0; apply Ropp_le_contravar; apply Rmult_le_pos; [apply Rlt_le, zeta_pos | apply noise_nonneg]. }
       lra. }
     assert (Sel_nonneg : 0 <= Sel A t Refl).

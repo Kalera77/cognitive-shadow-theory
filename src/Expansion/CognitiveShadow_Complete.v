@@ -1,4 +1,11 @@
-(** * CognitiveShadow_Complete.v — complete constructive proof of Theorem 1' (version 5.1) *)
+(** * CognitiveShadow_Complete.v — CONDITIONAL formalization of Theorem 1′.
+
+    This file is NOT a complete constructive proof: `Print Assumptions`
+    reports ~30 project axioms/parameters, including
+    [godel_qualia_encodes_proof].  Do not cite it as unconditional.
+    Active claims core: cosmoai-formal/. *)
+
+
 
 (*
   Russian:
@@ -214,10 +221,6 @@ Proof.
   (* Final step: combine H_temp and H_goal *)
   apply (Rle_trans _ _ _ H_temp H_goal).
 Qed.
-
-(* Axiom linking quarantine threshold to δ_min and M *)
-Axiom quarantine_entropy_link :
-  QuarantineThreshold = delta_min * INR M.
 
 (* Encoding of statements about existence of qualia *)
 Parameter code_Agent : Agent -> nat.

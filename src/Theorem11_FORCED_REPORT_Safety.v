@@ -47,8 +47,12 @@ Section FORCED_REPORT_Safety.
       signal_quality phi_meas >= QuarantineThreshold_Adjusted ->
       exists votes : nat, INR votes >= 2.
 
-  Axiom A11_theta_adj_equals_ln2_minus_eps :
+  Lemma A11_theta_adj_equals_ln2_minus_eps :
     QuarantineThreshold_Adjusted = ln 2 - epsilon_phi.
+  Proof.
+    unfold QuarantineThreshold_Adjusted, QuarantineThreshold.
+    reflexivity.
+  Qed.
 
   Lemma no_false_positive_low_quality :
     forall (phi_meas : R) (votes : nat),

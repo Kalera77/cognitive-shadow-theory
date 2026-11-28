@@ -56,19 +56,21 @@ Qed.
 
 (* Quarantine threshold used in A15 and A4 *)
 Definition QuarantineThreshold : R := delta_min * INR M.
-Axiom quarantine_threshold_ge_half : QuarantineThreshold >= 1/2.
 
-(* Axiom linking quarantine threshold to δ_min and M*)
-Axiom quarantine_entropy_link :
-  QuarantineThreshold = delta_min * INR M.
-
-(* Lemma: quarantine threshold equals ln 2 *)
+(* Lemma: quarantine threshold equals ln 2 (by definition, no Axiom) *)
 Lemma quarantine_equals_ln2 : QuarantineThreshold = ln 2.
 Proof.
-  rewrite quarantine_entropy_link.
-  unfold delta_min.
-  field.
-  apply Rgt_not_eq, lt_0_INR, M_pos.
+  unfold QuarantineThreshold, delta_min.
+  field_simplify.
+  - reflexivity.
+  - apply Rgt_not_eq, lt_0_INR, M_pos.
+Qed.
+
+Lemma quarantine_threshold_ge_half : QuarantineThreshold >= 1/2.
+Proof.
+  rewrite quarantine_equals_ln2.
+  pose proof ln_lt_2.
+  lra.
 Qed.
 
 (* Channel type and transmission parameters *)
@@ -142,8 +144,56 @@ Axiom H_min_pos : H_min > 0.
 Inductive Component : Set := Sens | Sem | Rel | Refl.
 
 (* =============================================================== *)
-(* P0 2026-11-26: inconsistent axiom min_profile_variation removed; canonical definition lives in cognitive-shadow-theorem. *)
 
 (* Helper tactic *)
 Ltac Rsimpl := repeat (rewrite Rplus_0_l || rewrite Rplus_0_r || rewrite Rmult_0_l || rewrite Rmult_0_r || rewrite Rmult_1_l || rewrite Rmult_1_r).
 
+(*(* ===================================================================== *)
+(* Параметр ε для параметризации Теоремы 3.9                             *)
+(* ===================================================================== *)
+
+(** Операционный параметр ε *)
+Parameter epsilon_op : R.
+Axiom epsilon_op_pos : epsilon_op > 0.
+Axiom epsilon_op_lt_half : epsilon_op < 1/2.
+
+(** Порог предсказуемости как функция от ε *)
+Definition predictability_threshold : R := 1/2 + epsilon_op.
+
+(** Целевая энтропия как функция от ε *)
+Definition entropy_target : R := H_min / predictability_threshold.
+
+(** Лемма: порог предсказуемости < 1 *)
+Lemma threshold_lt_one : predictability_threshold < 1.
+Proof.
+  unfold predictability_threshold.
+  pose proof epsilon_op_lt_half as H_eps.
+  lra.
+Qed.
+
+(** Лемма: порог предсказуемости > 0 *)
+Lemma threshold_pos : predictability_threshold > 0.
+Proof.
+  unfold predictability_threshold.
+  apply Rplus_lt_0_compat.
+  - apply Rinv_0_lt_compat. lra.   (* 0 < /2 *)
+  - exact epsilon_op_pos.
+Qed.
+
+(** Лемма: целевая энтропия > 0 *)
+Lemma entropy_target_pos : entropy_target > 0.
+Proof.
+  unfold entropy_target, predictability_threshold.
+  apply Rmult_lt_0_compat.
+  - exact H_min_pos.
+  - apply Rinv_0_lt_compat; lra.
+Qed.
+
+(** Лемма: операционный порог равен 0.51 при ε = 0.01 *)
+Lemma operational_threshold_051 :
+  epsilon_op = 1/100 -> predictability_threshold = 51/100.
+Proof.
+  intros H_eps.
+  unfold predictability_threshold.
+  rewrite H_eps. lra.
+Qed.*)

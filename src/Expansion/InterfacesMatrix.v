@@ -158,43 +158,11 @@ Proof.
 Qed.
 
 (* ============================================================================
-   Section 6: Connections to Theorems 8, 9
+   Sections 6-7 removed (2026-11-27 audit).
+   The former Axioms here were all-universal and refutable:
+   awareness_paradox, flexibility_collapse, savant_prediction,
+   stress_resilience_prediction, schizophrenia_temporal_prediction,
+   autism_flexibility_prediction, resilience_degradation.
+   They had no consumers.  Do not reintroduce unconstrained "predictions"
+   as Axioms.
    ============================================================================ *)
-
-Axiom resilience_degradation :
-  forall (L Delta_crit : R),
-  L >= Delta_crit ->
-  forall (phi_recovery phi_stress : R) (dt : R),
-  resilience phi_recovery phi_stress dt <= 0.
-
-Axiom awareness_paradox :
-  forall (L Delta_crit : R),
-  L >= Delta_crit ->
-  forall (phi_measured phi_self_reported : R),
-  phi_self_reported > phi_measured.
-
-Axiom flexibility_collapse :
-  forall (phi_refl phi_crit : R),
-  phi_refl <= phi_crit ->
-  forall (dist_W dt_switch : R),
-  flexibility dist_W dt_switch = 0.
-
-(* ============================================================================
-   Section 7: Falsifiable predictions
-   ============================================================================ *)
-
-Axiom savant_prediction :
-  forall (weights : WeightMatrix),
-  (weights Refl Motor) > 5 * (weights Sem Social).
-
-Axiom stress_resilience_prediction :
-  forall (R_normal R_stress : R),
-  R_stress <= 0.7 * R_normal.
-
-Axiom schizophrenia_temporal_prediction :
-  forall (T_healthy T_schizophrenia : R),
-  T_schizophrenia < 0.5 * T_healthy.
-
-Axiom autism_flexibility_prediction :
-  forall (F_neurotypical F_autism : R),
-  F_autism < 0.5 * F_neurotypical.

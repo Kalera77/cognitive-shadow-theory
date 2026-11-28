@@ -13,6 +13,7 @@
 
 Require Import Coq.Reals.Reals.
 Require Import Coq.Arith.Arith.
+Require Import Coq.micromega.Lia.
 Open Scope R_scope.
 
 (* ============================================================
@@ -67,37 +68,90 @@ Record Consent : Type := mkConsent {
   consent_scope      : Scope;
   consent_granted_at : Time;
   consent_expires_at : option Time;
+  consent_revoked_at : option Time;
   consent_revocable  : bool;
   consent_proxy      : option Agent;
   consent_source     : ProxySource       (* NEW *)
 }.
 
-Parameter ValidConsent : Consent -> Agent -> Action -> Time -> Prop.
+Definition ValidConsent (c : Consent) (a : Agent) (act : Action) (t : Time) : Prop :=
+  consent_agent c = a /\
+  consent_action c = act /\
+  consent_revoked_at c = None /\
+  (match consent_expires_at c with
+   | None => True
+   | Some e => (t < e)%nat
+   end) /\
+  (consent_source c = PatientSelf ->
+     consent_proxy c = None \/ consent_proxy c = Some a) /\
+  (consent_source c <> PatientSelf ->
+     exists p, consent_proxy c = Some p).
 
-(* consent_agent is ALWAYS the patient — strengthened from disjunction *)
-Axiom consent_matches_agent :
+Lemma consent_matches_agent :
   forall (c : Consent) (a : Agent) (act : Action) (t : Time),
-    ValidConsent c a act t ->
-    consent_agent c = a.
+    ValidConsent c a act t -> consent_agent c = a.
+Proof. intros c a act t H. exact (proj1 H). Qed.
 
-Axiom consent_matches_action :
+Lemma consent_matches_action :
   forall (c : Consent) (a : Agent) (act : Action) (t : Time),
     ValidConsent c a act t -> consent_action c = act.
+Proof.
+  intros c a act t H. exact (proj1 (proj2 H)).
+Qed.
 
-(* Self-consent: proxy field is the patient themselves or None *)
-Axiom consent_self_no_proxy :
+Lemma consent_not_revoked :
+  forall (c : Consent) (a : Agent) (act : Action) (t : Time),
+    ValidConsent c a act t -> consent_revoked_at c = None.
+Proof.
+  intros c a act t H. exact (proj1 (proj2 (proj2 H))).
+Qed.
+
+Lemma consent_not_expired :
+  forall (c : Consent) (a : Agent) (act : Action) (t : Time),
+    ValidConsent c a act t ->
+    match consent_expires_at c with
+    | None => True
+    | Some e => (t < e)%nat
+    end.
+Proof.
+  intros c a act t H. exact (proj1 (proj2 (proj2 (proj2 H)))).
+Qed.
+
+Lemma revoked_consent_invalid :
+  forall (c : Consent) (a : Agent) (act : Action) (t : Time),
+    consent_revoked_at c <> None -> ~ ValidConsent c a act t.
+Proof.
+  intros c a act t Hrev Hvalid.
+  apply Hrev. apply consent_not_revoked with (a := a) (act := act) (t := t).
+  exact Hvalid.
+Qed.
+
+Lemma expired_consent_invalid :
+  forall (c : Consent) (a : Agent) (act : Action) (t : Time) (e : Time),
+    consent_expires_at c = Some e -> (e <= t)%nat -> ~ ValidConsent c a act t.
+Proof.
+  intros c a act t e Hexp Hle Hvalid.
+  pose proof (consent_not_expired c a act t Hvalid) as Hnot.
+  rewrite Hexp in Hnot. simpl in Hnot. lia.
+Qed.
+
+Lemma consent_self_no_proxy :
   forall (c : Consent) (a : Agent) (act : Action) (t : Time),
     ValidConsent c a act t ->
     consent_source c = PatientSelf ->
     consent_proxy c = None \/ consent_proxy c = Some a.
+Proof.
+  intros c a act t H. exact (proj1 (proj2 (proj2 (proj2 (proj2 H))))).
+Qed.
 
-(* Proxy-consent: proxy field is Some p *)
-Axiom consent_proxy_has_proxy :
+Lemma consent_proxy_has_proxy :
   forall (c : Consent) (a : Agent) (act : Action) (t : Time),
     ValidConsent c a act t ->
     consent_source c <> PatientSelf ->
     exists p, consent_proxy c = Some p.
-
+Proof.
+  intros c a act t H. exact (proj2 (proj2 (proj2 (proj2 (proj2 H))))).
+Qed.
 (* ============================================================
    PART 4: Normative predicates, Harm, and axioms N1, M1, M2
    ============================================================

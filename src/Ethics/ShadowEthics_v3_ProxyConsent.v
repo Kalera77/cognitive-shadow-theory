@@ -77,19 +77,19 @@ Definition ProxyConsentValid
   | BestInterest        => IsBestInterest patient (consent_action c) t
   end.
 
-(* NEW AXIOM: structural validity of proxy consent implies the
-   decision standard is satisfied. This is the substantive
-   assumption that separates "recorded proxy consent" from
-   "consent that actually followed the standard". *)
-Axiom ValidConsent_proxy_standard :
-  forall (c : Consent) (a : Agent) (act : Action) (t : Time),
-    ValidConsent c a act t ->
-    consent_source c <> PatientSelf ->
-    match applicable_standard a with
-    | SubstitutedJudgment => PatientWouldChoose a act t
-    | BestInterest        => IsBestInterest a act t
-    end.
-
+(* Explicit bridge contract: structural proxy consent does not by itself
+   imply that the decision standard was satisfied.  The substantive
+   assumption is now a value, not a global axiom. *)
+Record ProxyStandardContract := mkProxyStandardContract {
+  valid_consent_proxy_standard :
+    forall (c : Consent) (a : Agent) (act : Action) (t : Time),
+      ValidConsent c a act t ->
+      consent_source c <> PatientSelf ->
+      match applicable_standard a with
+      | SubstitutedJudgment => PatientWouldChoose a act t
+      | BestInterest        => IsBestInterest a act t
+      end
+}.
 (* ============================================================
    PART 5: What proxy consent covers / forbids
    ============================================================ *)
@@ -150,11 +150,11 @@ Definition ConsentSatisfied (patient : Agent) (t : Time) : Prop :=
    ============================================================ *)
 
 Theorem FORCED_REPORT_activation_requires_consent :
-  forall (patient : Agent) (t : Time),
+  forall (contract : ProxyStandardContract) (patient : Agent) (t : Time),
     (exists c, ValidConsent c patient (observe patient) t) ->
     ConsentSatisfied patient t.
 Proof.
-  intros patient t [c Hc].
+  intros contract patient t [c Hc].
   destruct (classic (consent_source c = PatientSelf)) as [Hself | Hnotself].
   - left. exists c. split; auto.
   - right. left.
@@ -169,5 +169,6 @@ Proof.
     refine (conj (conj Hagent (conj Hp (conj Hnotself (conj _ _)))) Hact).
     + rewrite Hact. exact Hc.
     + rewrite Hact.
-      apply (ValidConsent_proxy_standard c patient (observe patient) t Hc Hnotself).
+      apply (valid_consent_proxy_standard contract c patient
+               (observe patient) t Hc Hnotself).
 Qed.

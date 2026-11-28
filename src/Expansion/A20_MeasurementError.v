@@ -16,7 +16,7 @@ Section A20_MeasurementError.
   (* Axiom A20: absolute error between measured and true phi is bounded by epsilon_phi *)
   Axiom A20_error_bound : forall k, Rabs (phi_measured k - phi_true k) <= epsilon_phi.
 
-  Definition QuarantineThreshold : R := 0.5.
+  Definition QuarantineThreshold : R := ln 2.
   Definition QuarantineThreshold_Adjusted : R := QuarantineThreshold - epsilon_phi.
 
   Parameter IsQuarantined : Component -> Prop.

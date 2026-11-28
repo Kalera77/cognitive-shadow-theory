@@ -1,4 +1,10 @@
-(** * Theorem8_Degradation.v — complete proof of Theorem 8 (degradation of φ(refl)) *)
+(** DO NOT CITE AS A PROOF.
+    This is the legacy axiomatic model: ~30 Axioms, not a complete proof.
+    Active honest version: cosmoai-formal/src/Information/EntropyProductionDegradation.v
+    (conditional theorem with 4 hypotheses, 2 unused).
+    See FORMAL_STATUS.md and FORMAL_AUDIT_2026-11-27.md. *)
+
+(** * Theorem8_Degradation.v — LEGACY axiomatic model; DO NOT CITE AS PROOF. *)
 
 Require Import Coq.Reals.Reals.
 Require Import Coq.Reals.RIneq.
@@ -24,14 +30,7 @@ Section Theorem8_Degradation.
   Axiom alpha_comp_pos : forall k, alpha_comp k > 0.
   Axiom beta_comp_pos  : forall k, beta_comp k > 0.
 
-  (* Dynamics constants *)
-  Parameter gamma delta_ eta epsilon theta_S zeta : R.
-  Axiom gamma_pos : gamma > 0.
-  Axiom delta_pos : delta_ > 0.
-  Axiom eta_pos : eta > 0.
-  Axiom epsilon_pos : epsilon > 0.
-  Axiom zeta_pos : zeta > 0.
-  Axiom theta_S_val : theta_S > 0.
+  (* Dynamics constants: use GlobalParameters, no local shadowing. *)
 
   Parameter U_max I_max N_max : R.
   Axiom use_bound : forall A t k, 0 <= use A t k <= U_max.
@@ -380,8 +379,8 @@ Section Theorem8_Degradation.
       (forall t, (t0 <= t < t1)%nat -> inputs_not_exceeding_norm A t Refl) ->
       I A t1 Refl <= I A t0 Refl.
 
-  (* Axiom A28_stress_degradation: direct degradation under critical load *)
-  Axiom A28_stress_degradation :
+  (* A28 is now an explicit hypothesis of Theorem 8, not a global Axiom. *)
+  Definition A28_stress_degradation : Prop :=
     forall (A : Agent) (t0 t1 : Time),
       (t0 < t1)%nat ->
       normal_profile A t0 ->
@@ -391,7 +390,8 @@ Section Theorem8_Degradation.
       phi_refl A t1 <= phi_refl A t0 - eta_refl * (L - Delta_crit).
 
   (* Theorem 8: degradation of reflexive formalizability under accumulated load *)
-  Theorem Theorem_8_degradation :
+  Theorem Theorem_8_degradation_under_A28 :
+    A28_stress_degradation ->
     forall (A : Agent) (t0 t1 : Time),
       (t0 < t1)%nat ->
       normal_profile A t0 ->
@@ -399,7 +399,7 @@ Section Theorem8_Degradation.
       let L := cumulative_load A t0 t1 in
       phi_refl A t1 <= phi_refl A t0 - eta_refl * Rmax 0 (L - Delta_crit).
   Proof.
-    intros A t0 t1 Hlt Hnorm Hinputs L.
+    intros HA28 A t0 t1 Hlt Hnorm Hinputs L.
     assert (HC0 : C A t0 Refl = C_norm Refl) by apply Hnorm.
     assert (HS0 : Sel A t0 Refl = Sel_norm Refl) by apply Hnorm.
     destruct (Rle_lt_dec L Delta_crit) as [Hle|Hgt].
@@ -419,7 +419,7 @@ Section Theorem8_Degradation.
         [rewrite HC0; apply HC_le | rewrite HS0; apply HS_le | apply HI_le].
     - (* L > Delta_crit *)
       rewrite Rmax_right; [|lra].
-      apply A28_stress_degradation; auto.
+      apply HA28; auto.
   Qed.
 
   (* Metacognitive paradox *)
