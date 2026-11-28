@@ -83,8 +83,11 @@ Section SignatureObservability.
      ======================================================================== *)
   
   (** A10.1: Существование отображения сигнатур *)
-  Axiom A10_signature_exists :
+  Lemma A10_signature_exists :
     forall s : ShadowStates, exists p : PhysicalStates, signature_map s = p.
+  Proof.
+    intros s. exists (signature_map s). reflexivity.
+  Qed.
   
   (** A10.2: Неинъективность отображения (существуют коллизии) *)
   Axiom A10_non_injective :
