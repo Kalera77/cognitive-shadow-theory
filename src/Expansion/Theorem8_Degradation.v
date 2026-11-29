@@ -187,13 +187,8 @@ Section Theorem8_Degradation.
     end.
 
   (* Plasticity parameters *)
-  Parameter rho : R.
-  Parameter Delta_crit : R.
-  Parameter eta_refl : R.
 
 
-  Axiom rho_in_01 : 0 < rho < 1.
-  Axiom eta_refl_pos : eta_refl > 0.
 
   (* Axiom A28: plasticity with two regimes *)
   Axiom A28_plasticity :

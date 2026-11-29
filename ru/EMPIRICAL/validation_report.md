@@ -1,4 +1,4 @@
-> **Сверка 2026-11-29.** Canonical `cognitive-shadow-theorem`: **75 `.v` в `src` + 13 bridge `.v` в `tla-spec`**, **243 Axiom commands**, **305 Parameter commands (335 имён)**, 0 `Abort`/`Admitted`, 0 actual admits; полная сборка `EXIT 0`. Public snapshot: **35 `.v`, 3 `.tla`**, 190/251. Theorem 1′/3.8/10/11 — conditional/model; Theorem 8 — model theorem с `A28_plasticity`; A28-free concrete model — отдельно. Цифры 65/421/371/291, 376/292 и 390 ниже — исторические/несогласованные.
+> **Сверка 2026-11-29.** Canonical `cognitive-shadow-theorem`: **75 `.v` в `src` + 13 bridge `.v` в `tla-spec`**, **241 Axiom commands**, **305 Parameter commands (335 имён)**, 0 `Abort`/`Admitted`, 0 actual admits; полная сборка `EXIT 0`. Public snapshot: **35 `.v`, 3 `.tla`**, 188/251. Theorem 1′/3.8/10/11 — conditional/model; Theorem 8 — model theorem с `A28_plasticity`; A28-free concrete model — отдельно. Цифры 65/421/371/291, 376/292 и 390 ниже — исторические/несогласованные.
 
 
 
@@ -30,9 +30,9 @@
 ### 1.2 Coq формальные доказательства (верификация теорем)
 
 Ключевые модули собираются в Coq 8.18. Canonical: **75 `.v` в `src`
-+ 13 bridge `.v`**, 243 Axiom commands, 305 Parameter commands (335 имён),
++ 13 bridge `.v`**, 241 Axiom commands, 305 Parameter commands (335 имён),
 0 `Abort`/`Admitted`/actual admits; full build `EXIT 0`. Public snapshot:
-35 `.v`, 190/251. Цифры 65/464/67/477 и 248 `Qed` ниже — исторические.
+35 `.v`, 188/251. Цифры 65/464/67/477 и 248 `Qed` ниже — исторические.
 
 #### Основные модули и ключевые теоремы (историческое ядро)
 
@@ -91,8 +91,8 @@
   `EXIT 0`.
 - `Admitted` — 0, `Abort` — 0, actual admits — 0.
 - Qed/исторические 248/421/434 не использовать как текущий счётчик.
-- Axioms: 243 Axiom commands, 305 Parameter commands (335 имён);
-  public snapshot — 190/251.
+- Axioms: 241 Axiom commands, 305 Parameter commands (335 имён);
+  public snapshot — 188/251.
 - Классическая логика в ethics-модулях: требует отдельного `Print
   Assumptions`; здесь не заявляется как проверенный факт.
 
@@ -216,7 +216,7 @@
 | `admit` | 0 actual | 0 actual |
 | `Admitted` | 0 | 0 |
 | `Abort` | 0 | 0 |
-| Axiom commands | 243 | 190 |
+| Axiom commands | 241 | 188 |
 | Parameter commands / имён | 305 / 335 | 251 / 280 |
 | Сборка | `EXIT 0` | снимок, не canonical |
 
@@ -254,7 +254,7 @@
 
 - **Инструмент:** интерактивный ассистент доказательств Coq 8.18+ (CIC).
 - **Метод:** Coq 8.18+; canonical full build `EXIT 0`. Conditional/model:
-  Theorem 1′/3.8/10/11; 243 Axiom commands остаются.
+  Theorem 1′/3.8/10/11; 241 Axiom commands остаются.
 - **Статус:** сборка проходит; это не означает, что все утверждения
   unconditional.
 - **Проверка на `admit`:** выполнено автоматическое сканирование всех `.v` файлов. Результат: 0 тактик `admit`, 0 завершений `Admitted`.
@@ -271,9 +271,9 @@
 ## 4. Заключение
 
 Все TLA⁺-модели — **bounded TLC checks**, а не полная верификация; bridge
-местами open/refuted. Canonical: 75 `src` +13 bridge `.v`, 243 Axioms,
+местами open/refuted. Canonical: 75 `src` +13 bridge `.v`, 241 Axioms,
 305 Parameters (335 имён), 0 actual admits, full build `EXIT 0`. Public
-snapshot: 35 `.v`, 190/251.
+snapshot: 35 `.v`, 188/251.
 
 Формальное ядро обновлено с учётом:
 - параметризации Theorem 3.9/4 через ε;
@@ -299,7 +299,7 @@ snapshot: 35 `.v`, 190/251.
 | 1.0 | 12 сентября 2026 | Первая версия: 27 модулей, фиксированный порог 0.51 |
 | 2.0 | 26 сентября 2026 | Параметризация через ε, исправленная аксиоматика Теоремы 10, расширение до 36 модулей, классификация 290 аксиом |
 | 3.0 | 24 ноября 2026 | Исторический снимок: 62 модуля, 376/292; не использовать как текущий |
-| 3.1 | 29 ноября 2026 | Canonical 75 `src` +13 bridge, 243/305, full build; conditional-статусы Theorem 1′/3.8/10/11; P0-правки |
+| 3.1 | 29 ноября 2026 | Canonical 75 `src` +13 bridge, 241/305, full build; conditional-статусы Theorem 1′/3.8/10/11; P0-правки |
 
 ---
 

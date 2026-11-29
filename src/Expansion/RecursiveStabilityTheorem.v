@@ -78,7 +78,6 @@ Section RecursiveStability.
       else 0
     end.
 
-  Parameter Delta_crit : R.
   (* Plasticity hysteresis: after critical load, interfaces decay exponentially *)
   (* ========== EXPLICIT PREMISES ========== *)
 
