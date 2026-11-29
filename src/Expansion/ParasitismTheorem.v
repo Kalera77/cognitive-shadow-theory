@@ -1,4 +1,8 @@
-(** * ParasitismTheorem.v – unconditional limit of semantic parasitism (Theorem 3.9) *)
+(** * ParasitismTheorem.v — model limit for primitive parasitism (Theorem 3.9).
+
+    Conditional: assumes monotone entropy growth for the modelled trajectory.
+    It is not an unconditional law for arbitrary systems; scope is
+    [phi_refl = 0]. Do not cite as "unconditional limit". *)
 Require Import Coq.Reals.Reals.
 Require Import Coq.Reals.RIneq.
 Require Import Coq.micromega.Lia.
