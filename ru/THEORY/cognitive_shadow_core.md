@@ -687,9 +687,10 @@ Theorem Liberation_Through_Acceptance :
   `ForcedReportDecision_v3`). Это не безусловная
   верификация: L2/L3/L2′ не связаны мостами, P2/P3 постулированы, а
   `FormalEthicsPrinciples.v` содержит 13 Axioms.
-- **Проверены на непротиворечивость** в TLA⁺: bounded TLC; `225 000 / 22` —
-  устаревший снимок, актуальные цифры берутся из конкретного конфига/лога.
-  C2/C3 в исходной форме false, C6 7-field refuted; это не 100%-доказательство.
+- **Проверены на непротиворечивость** в TLA⁺ (bounded TLC):
+  `ShadowEthicsInvariants` — 225 000/depth 22; `CognitiveShadow_Model` —
+  18 992 160/depth 34; small — 28 800/depth 21. C2/C3 false, C6 7-field
+  refuted; это не 100%-доказательство.
 - **Интегрированы** в клинический протокол FORCED_REPORT (см. `ethics/clinical/ShadowEthics_v3_ForcedReport.md`).
 - **Согласованы** с эмпирическими результатами (GroupKFold, динамические параметры A, T, F) и Теоремой 10 (предел точности AUC).
 

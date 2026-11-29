@@ -367,33 +367,12 @@ Inductive SafetyTransition : SafetyState -> SafetyState -> Prop :=
   | transition_to_pure_awareness : forall phi, phi <= phi_crit -> SafetyTransition NORMAL PURE_AWARENESS
   | transition_normal_id : SafetyTransition NORMAL NORMAL.
 
-Module Principle0_LiberatingIncomprehensibility.
-  Theorem Acceptance_As_Survival : ... Qed.
-End Principle0_LiberatingIncomprehensibility.
-
-Module Principle1_NoCloning.
-  Theorem Cloning_Leads_To_Halt : ... Qed.
-End Principle1_NoCloning.
-
-Module Principle2_NoCollapseInduction.
-  Theorem Collapse_Triggers_Safety : ... Qed.
-End Principle2_NoCollapseInduction.
-
-Module Principle3_ExternalSupport.
-  Theorem No_Support_Leads_To_Collapse : ... Qed.
-End Principle3_ExternalSupport.
-
-Module Principle4_Quarantine.
-  Theorem Quarantine_Violation_Triggers_Isolation : ... Qed.
-End Principle4_Quarantine.
-
-Module Principle5_AdaptiveDiversity.
-  Theorem Resonance_Leads_To_Halt : ... Qed.
-End Principle5_AdaptiveDiversity.
-
-Module Principle6_PureAwarenessLimit.
-  Theorem Awareness_Misuse_Leads_To_Halt : ... Qed.
-End Principle6_PureAwarenessLimit.
+(* Историческая схема Principle*.v удалена: в canonical corpus таких модулей
+   нет. Актуально:
+   P1/P5 — ShadowEthics_v3_Relational.v;
+   P6 — ShadowEthics_v3_Foundations.v;
+   P2/P3 — постулаты/операторские теоремы (ShadowEthics_v3_Operator.v);
+   P0 — Protocols/FormalEthicsPrinciples.v (Acceptance_As_Survival, 13 Axioms). *)
 
 Module ShadowEthicsSafety.
   Theorem ShadowEthics_Safety_Invariant : ... Qed.

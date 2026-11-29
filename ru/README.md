@@ -32,14 +32,18 @@
 - **Теорема 10:** AUC < 1 — `A10_auc_not_perfect` Axiom; Theorem 10
   conditional, используются 4 A10 Axioms. AUC ∈ (0.5,1) — не безусловный закон.
 
+**Единая сверка:** [`CANONICAL_SNAPSHOT_2026-11-29.md`](CANONICAL_SNAPSHOT_2026-11-29.md)
+
 **Формальная верификация:**
 - **Coq 8.18+ canonical (`cognitive-shadow-theorem`):** 75 `.v` в `src`
   +13 bridge `.v`, 313 Axiom commands, 305 Parameter commands (335 имён),
   0 `admit`/`Abort`; full build `EXIT 0`.
 - **Public snapshot:** 35 `.v`, 261 Axiom commands, 251 Parameter commands;
   это снимок, а не canonical corpus.
-- **TLA⁺:** bounded TLC; `225 000 / 22` — устаревший снимок; C2/C3 false,
-  C6 7-field refuted. Это не полная верификация.
+- **TLA⁺:** bounded TLC. `ShadowEthicsInvariants` — 225 000 состояний /
+  depth 22; `CognitiveShadow_Model` — 18 992 160 / depth 34;
+  `CognitiveShadow_Model_Small` — 28 800 / depth 21. C2/C3 false, C6
+  7-field refuted. Это не полная верификация.
 - **3 из 4 SDT-мостов** — теоремы (immiseration→P2, elite→P2, fiscal→P3);
   1 мост-аксиома (SG→P6) в `EXTENSIONS/Microfoundations_for_SDT.md` §6.10.
 

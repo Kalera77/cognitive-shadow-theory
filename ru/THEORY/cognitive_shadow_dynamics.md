@@ -920,12 +920,15 @@ Shadow Ethics — архитектурный механизм, удержива�
 admits; full build `EXIT 0`. Public snapshot — **35 `.v`**, 3 `.tla`, 261/251.
 Theorem 10 условна (используются 4 A10 Axioms), Theorem 11 условна (1 A11
 Axiom), Theorem 8 — legacy model theorem с A28; A28-free concrete model —
-отдельно. TLA⁺ — bounded TLC; bridge местами open/refuted; цифры `225 000 / 22`
-— устаревший снимок, актуальные значения брать из конкретного конфига/лога.
+отдельно. TLA⁺ — bounded TLC; bridge местами open/refuted:
+`ShadowEthicsInvariants` 225 000/depth 22, `CognitiveShadow_Model`
+18 992 160/depth 34, small 28 800/depth 21.
 
-**Результат TLC (исторический снимок):**
+**Результат TLC (три конфига):**
 ```
-Bounded TLC: 225,000 distinct states / depth 22 (stale snapshot)
+ShadowEthicsInvariants: 225,000 distinct states / depth 22
+CognitiveShadow_Model: 18,992,160 distinct states / depth 34
+CognitiveShadow_Model_Small: 28,800 distinct states / depth 21
 C2/C3 as stated: false; C6 7-field: refuted
 ```
 

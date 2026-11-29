@@ -135,21 +135,22 @@ epoch-level** AUC = 0.947 ± 0.081; canonical subject-wise LIS AUC = **0.86**.
 
 ## 6. Формальная верификация рефлексивной этики (новый раздел)
 
-**Важно (P0):** таблица ниже — историческая схема. Модулей
-`Principle0_LiberatingIncomprehensibility.v` … `Principle6_PureAwarenessLimit.v`
-в canonical corpus нет. Актуальные формализации: `ShadowEthics_v3_*` и
-`FormalEthicsPrinciples.v` (13 Axioms; P1/P5/P6 выведены, P2/P3
-постулированы).
+**Актуальная карта (2026-11-29).** Модулей `Principle*.v` в canonical corpus
+нет; ниже — реальные модули и статусы. P1/P5/P6 выведены, P2/P3 —
+постулаты/операторские теоремы; `FormalEthicsPrinciples.v` (L2′) — 13 Axioms.
 
-| Принцип | Coq-модуль | Ключевая теорема |
-|---------|------------|------------------|
-| **0. Освобождающая непостижимость** | `Principle0_LiberatingIncomprehensibility` | `Acceptance_As_Survival` |
-| **1. No-Cloning** | `Principle1_NoCloning` | `Cloning_Leads_To_Halt` |
-| **2. Запрет на провокацию коллапса** | `Principle2_NoCollapseInduction` | `Collapse_Triggers_Safety` |
-| **3. Обязательство внешней поддержки** | `Principle3_ExternalSupport` | `No_Support_Leads_To_Collapse` |
-| **4. Карантин как инвариант** | `Principle4_Quarantine` | `Quarantine_Violation_Triggers_Isolation` |
-| **5. Сохранение адаптивного разнообразия** | `Principle5_AdaptiveDiversity` | `Resonance_Leads_To_Halt` |
-| **6. Ограничение на pure awareness** | `Principle6_PureAwarenessLimit` | `Awareness_Misuse_Leads_To_Halt` |
+| Принцип | Актуальный Coq-модуль | Статус/ключевые имена |
+|---------|-----------------------|-----------------------|
+| **0. Освобождающая непостижимость** | `Protocols/FormalEthicsPrinciples.v` | `Acceptance_As_Survival`; legacy L2′, conditional |
+| **1. No-Cloning** | `ShadowEthics_v3_Relational.v` | `P1_FrameA/B/C`; `V1_NoCloning` |
+| **2. Запрет провокации** | `ShadowEthics_v3_Operator.v` | P2 — постулат/операторские теоремы, не вывод из N1 |
+| **3. Внешняя поддержка** | `ShadowEthics_v3_Operator.v` | P3 — `P3_needs_operator_layer`, `P3_unsatisfiable_without_O1/O3` |
+| **4. Карантин** | `ShadowEthics_v3_Arbitration.v` | `V4_Quarantine`; приоритеты V1–V6 |
+| **5. Разнообразие** | `ShadowEthics_v3_Relational.v`, `_Alignment.v` | `P5_FrameA/B/C`; `sycophancy_is_P5_violation` |
+| **6. Pure awareness** | `ShadowEthics_v3_Foundations.v` | `P6_FrameA/B/C` |
+
+**Важно:** P1/P5/P6 выведены; P2/P3 — постулаты/операторские теоремы.
+Таблица не означает, что все шесть — теоремы.
 
 **Интегральная теорема:**
 ```coq

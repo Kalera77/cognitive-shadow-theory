@@ -129,10 +129,10 @@ $$\varphi = \frac{\sum_k \sum_r w_{kr} \cdot (C_{kr} \cdot S_{kr} \cdot I_{kr})^
 - Theorem 1′ и Theorem 3.8 — conditional/model formalizations; Theorem 8 —
   model theorem с `A28_plasticity` (плюс отдельная A28-free concrete model);
   Theorem 10/11 условны.
-- TLA⁺: bounded TLC; bridge местами open/refuted. Цифры `225 000 / 22` —
-  устаревший снимок; актуальные счётчики состояний/глубины должны браться из
-  конкретного конфига и лога (`FORMAL_STATUS.md`, `tla-spec`). C2/C3 в исходной
-  форме false, C6 7-field refuted.
+- TLA⁺: bounded TLC; bridge местами open/refuted. `ShadowEthicsInvariants` —
+  225 000/depth 22; `CognitiveShadow_Model` — 18 992 160/depth 34; small —
+  28 800/depth 21. C2/C3 false, C6 7-field refuted. Это не полная
+  верификация.
 - Извлечение кода: OCaml → FFI в Rust/Python
 
 **Где работает:**

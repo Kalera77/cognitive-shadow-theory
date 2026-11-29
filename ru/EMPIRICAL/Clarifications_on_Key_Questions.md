@@ -114,8 +114,9 @@ AUC ожидаемо снизились, но остались высокими 
 - Формальные доказательства в Coq 8.18: canonical corpus 75 `.v`, 313 Axiom
   commands, 305 Parameter commands (335 имён), full build `EXIT 0`; Theorem
   1′/3.8/10/11 — conditional/model.
-- TLA⁺: bounded TLC; `225 000 / 22` — устаревший снимок; C2/C3 false, C6
-  7-field refuted.
+- TLA⁺: bounded TLC; `ShadowEthicsInvariants` 225 000/depth 22,
+  `CognitiveShadow_Model` 18 992 160/depth 34, small 28 800/depth 21;
+  C2/C3 false, C6 7-field refuted.
 - Код для воспроизведения всех эмпирических результатов (Python, scikit-learn, MNE).
 - Полный набор данных (открытые датасеты, код для предобработки).
 
