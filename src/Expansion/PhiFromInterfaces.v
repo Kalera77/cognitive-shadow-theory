@@ -233,6 +233,5 @@ Qed.
 
   (* Axiom: connection between abstract formalizability and this concrete representation *)
   Parameter abstract_phi : Agent -> nat -> Component -> R.
-  Axiom phi_equals : forall A t k, abstract_phi A t k = phi A t k.
 
 End PhiFromInterfaces.

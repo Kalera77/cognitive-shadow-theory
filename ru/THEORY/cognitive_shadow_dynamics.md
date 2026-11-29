@@ -916,8 +916,8 @@ Shadow Ethics — архитектурный механизм, удержива�
 заявляется.
 
 **Общий статус верификации:** canonical `cognitive-shadow-theorem` — **75
-`.v`**, 245 Axiom commands, 305 Parameter commands (335 имён), 0 actual
-admits; full build `EXIT 0`. Public snapshot — **35 `.v`**, 3 `.tla`, 192/251.
+`.v`**, 243 Axiom commands, 305 Parameter commands (335 имён), 0 actual
+admits; full build `EXIT 0`. Public snapshot — **35 `.v`**, 3 `.tla`, 190/251.
 Theorem 10 условна (используются 4 A10 Axioms), Theorem 11 условна (1 A11
 Axiom), Theorem 8 — legacy model theorem с A28; A28-free concrete model —
 отдельно. TLA⁺ — bounded TLC; bridge местами open/refuted:
@@ -972,7 +972,7 @@ C2/C3 as stated: false; C6 7-field: refuted
 
 **Лицензия:** Текст – CC BY‑NC 4.0; код – MIT.  
 **Воспроизводимость:** canonical Coq corpus собирается (`EXIT 0`), но содержит
-245 Axiom commands; Theorem 1′/3.8/10/11 — conditional/model. TLA⁺ — bounded
+243 Axiom commands; Theorem 1′/3.8/10/11 — conditional/model. TLA⁺ — bounded
 TLC, bridge местами open/refuted; это не полная верификация.
 
 ---

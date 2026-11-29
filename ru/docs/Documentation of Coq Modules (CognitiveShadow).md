@@ -1,5 +1,5 @@
 # Документация модулей Coq (CognitiveShadow) — версия 2026-11
-> **Сверка 2026-11-29.** Canonical `cognitive-shadow-theorem`: **75 `.v` в `src` + 13 bridge `.v` в `tla-spec`**, **245 Axiom commands**, **305 Parameter commands (335 имён)**, 0 `Abort`, 0 `Admitted`, 0 actual admits; полная сборка `EXIT 0`. Public snapshot: **35 `.v`, 3 `.tla`**, 192/251. Theorem 8 — legacy model theorem; остаётся `A28_plasticity`; A28-free concrete model — отдельно.
+> **Сверка 2026-11-29.** Canonical `cognitive-shadow-theorem`: **75 `.v` в `src` + 13 bridge `.v` в `tla-spec`**, **243 Axiom commands**, **305 Parameter commands (335 имён)**, 0 `Abort`, 0 `Admitted`, 0 actual admits; полная сборка `EXIT 0`. Public snapshot: **35 `.v`, 3 `.tla`**, 190/251. Theorem 8 — legacy model theorem; остаётся `A28_plasticity`; A28-free concrete model — отдельно.
 
 
 
@@ -162,7 +162,7 @@ Bridge-модули: **0 `Axiom`**, 59 утверждений.
 | Модули `.v` | 75 `src` + 13 bridge | 35 |
 | `Admitted` | 0 | 0 |
 | `Abort` | 0 | 0 |
-| `Axiom` commands | 245 | 192 |
+| `Axiom` commands | 243 | 190 |
 | `Parameter` commands / имён | 305 / 335 | 251 / 280 |
 | `Qed` | 388 в `src` | — |
 | Классическая логика | требует `Print Assumptions` | — |

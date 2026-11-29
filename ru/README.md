@@ -38,9 +38,9 @@
 
 **Формальная верификация:**
 - **Coq 8.18+ canonical (`cognitive-shadow-theorem`):** 75 `.v` в `src`
-  +13 bridge `.v`, 245 Axiom commands, 305 Parameter commands (335 имён),
+  +13 bridge `.v`, 243 Axiom commands, 305 Parameter commands (335 имён),
   0 `admit`/`Abort`; full build `EXIT 0`.
-- **Public snapshot:** 35 `.v`, 192 Axiom commands, 251 Parameter commands;
+- **Public snapshot:** 35 `.v`, 190 Axiom commands, 251 Parameter commands;
   собирается отдельно (`EXIT 0`). Все 35 общих с canonical файлов
   синхронизированы (35/35 идентичны); 40 canonical-модулей остаются private
   и не синхронизируются. См. [`../PUBLIC_SCOPE.md`](../PUBLIC_SCOPE.md).
@@ -73,7 +73,7 @@
   - `shadow_masks_genius_vanity_addiction.md`
   - `shadow_masks_dynamics_resources.md`
   - `shadow_masks_civilization.md`
-- `src/` — публичный Coq snapshot: 35 `.v`, 192 Axiom commands, 251 Parameter
+- `src/` — публичный Coq snapshot: 35 `.v`, 190 Axiom commands, 251 Parameter
   commands, 0 actual admits; независимая сборка — снимок, не canonical.
   - `src/Quantum/`, `src/Phenomenological/`, `src/Principles/`,
     `src/Complexity/`, `src/HigherHilbert/`, `src/Expansion/` — ядро теории

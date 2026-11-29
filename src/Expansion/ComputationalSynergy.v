@@ -46,7 +46,6 @@ Section ComputationalSynergy.
     (INR (dim_shadow (merge s1 s2)) >= INR (dim_shadow s1) + INR (dim_shadow s2) + 1)%R.
   Parameter gamma_synergy : R.          (* synergy coefficient *)
   Parameter phi_sem_above_threshold : ShadowState -> ShadowState -> Prop.
-  Axiom quarantine_condition : forall s1 s2, phi_sem_above_threshold s1 s2 -> True.
 
   (* Axiom A13: non‑linear computational synergy *)
   Axiom A13_computational_synergy : forall s1 s2,
