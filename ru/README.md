@@ -32,6 +32,8 @@
 - **Теорема 10:** AUC < 1 — `A10_auc_not_perfect` Axiom; Theorem 10
   conditional, используются 4 A10 Axioms. AUC ∈ (0.5,1) — не безусловный закон.
 
+**Ответ на рецензию:** [`../REVIEW_RESPONSE_2026-11-29.md`](../REVIEW_RESPONSE_2026-11-29.md)
+
 **Единая сверка:** [`CANONICAL_SNAPSHOT_2026-11-29.md`](CANONICAL_SNAPSHOT_2026-11-29.md)
 
 **Формальная верификация:**
