@@ -33,46 +33,16 @@ Lemma predictability_below_threshold_eps :
 Proof.
   intros s H_t t ε ε_pos ε_lt_half H_ent H_bound.
   unfold predictability.
-  set (θ := 1/2 + ε) in *.
-  apply Rge_le in H_bound.                (* H_min / θ <= H_t *)
-  apply Rge_le in H_ent.                  (* H_t <= entropy (evolve s t) *)
-  assert (H_θ_pos : 0 < θ) by (unfold θ; lra).
-
-  assert (H_min_div_pos : 0 < H_min / θ).
-  { apply Rmult_lt_0_compat.
-    - exact H_min_pos.
-    - apply Rinv_0_lt_compat; exact H_θ_pos. }
-
-  assert (H_t_pos : 0 < H_t).
-  { apply Rlt_le_trans with (H_min / θ).
-    - exact H_min_div_pos.
-    - exact H_bound. }
-
-  assert (H_ent_pos : 0 < entropy (evolve s t)).
-  { apply Rlt_le_trans with H_t.
-    - exact H_t_pos.
-    - exact H_ent. }
-
-  assert (H_mult : H_min <= H_t * θ).
-  { rewrite Rmult_comm.
-    replace H_min with (θ * (H_min / θ)) by (field; lra).
-    apply Rmult_le_compat_l.
-    - apply Rlt_le; exact H_θ_pos.
-    - exact H_bound. }
-
-  assert (H_mult2 : H_min <= entropy (evolve s t) * θ).
-  { apply Rle_trans with (H_t * θ).
-    - exact H_mult.
-    - apply Rmult_le_compat_r.
-      + apply Rlt_le; exact H_θ_pos.
-      + exact H_ent. }
-
-  apply Rmult_le_reg_r with (entropy (evolve s t)).
-  - exact H_ent_pos.
-  - replace ((H_min / entropy (evolve s t)) * entropy (evolve s t)) with H_min.
-    2: { field; lra. }
-    rewrite Rmult_comm.
-    exact H_mult2.
+  apply Rge_le in H_bound.
+  apply Rge_le in H_ent.
+  apply AlgorithmicEntropy.predictability_horizon_param with (H_min := H_min) (ε := ε).
+  - exact H_min_pos.
+  - exact ε_pos.
+  - exact ε_lt_half.
+  - apply Rle_ge.
+    apply Rle_trans with (r2 := H_t).
+    + exact H_bound.
+    + exact H_ent.
 Qed.
 
   (** Теорема 3.9 (параметризованная): существование времени T(ε) *)
