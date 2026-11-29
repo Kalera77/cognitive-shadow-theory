@@ -98,13 +98,12 @@ Section InterfaceParams.
   Axiom beta_pos  : beta > 0.
 
   (* Interface dynamics constants *)
-  Parameter gamma delta_ eta epsilon theta_S zeta : R.
+  Parameter gamma delta_ eta epsilon zeta : R.
   Axiom gamma_pos   : gamma > 0.
   Axiom delta_pos   : delta_ > 0.
   Axiom eta_pos     : eta > 0.
   Axiom epsilon_pos : epsilon > 0.
   Axiom zeta_pos    : zeta > 0.
-  Axiom theta_S_val : theta_S = 0.5.  (* fixed value *)
 
   (* Maximum values of input signals *)
   Parameter U_max I_max N_max : R.
@@ -119,6 +118,9 @@ Section InterfaceParams.
   Axiom noise_norm_bound : 0 <= noise_norm <= N_max.
 End InterfaceParams.
 
+(* Fixed interface constant: definition, not an Axiom. *)
+Definition theta_S : R := 0.5.
+
 (* Parameters for quantum error correction *)
 Definition epsilon_qec : R := 0.1.   (* from A25 *)
 
@@ -130,9 +132,8 @@ Axiom rho_in_01 : 0 < rho < 1.
 Axiom Delta_crit_nonneg : Delta_crit >= 0.
 Axiom eta_refl_pos : eta_refl > 0.
 
-(* Parameters for resonance limit (Theorem 2) *)
-Parameter rho_max : R.
-Axiom rho_max_val : rho_max = 0.85.
+(* Fixed resonance constant: definition, not an Axiom. *)
+Definition rho_max : R := 0.85.
 
 (* Minimum entropy for meaningful communication *)
 Parameter H_min : R.

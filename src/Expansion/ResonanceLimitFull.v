@@ -15,13 +15,7 @@ Section ResonanceLimitFull.
   Variable mutual_info : ShadowState -> ShadowState -> R.
   Variable entropy : ShadowState -> R.
 
-  (* Minimum entropy required for meaningful communication *)
-  Parameter H_min : R.
-  Axiom H_min_pos : H_min > 0.
-    
-  (* Mutual information threshold – calibration constant of the model *)
-  Parameter rho_max : R.
-  Axiom rho_max_val : rho_max = 0.85.   (* value from GlobalParameters, repeated for local context *)
+  (* H_min and rho_max are imported from GlobalParameters. *)
 
   (* ---------- Central physical axiom ---------- *)
   (* If mutual information of two shadows exceeds rho_max, their merge

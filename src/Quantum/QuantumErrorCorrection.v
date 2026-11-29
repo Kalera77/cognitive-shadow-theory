@@ -12,12 +12,9 @@ Section QuantumErrorCorrection.
   Parameter phi_qv : QualiaVector -> R.
 
   Inductive Protocol : Type := mkProto.
-  Parameter degradation : Protocol -> R.
+  Definition epsilon : R := 0.1.
 
-  Parameter epsilon : R.
-  Axiom epsilon_pos : epsilon = 0.1.
-
-  Axiom degradation_mkProto : degradation mkProto = epsilon.
+  Definition degradation (_ : Protocol) : R := epsilon.
 
   Variable QECC : Type.
   Parameter encode : QualiaVector -> QECC.
@@ -38,7 +35,7 @@ Section QuantumErrorCorrection.
   Proof.
     intros ch q H_phi H_fid.
     exists mkProto.
-    rewrite degradation_mkProto.
+    unfold degradation, epsilon.
     lra.
   Qed.
 
@@ -50,7 +47,7 @@ Section QuantumErrorCorrection.
   Proof.
     intros ch q H_phi H_fid.
     apply (A25_quantum_correction ch q) in H_fid.
-    rewrite epsilon_pos in H_fid.
+    unfold epsilon in H_fid.
     lra.
   Qed.
 

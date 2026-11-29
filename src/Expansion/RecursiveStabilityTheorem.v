@@ -164,7 +164,7 @@ Section RecursiveStability.
       { apply Rle_trans with (0+0); [| lra].
         apply Rplus_le_compat.
         - replace (epsilon * (0 - theta_S)) with (-(epsilon * theta_S)) by ring.
-          rewrite <- Ropp_0; apply Ropp_le_contravar; apply Rmult_le_pos; [apply Rlt_le, epsilon_pos | rewrite theta_S_val; lra].
+          rewrite <- Ropp_0; apply Ropp_le_contravar; apply Rmult_le_pos; [apply Rlt_le, epsilon_pos | unfold theta_S; lra].
         - rewrite <- Ropp_0; apply Ropp_le_contravar; apply Rmult_le_pos; [apply Rlt_le, zeta_pos | apply noise_nonneg]. }
       lra. }
     assert (Sel_nonneg : 0 <= Sel A t Refl).

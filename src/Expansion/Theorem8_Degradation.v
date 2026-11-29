@@ -1,10 +1,17 @@
-(** DO NOT CITE AS A PROOF.
-    This is the legacy axiomatic model: ~30 Axioms, not a complete proof.
-    Active honest version: cosmoai-formal/src/Information/EntropyProductionDegradation.v
-    (conditional theorem with 4 hypotheses, 2 unused).
-    See FORMAL_STATUS.md and FORMAL_AUDIT_2026-11-27.md. *)
+(** LEGACY AXIOMATIC C/Sel MODEL — NOT A COMPLETE PROOF.
+    This file is a section-parameterized model with residual Axioms
+    (notably [A28_plasticity]); it is not an unconditional Theorem 8.
 
-(** * Theorem8_Degradation.v — LEGACY axiomatic model; DO NOT CITE AS PROOF. *)
+    Research bridge: src/Research/CSelBridgeConcreteFull.v instantiates the concrete C/Sel model
+    and proves the entropy degradation statement under explicit
+    [normal_profile] and [t0 < t1] conditions. The bridge does NOT remove
+    [A28_plasticity].
+
+    Product claims must not cite this file as "unconditional Theorem 8".
+    See FORMAL_STATUS.md, A28_DECISION_2026-11-28.md, and
+    src/Research/CSelBridge.md. *)
+
+(** * Theorem8_Degradation.v — LEGACY axiomatic C/Sel model; not a complete proof. *)
 
 Require Import Coq.Reals.Reals.
 Require Import Coq.Reals.RIneq.

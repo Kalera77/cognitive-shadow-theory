@@ -8,10 +8,7 @@ Import ListNotations.
 
 Local Open Scope R_scope.
 
-(* Measurement and outcome *)
-Parameter Measurement : Type.
-Parameter outcome : Measurement -> QState -> R.
-Axiom outcome_probability : forall m psi, 0 <= outcome m psi <= 1.
+(* Measurement/outcome/probability are imported from QuantumState. *)
 
 Parameter outcome_probability_nat : QState -> nat -> R.  (* renamed to avoid conflict *)
 
