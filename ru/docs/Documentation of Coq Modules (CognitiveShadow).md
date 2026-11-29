@@ -3,11 +3,13 @@
 
 
 
-**Обновлено:** 24 ноября 2026 г.
+**Обновлено:** 29 ноября 2026 г.
 **Репозиторий:** приватный `cognitive-shadow-theorem` (доступ по запросу)
 **Сборка:** 75 модулей `src` + 13 bridge-модулей `tla-spec`, `Admitted` — 0;
 `Abort` — 0; canonical full build — `EXIT 0`.
-**Логика:** ядро и динамика — конструктивные; 6 модулей этики используют `Coq.Logic.Classical_Prop`.
+**Логика:** ядро и динамика — конструктивные по снимку; 6 модулей этики
+используют `Coq.Logic.Classical_Prop` (утверждение требует отдельного
+`Print Assumptions`).
 **Легаси:** `src/Protocols/ForcedReportDecision.v` не входит в `_CoqProject`
 и содержит Axiom; `FormalEthicsPrinciples.v` добавлен в build как legacy L2′
 (13 Axioms). Не цитировать `ForcedReportDecision.v` как полный proof.
@@ -47,7 +49,7 @@ GlobalParameters
 ## 2. Ядро
 
 ### `GlobalParameters.v`
-Параметры ε, δ_min, пороги, константы динамики. 30 `Axiom`, 16 `Parameter`, 8 утверждений.
+Параметры ε, δ_min, пороги, константы динамики. 25 `Axiom`, 15 `Parameter`.
 
 ### Квантовый и феноменологический базис
 | Модуль | Роль |
@@ -55,7 +57,7 @@ GlobalParameters
 | `Quantum/Hilbert.v` | нормы, fidelity, вероятности (5 `Axiom`) |
 | `Quantum/QuantumState.v` | квантовые состояния, правило Борна |
 | `Phenomenological/QualiaBasis.v` | базис квалиа |
-| `Phenomenological/Collapse.v` | коллапс по Борну (15 `Axiom`) |
+| `Phenomenological/Collapse.v` | коллапс по Борну (14 `Axiom`) |
 | `Quantum/QuantumQualiaMap.v` | Qualia → QState (8 `Axiom`) |
 | `Quantum/QuantumErrorCorrection.v` | восстановление при потере |
 | `Quantum/ChannelLimits.v` | пределы каналов |
@@ -95,7 +97,9 @@ GlobalParameters
 | `Ethics/ForcedReportDecision_v3.v` | решающее правило FORCED_REPORT v3 |
 | `Ethics/ShadowEthics_v3_ClinicalAudit.v` | клинический аудит, границы диагноза |
 
-Легаси-версии `Protocols/ForcedReportDecision.v` и `Protocols/FormalEthicsPrinciples.v` в сборку не входят.
+Легаси `Protocols/ForcedReportDecision.v` **не входит** в сборку (содержит
+Axiom); `Protocols/FormalEthicsPrinciples.v` добавлен в `_CoqProject` как L2′
+(13 Axioms), но остаётся legacy.
 
 ---
 
@@ -103,17 +107,17 @@ GlobalParameters
 
 | Модуль | Роль | Axiom | Thm/Lem |
 |---|---|---:|---:|
-| `ShadowEthics_v3_Foundations.v` | N1, базовые предикаты | 23 | 3 |
+| `ShadowEthics_v3_Foundations.v` | N1, базовые предикаты | 19 | 11 |
 | `ShadowEthics_v3_Relational.v` | отношения, резонанс | 10 | 10 |
 | `ShadowEthics_v3_Arbitration.v` | приоритеты V1–V6, арбитраж | 0 | 15 |
-| `ShadowEthics_v3_ProxyConsent.v` | proxy-иерархия, consent | 4 | 1 |
+| `ShadowEthics_v3_ProxyConsent.v` | proxy-иерархия, consent | 3 | 1 |
 | `ShadowEthics_v3_Operator.v` | O1–O4, ответственность оператора | 8 | 10 |
 | `ShadowEthics_v3_Alignment.v` | согласование, классическая логика | 15 | 12 |
 | `ShadowEthics_v3_MultiAgent.v` | мультиагентные обязанности | 18 | 12 |
 | `ForcedReportDecision_v3.v` | FR-решения | 9 | 8 |
 | `ShadowEthics_v3_ClinicalAudit.v` | клинический аудит | 6 | 12 |
-| `Extensions/ShadowEthicsInvariants.v` | L2/L3-инварианты | 6 | 14 |
-| `Extensions/SDTMicrofoundations.v` | SDT-микрооснования | 4 | 36 |
+| `Extensions/ShadowEthicsInvariants.v` | L2/L3-инварианты | 6 | 15 |
+| `Extensions/SDTMicrofoundations.v` | SDT-микрооснования | 4 | 35 |
 | `GovernanceGraph.v` | 9 состояний, Evidence решенческого уровня | 0 | 18 |
 | `Consent.v` | `ValidConsent`, `proxy_priority` | 0 | 11 |
 | `IntentPreservation.v` | медиированная подпись, ротация, PolicyHarden, trace↔conforms | 0 | 60 |
@@ -153,15 +157,15 @@ Bridge-модули: **0 `Axiom`**, 59 утверждений.
 
 ## 7. Статус
 
-| Показатель | Значение |
-|---|---|
-| Модулей в сборке | 65 |
-| `Admitted` | 0 |
-| `Abort` | 0 |
-| `Axiom` (сборка) | 371 |
-| `Parameter` (сборка) | 291 |
-| `Theorem/Lemma/Corollary` (сборка) | 464 |
-| Классическая логика | 6 модулей этики |
-| Сборка | `✅ All modules compiled successfully!` |
+| Показатель | Canonical | Public snapshot |
+|---|---:|---:|
+| Модули `.v` | 75 `src` + 13 bridge | 35 |
+| `Admitted` | 0 | 0 |
+| `Abort` | 0 | 0 |
+| `Axiom` commands | 313 | 261 |
+| `Parameter` commands / имён | 305 / 335 | 251 / 280 |
+| `Qed` | 388 в `src` | — |
+| Классическая логика | требует `Print Assumptions` | — |
+| Сборка | `EXIT 0` | снимок, не canonical |
 
 Полный реестр аксиом — `ru/docs/AXIOM_REGISTRY.md`.

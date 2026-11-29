@@ -195,16 +195,17 @@
 
 | Аксиома | Формулировка | Статус |
 |---|---|---|
-| `A10_auc_exists` | ∃ информативный классификатор: 0.5 < AUC(c, true_label) < 1 | ✅ Доказана |
-| `A10_auc_not_perfect` | ∀ классификатор: AUC(c, true_label) < 1 | ✅ Доказана |
-| `A10_auc_above_chance` | ∀ согласованный классификатор: AUC(c, true_label) ≥ 0.5 | ✅ Доказана |
+| `A10_auc_exists` | ∃ информативный классификатор: 0.5 < AUC(c, true_label) < 1 | Axiom |
+| `A10_auc_not_perfect` | ∀ классификатор: AUC(c, true_label) < 1 | Axiom |
+| `A10_auc_above_chance` | ∀ согласованный классификатор: AUC(c, true_label) ≥ 0.5 | Axiom |
 
-**Эмпирическое подтверждение:**
-- `A10_auc_exists` подтверждено: AUC = 0.947 для CLIS vs healthy
-- `A10_auc_not_perfect` подтверждено: максимальный AUC = 0.947 < 1
-- `A10_auc_above_chance` подтверждено: контрольные задачи дают AUC ≈ 0.5
+**Эмпирическая иллюстрация:**
+- Canonical subject-wise LIS AUC = **0.86** (исторический epoch-level 0.947)
+- `A10_auc_not_perfect` согласуется с AUC < 1, но это Axiom, не доказательство
+- контрольные задачи дают AUC ≈ 0.5
 
-Теорема `SignatureObservability` переформулирована под исправленную аксиоматику и успешно доказана.
+Теорема `SignatureObservability` переформулирована под A10 Axioms и
+формализована **условно**; это не unconditional proof.
 
 ### 2.5 Итоговая статистика формального ядра (ноябрь 2026)
 
@@ -229,10 +230,10 @@
 
 | Аксиома | Модуль | Эмпирическое подтверждение |
 |---|---|---|
-| `A10_auc_exists` | `Theorem10_SignatureObservability.v` | AUC = 0.947 для CLIS vs healthy |
-| `A10_auc_not_perfect` | `Theorem10_SignatureObservability.v` | Максимальный AUC = 0.947 < 1 |
+| `A10_auc_exists` | `Theorem10_SignatureObservability.v` | Canonical LIS AUC = 0.86 (epoch-level 0.947 historical) |
+| `A10_auc_not_perfect` | `Theorem10_SignatureObservability.v` | AUC < 1 — Axiom; canonical 0.86 |
 | `A10_auc_above_chance` | `Theorem10_SignatureObservability.v` | Контрольные задачи: AUC ≈ 0.5 |
-| `A28_stress_degradation` | `Theorem8_Degradation.v` | Reyes et al. (2020): кортизол снижает метакогнитивную точность |
+| `A28_stress_degradation` | `Theorem8_Degradation.v` | Model-level; A28 primitive |
 | `A27_noise_dominates` | `InterfacesTheorem6.v` | Reyes et al. (2020), Silva et al. (2015) |
 
 Остальные содержательные гипотезы требуют отдельной переаудитации после расширения дерева.

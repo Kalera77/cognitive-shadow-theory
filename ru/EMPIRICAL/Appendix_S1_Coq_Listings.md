@@ -54,6 +54,12 @@ Coq 8.18.0); public snapshot — 35 `.v`. Не все модули unconditional
 | 9 | О рекурсивной устойчивости | При φ(refl) ≤ φ_crit наступает коллапс | `RecursiveStabilityTheorem.v` |
 | **10** | **О принципе наблюдаемости сигнатур** | **Неинъективность; AUC < 1 — A10 Axiom** | **`Theorem10_SignatureObservability.v` (conditional)** |
 | 11 | О безопасности FORCED_REPORT | Отсутствие ложноположительных диагнозов | `Theorem11_FORCED_REPORT_Safety.v` (1 A11 Axiom) |
+
+**Статусы:** 1′ и 3.8 — conditional/model (16 и 8 Axioms); 3.9 — primitive
+model (0 local Axioms; глобальные `M_pos`/`H_min_pos`); 8 — model с
+`A28_plasticity`; 10 — conditional (4 используемых A10 Axioms); 11 —
+conditional (1 A11 Axiom). «Formal theorem» в этой таблице не означает
+unconditional.
 ---
 
 ## S1.2. Глобальные параметры (`GlobalParameters.v`)
@@ -114,9 +120,11 @@ Axiom min_profile_variation :
 
 ---
 
-## S1.3. Теорема 1′ – существование когнитивной тени (`CognitiveShadow_Complete.v`)
+## S1.3. Theorem 1′ (`CognitiveShadow_Complete.v`) — conditional
 
-Содержит конструктивное доказательство существования неформализуемого остатка.
+Содержит условную формализацию существования неформализуемого остатка:
+16 local Axioms, ~30 project assumptions по header. Листинг ниже — схема, а
+не unconditional proof.
 
 ```coq
 Require Import CognitiveShadow.GlobalParameters.
@@ -189,9 +197,12 @@ End InterfacesTheorem6.
 
 ---
 
-## S1.5. Теорема 10 – принцип наблюдаемости сигнатур (`Theorem10_SignatureObservability.v`)
+## S1.5. Theorem 10 (`Theorem10_SignatureObservability.v`) — conditional
 
-Новый модуль, формализующий эпистемологический предел: сигнатуры существуют, неинъективны, реконструкция ограничена, AUC ∈ (0.5, 1).
+Модуль формализует эпистемический предел: сигнатуры неинъективны,
+реконструкция ограничена. Theorem 10 **conditional**: используются 4 A10
+Axioms; `AUC < 1` — `A10_auc_not_perfect` Axiom. Листинг ниже — историческая
+схема, не точный текущий файл.
 
 ```coq
 Require Import CognitiveShadow.GlobalParameters.
@@ -209,7 +220,7 @@ Section SignatureObservability.
 
   Axiom physical_dist_nonneg, physical_dist_sym, physical_dist_triangle, physical_dist_id.
 
-  (* Четыре аксиомы Теоремы 10 *)
+  (* A10 axioms: в текущей теореме используются 4; AUC<1 — A10_auc_not_perfect *)
   Axiom A10_signature_exists : forall s, exists p, signature_map s = p.
   Axiom A10_non_injective : exists s1 s2, s1 <> s2 /\ signature_map s1 = signature_map s2.
   Axiom A10_bounded_accuracy :
@@ -231,9 +242,13 @@ End SignatureObservability.
 
 ---
 
-## S1.5а. Теорема 3.9 — предел паразитизма / коллапс разнообразия (`ParasitismTheorem.v`)
+## S1.5а. Theorem 3.9 — primitive parasitism (`ParasitismTheorem.v`)
 
-Формализует безусловный предел любого процесса, монотонно снижающего энтропию наблюдаемых состояний. Историческое название — «предел паразитизма»; рабочее — «коллапс разнообразия».
+Формализует **model-предел для primitive parasitism** (`φ_refl = 0`):
+процесс с монотонно растущей энтропией теряет предсказуемость за конечное
+время. Это не безусловный закон для любого процесса. Листинг ниже —
+историческая схема с локальными `entropy_nonneg`/`evolve_base`; canonical
+`Print Assumptions` использует глобальные `M_pos`/`H_min_pos`.
 
 ```coq
 Require Import Coq.Reals.Reals.

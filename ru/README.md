@@ -24,7 +24,9 @@
 
 **Эмпирика:**
 - **AUC = 0.947** для детекции LIS vs healthy (epoch-level, GroupKFold); subject-wise revision — **0.86**, см. `EMPIRICAL/Article.md`
-- **AUC = 0.887** при кросс-популяционной валидации (Random Forest + SMOTE)
+- **Кросс-популяционный перенос (DOC → CLIS):** исторический AUC 0.887
+  **не воспроизводится**; canonical 0.706–0.748, критерий фальсификации
+  сработал (`FALSIFICATION_RECORD_PHI_2026-11.md`).
 - **Специфичность подтверждена:** AUC ≈ 0.5 для контрольных задач (сон, пол, эпилепсия)
 - **Параметр A (Awareness)** подтверждён (p = 0.045)
 - **Теорема 10:** AUC < 1 — `A10_auc_not_perfect` Axiom; Theorem 10
