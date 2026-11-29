@@ -1,7 +1,10 @@
 # Shadow Ethics: Formal Principles for Cognitive Systems  
 ## (Обновлённая версия, интегрирующая Formal_Ethics_Specification)
 
-> **Статус:** Формальная спецификация (верифицируема в Coq 8.18+ и TLA⁺)  
+> **Статус:** **DEPRECATED / ARCHIVE.** Историческая спецификация; не
+> использовать как proof-манифест. Актуально: L2 — P1/P5/P6, P2/P3
+> постулированы; `ForcedReportDecision.v` не входит в `_CoqProject` и содержит
+> Axiom; TLA — bounded checks.
 > **Автор:** Калинин Валерий Сергеевич  
 > **Дата:** 8 июля 2026 г. (версия 2.0 — объединение с Formal_Ethics_Specification)  
 > **Основание:** Теорема 1′, Теорема 9, Теорема 10, Постулат P1, аксиомы A27–A29, динамические параметры R, T, A, F  

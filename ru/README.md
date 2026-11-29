@@ -27,12 +27,19 @@
 - **AUC = 0.887** при кросс-популяционной валидации (Random Forest + SMOTE)
 - **Специфичность подтверждена:** AUC ≈ 0.5 для контрольных задач (сон, пол, эпилепсия)
 - **Параметр A (Awareness)** подтверждён (p = 0.045)
-- **Теорема 10:** AUC любого классификатора сознания ∈ (0.5, 1) — условно, при 5 A10 Axioms
+- **Теорема 10:** AUC < 1 — `A10_auc_not_perfect` Axiom; Theorem 10
+  conditional, используются 4 A10 Axioms. AUC ∈ (0.5,1) — не безусловный закон.
 
 **Формальная верификация:**
-- **Coq 8.18+ snapshot:** 35 модулей (public subset), 0 `admit`, **0 `Abort`**; полный canonical 43/307/288 — в private theorem
-- **TLA⁺ 2.19 (TLC):** 225 000 различных состояний, глубина 22 — bounded check; C2/C3 в исходной форме false, C6 7-field refuted (`tla-spec/`)
-- **3 из 4 SDT-мостов доказаны** как теоремы (immiseration→P2, elite→P2, fiscal→P3); 1 мост-аксиома (SG→P6) документирован в `EXTENSIONS/Microfoundations_for_SDT.md` §6.10
+- **Coq 8.18+ canonical (`cognitive-shadow-theorem`):** 75 `.v` в `src`
+  +13 bridge `.v`, 313 Axiom commands, 305 Parameter commands (335 имён),
+  0 `admit`/`Abort`; full build `EXIT 0`.
+- **Public snapshot:** 35 `.v`, 261 Axiom commands, 251 Parameter commands;
+  это снимок, а не canonical corpus.
+- **TLA⁺:** bounded TLC; `225 000 / 22` — устаревший снимок; C2/C3 false,
+  C6 7-field refuted. Это не полная верификация.
+- **3 из 4 SDT-мостов** — теоремы (immiseration→P2, elite→P2, fiscal→P3);
+  1 мост-аксиома (SG→P6) в `EXTENSIONS/Microfoundations_for_SDT.md` §6.10.
 
 ### Структура репозитория
 
@@ -56,7 +63,8 @@
   - `shadow_masks_genius_vanity_addiction.md`
   - `shadow_masks_dynamics_resources.md`
   - `shadow_masks_civilization.md`
-- `src/` — публичное ядро Coq (35 модулей, 0 `admit`, 0 `Abort`; независимая сборка не запускалась)
+- `src/` — публичный Coq snapshot: 35 `.v`, 261 Axiom commands, 251 Parameter
+  commands, 0 actual admits; независимая сборка — снимок, не canonical.
   - `src/Quantum/`, `src/Phenomenological/`, `src/Principles/`,
     `src/Complexity/`, `src/HigherHilbert/`, `src/Expansion/` — ядро теории
   - `src/Ethics/` — этика v3 (6 модулей: Foundations, Relational, Arbitration, ProxyConsent, Alignment, MultiAgent)
@@ -138,6 +146,6 @@ bibtex
   month = {November},
   version = {3.2},
   url = {https://github.com/Kalera77/cognitive-shadow-theory},
-  note = {v3.2: 35 public Coq modules (0 admit); full canonical 43 in private theorem}
+  note = {v3.2: 35 public Coq modules (0 admit); canonical 75 src +13 bridge in private theorem}
 }
 Лицензия: тексты и формальные доказательства — CC BY-NC 4.0; код — proprietary; коммерческое использование теории — только по лицензии.

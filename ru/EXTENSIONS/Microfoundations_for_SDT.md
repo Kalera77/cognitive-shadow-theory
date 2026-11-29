@@ -374,7 +374,9 @@ $$SG(t) = w_1 \cdot SG_{trust}(t) + w_2 \cdot SG_{shadow}(t) + w_3 \cdot SG_{emi
 В репозитории существуют **два независимых формальных представления** одних и тех же шести принципов. Это осознанный архитектурный выбор, а не упущение.
 
 **L2 — agent-level, per-action** (`ShadowEthics_v3_*.v`, 9 модулей):
-- P1–P6 как предикаты `Impermissible : Agent → Agent → Action → Time → Prop`, выведенные из единственной нормативной аксиомы N1.
+- P1–P6 как предикаты `Impermissible : Agent → Agent → Action → Time → Prop`.
+  Из N1 выводятся P1/P5/P6; P2/P3 постулированы/операторские, а не выведены
+  напрямую.
 - **Статус:** 0 `admit` во всех модулях. Внутренне интегрирован: `Arbitration` использует `Violation`, `Operator` связывает O1–O4 с P1–P6, `ClinicalAudit` использует `Decision`.
 - **Сильные стороны:** реальные выводы P1/P5/P6 из N1 (`P1_FrameA/B/C`, `P5_FrameA/B/C`, `P6_FrameA/B/C`), арбитраж с приоритетами (`P3_overrides_P6`, `P4_overrides_P5`), операторская этика (`ethics_requires_operator_layer`), клинический аудит (`no_CP_None_from_activation`).
 - **Слабые стороны:** не работает с агрегатными состояниями. P2 и P3 **не имеют прямых выводов из N1** (только P1, P5, P6).
@@ -409,12 +411,12 @@ $$SG(t) = w_1 \cdot SG_{trust}(t) + w_2 \cdot SG_{shadow}(t) + w_3 \cdot SG_{emi
 
 **Относятся** (потенциально могут быть агрегированы в L3):
 
-- `Foundations.v`: `P6_FrameA`, `P6_FrameB`, `P6_FrameC` — единственный принцип, для которого выводы из N1 уже есть в L2.
-- `Relational.v`: `P1_Frame*`, `P5_Frame*`. Замечание: P1 в SDT v3.2 **удалён** как семантическая ошибка — Theorem 1′ (`CognitiveShadow_Complete.v`) утверждает невозможность клонирования, что *защищает* разнообразие, а не угрожает ему. См. §6.11.
+- `ShadowEthics_v3_Foundations.v`: `P6_FrameA`, `P6_FrameB`, `P6_FrameC` — единственный принцип, для которого выводы из N1 уже есть в L2.
+- `ShadowEthics_v3_Relational.v`: `P1_Frame*`, `P5_Frame*`. Замечание: P1 в SDT v3.2 **удалён** как семантическая ошибка — Theorem 1′ (`CognitiveShadow_Complete.v`) утверждает невозможность клонирования, что *защищает* разнообразие, а не угрожает ему. См. §6.11.
 
 **Не относятся** (не используются SDT, и не должны):
 
-- `Arbitration.v`, `Operator.v`, `Alignment.v`, `MultiAgent.v`, `ProxyConsent.v`, `ClinicalAudit.v`, `ForcedReportDecision_v3.v`.
+- `ShadowEthics_v3_Arbitration.v`, `ShadowEthics_v3_Operator.v`, `ShadowEthics_v3_Alignment.v`, `ShadowEthics_v3_MultiAgent.v`, `ShadowEthics_v3_ProxyConsent.v`, `ShadowEthics_v3_ClinicalAudit.v`, `ForcedReportDecision_v3.v`.
 
 Эти модули — независимые приложения той же этики. У них своя аудитория и свои задачи. Отсутствие связи с SDT — нормальное разделение, а не дефект.
 
@@ -433,7 +435,7 @@ $$SG(t) = w_1 \cdot SG_{trust}(t) + w_2 \cdot SG_{shadow}(t) + w_3 \cdot SG_{emi
 **Для P2 и P3 в L2 пока нет прямых выводов из N1:**
 
 - P2 (запрет провокации коллапса): в L2 есть `SelfHarm`, `HarmedPatient`, `M2`, но нет теоремы «провокация коллапса непозволительна».
-- P3 (обязательство поддержки): в L2 есть `ProvidesSupport` (в `Operator.v`), `TherapeuticException` (в `ProxyConsent.v`), но нет общей теоремы «если φ < φ_crit и нет поддержки — нарушение».
+- P3 (обязательство поддержки): в L2 есть `ProvidesSupport` (в `ShadowEthics_v3_Operator.v`), `TherapeuticException` (в `ShadowEthics_v3_ProxyConsent.v`), но нет общей теоремы «если φ < φ_crit и нет поддержки — нарушение».
 
 Прежде чем агрегировать P2/P3 в L3, нужно добавить соответствующие теоремы в L2. Это отдельная работа.
 

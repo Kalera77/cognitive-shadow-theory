@@ -8,7 +8,9 @@
 
 ## S1.0. Автоматическая верификация (make verify)
 
-Полная формализация теории когнитивной тени состоит из **43 модулей Coq** (CIC, версия 8.18.0).  
+Canonical Coq corpus: **75 `.v` в `src` +13 bridge `.v` в `tla-spec`** (CIC,
+Coq 8.18.0); public snapshot — 35 `.v`. Не все модули unconditional: есть
+313 Axiom commands.
 Сборка и проверка всех модулей выполняется единой командой `make verify` в воспроизводимом Docker-окружении. Процесс включает:
 - компиляцию каждого `.v` файла с последовательным разрешением зависимостей;
 - проверку всех доказательств (тактики не содержат `admit` или `Abort`, каждый скрипт завершается `Qed`);
@@ -22,8 +24,8 @@
 ...
 ==> Compiling src/Expansion/CognitiveShadow_Complete.v ... OK
 ==> Compiling src/Expansion/Theorem10_SignatureObservability.v ... OK
-==> Compiling src/Ethics/ForcedReportDecision.v ... OK
-==> Compiling src/Ethics/FormalEthicsPrinciples.v ... OK
+# src/Protocols/ForcedReportDecision.v — NOT in _CoqProject; contains Axiom
+==> Compiling src/Protocols/FormalEthicsPrinciples.v ... OK  # legacy L2′, 13 Axioms
 ==> Compiling src/Expansion/InterfacesMatrix.v ... OK
 ✅ All modules compiled successfully!
 ```
@@ -48,10 +50,10 @@
 | 5 | Стабильность каскадного слияния | Ограничение на ассоциативность merge | `CascadeMergeStability.v` |
 | 6 | О перераспределении ресурсов интерфейсов | Динамика C, S, I при дисбалансе | `InterfacesTheorem6.v` |
 | 7 | О пределе управляемости интерфейсов | Минимальное время переключения профиля | `InterfacesTheorem7.v` |
-| 8 | О деградации φ(refl) | Хронический дисбаланс → необратимая деградация | `Theorem8_Degradation.v` |
+| 8 | О деградации φ(refl) | Хронический дисбаланс → деградация | `Theorem8_Degradation.v` (model, A28) |
 | 9 | О рекурсивной устойчивости | При φ(refl) ≤ φ_crit наступает коллапс | `RecursiveStabilityTheorem.v` |
-| **10** | **О принципе наблюдаемости сигнатур** | **Неинъективность сигнатур, AUC ∈ (0.5, 1)** | **`Theorem10_SignatureObservability.v`** |
-| 11 | О безопасности FORCED_REPORT | Отсутствие ложноположительных диагнозов | `ForcedReportDecision.v` |
+| **10** | **О принципе наблюдаемости сигнатур** | **Неинъективность; AUC < 1 — A10 Axiom** | **`Theorem10_SignatureObservability.v` (conditional)** |
+| 11 | О безопасности FORCED_REPORT | Отсутствие ложноположительных диагнозов | `Theorem11_FORCED_REPORT_Safety.v` (1 A11 Axiom) |
 ---
 
 ## S1.2. Глобальные параметры (`GlobalParameters.v`)
@@ -269,9 +271,12 @@ End ParasitismTheorem.
 ```
 ---
 
-## S1.6. Формальная звуковость FORCED_REPORT (`ForcedReportDecision.v`)
+## S1.6. FORCED_REPORT (`ForcedReportDecision.v`) — не proof
 
-Доказывает, что переход в состояние `CONSCIOUS_LOCKED` происходит только при выполнении всех триггеров, и протокол согласован с Shadow Ethics.
+**Статус:** `src/Protocols/ForcedReportDecision.v` не входит в `_CoqProject`
+и содержит `Axiom shadow_ethics_principle_3`. Приведённый ниже листинг —
+иллюстративный фрагмент, а не компилируемое доказательство. Theorem 11
+формализована отдельно в `Theorem11_FORCED_REPORT_Safety.v` (1 A11 Axiom).
 
 ```coq
 Require Import CognitiveShadow.GlobalParameters.
@@ -315,9 +320,11 @@ End ForcedReportDecision.
 
 ---
 
-## S1.7. Шесть принципов Shadow Ethics (`FormalEthicsPrinciples.v`)
+## S1.7. Shadow Ethics (`FormalEthicsPrinciples.v`) — conditional
 
-Формальная верификация этических инвариантов.
+`FormalEthicsPrinciples.v` — legacy L2′ с 13 Axioms. L2 выводит P1/P5/P6;
+P2/P3 постулированы. Ниже — иллюстративные фрагменты, не доказательство всех
+шести принципов.
 
 ```coq
 Require Import CognitiveShadow.GlobalParameters.
@@ -444,7 +451,14 @@ Lemma scalar_model_equivalence : ... (* φ_matrix при равных весах
 
 ## S1.9. Заключение
 
-Приведённые выдержки демонстрируют, что все **11 теорем** теории когнитивной тени (включая Теоремы 3.8–3.12, Теорему 10, формальную верификацию FORCED_REPORT, Shadow Ethics и матричную модель) формально сформулированы в Coq 8.18+; Theorem 10/11 условны (5 A10 / 1 A11 Axioms), snapshot — 307 Axioms / 288 Parameters. Особое место занимает **Теорема 3.9 (Предел паразитизма / Коллапс разнообразия)** — она имеет 0 локальных Axioms (глобальные константы остаются) и является теоретическим ядром прикладной платформы (private). Полные скрипты доказательств доступны в репозитории.
+Приведённые выдержки демонстрируют, что 11 теоретических линий и их
+Coq-модули **сформулированы и собираются** в Coq 8.18+ (canonical: 75 `.v`,
+313 Axiom commands, 305 Parameter commands/335 имён, full build `EXIT 0`).
+Theorem 1′/3.8/10/11 — conditional/model; Theorem 8 — model theorem с A28;
+`ForcedReportDecision.v` не входит в `_CoqProject` и содержит Axiom;
+`FormalEthicsPrinciples.v` — legacy L2′ с 13 Axioms. Theorem 3.9 имеет
+0 локальных Axioms, но глобальные `M_pos`/`H_min_pos` остаются. Public
+snapshot — 35 `.v`, 261/251.
 
 **Цитирование:**  
 ```bibtex

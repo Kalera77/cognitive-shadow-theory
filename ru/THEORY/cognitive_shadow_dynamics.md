@@ -471,7 +471,7 @@ M_max = (Σ_k α_k)(γ U_max + δ I_max + η N_max) + (Σ_k β_k)(ε (U_max + |�
    c. НИ ОДИН согласованный классификатор не хуже случайного: ∀ c: P → bool, AUC(c, true_label) ≥ 0.5.
 
 **Доказательство:** формализовано в Coq в `Theorem10_SignatureObservability.v`
-(файла `Theorem10_Axioms_Corrected.v` в корпусе нет). Theorem 10 **условна**:
+(файла с именем Theorem10_Axioms_Corrected в корпусе нет). Theorem 10 **условна**:
 используются A10-аксиомы (`A10_signature_exists`, `A10_non_injective`,
 `A10_bounded_accuracy`, `A10_auc_exists`, `A10_auc_not_perfect`), причём
 `A10_auc_above_chance` не входит в `Print Assumptions` теоремы. Неинъективность

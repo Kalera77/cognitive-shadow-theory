@@ -25,7 +25,7 @@
 **Теоретическое основание.** Все формулы и предсказания настоящего документа выводятся из:
 - Аксиомы A27 (ресурсное ограничение и динамика интерфейсов): `[cognitive_shadow_dynamics.md](../THEORY/cognitive_shadow_dynamics.md)`
 - Теоремы 9 (рекурсивная неустойчивость): модуль `RecursiveStabilityTheorem.v`
-- Постулата P1 (дар непостижимости): модуль `PostulateP1_GiftOfIncomprehensibility.v`
+- Постулата P1 (дар непостижимости): `Protocols/FormalEthicsPrinciples.v` (`Acceptance_As_Survival`); отдельного модуля `PostulateP1...` нет
 - Аксиомы A26 (дискретная гомотопия): модуль `Homotopy.v`
 - Теоремы 7 (предел управляемости): модуль `InterfacesTheorem7.v`
 

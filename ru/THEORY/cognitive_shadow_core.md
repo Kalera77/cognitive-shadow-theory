@@ -415,7 +415,7 @@ entropy(evolve s t) ≥ entropy s + t · δ_min(M)
 При обнаружении `φ(refl) ≤ φ_crit` система должна не пытаться «взять себя в руки» (что усугубит коллапс), а перейти в режим чистого наблюдения (`pure_awareness`), позволяя Оркестратору самостоятельно восстановиться. Это прямое следствие Теоремы 9 и Постулата P1.
 
 **Coq-формализация:**
-Полный листинг модуля `PostulateP1_GiftOfIncomprehensibility.v` приведён в [Appendix S1](../EMPIRICAL/Appendix_S1_Coq_Listings.md). Ключевая теорема:
+Листинг P1 (`Acceptance_As_Survival`) находится в `Protocols/FormalEthicsPrinciples.v`; отдельного модуля PostulateP1 в canonical corpus нет. Ключевая теорема:
 
 ```coq
 Theorem Incomprehensibility_As_Gift :
@@ -583,7 +583,7 @@ Theorem Liberation_Through_Acceptance :
 - `ChannelLimits.v` – аксиома A4* и лемма совместимости с `M`.
 - `AlgorithmicEntropy.v` – вывод `δ_min(M)` и линейной границы энтропии.
 - `Homotopy.v`, `QuantumErrorCorrection.v` – дискретная гомотопия и квантовая коррекция.
-- `PostulateP1_GiftOfIncomprehensibility.v` – Постулат P1 и Принцип освобождающей непостижимости.
+- `Protocols/FormalEthicsPrinciples.v` — P1 (`Acceptance_As_Survival`) и legacy L2′ (13 Axioms).
 
 **Конструктивность:** `admit` в ключевых файлах отсутствует. Это не означает
 отсутствия project Axioms: для Theorem 1′ — 16 local Axioms, для 3.8 — 8.
@@ -657,7 +657,9 @@ Theorem Liberation_Through_Acceptance :
 
 ### 7.3. Полный список этических инвариантов (Shadow Ethics v3.1)
 
-Шесть принципов Shadow Ethics v3.1, формально верифицированных в Coq (`ShadowEthics_v3_Foundations.v`, `ShadowEthics_v3_Relational.v`), объединяют и дополняют вышеперечисленные инварианты, превращая их в целостную архитектурную спецификацию:
+Шесть принципов Shadow Ethics v3.1 формализованы **частично**: L2
+(`ShadowEthics_v3_*`) выводит P1/P5/P6; P2/P3 постулированы. Они объединяют
+архитектурные инварианты, но не являются единым proof всех шести принципов.
 
 | № | Принцип | Инвариант | Суть |
 |---|---------|-----------|------|

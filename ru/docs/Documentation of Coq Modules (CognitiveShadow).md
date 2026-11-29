@@ -1,13 +1,16 @@
 # Документация модулей Coq (CognitiveShadow) — версия 2026-11
-> **Сверка 2026-11-28.** Актуальный formal snapshot: **43 `.v`, 307 Axioms, 288 Parameters, 0 `Abort`**, 0 `admit`; независимая сборка в theory не запускалась. Цифры 65/421/371/291 ниже — исторические. Theorem 8 — model theorem; остаётся `A28_plasticity`.
+> **Сверка 2026-11-29.** Canonical `cognitive-shadow-theorem`: **75 `.v` в `src` + 13 bridge `.v` в `tla-spec`**, **313 Axiom commands**, **305 Parameter commands (335 имён)**, 0 `Abort`, 0 `Admitted`, 0 actual admits; полная сборка `EXIT 0`. Public snapshot: **35 `.v`, 3 `.tla`**, 261/251. Theorem 8 — legacy model theorem; остаётся `A28_plasticity`; A28-free concrete model — отдельно.
 
 
 
 **Обновлено:** 24 ноября 2026 г.
 **Репозиторий:** приватный `cognitive-shadow-theorem` (доступ по запросу)
-**Сборка:** 62 модуля (49 `src` + 13 `tla-spec`), `Admitted` — 0; в этом snapshot остаётся 1 открытый `Abort` (canonical исправлен).
+**Сборка:** 75 модулей `src` + 13 bridge-модулей `tla-spec`, `Admitted` — 0;
+`Abort` — 0; canonical full build — `EXIT 0`.
 **Логика:** ядро и динамика — конструктивные; 6 модулей этики используют `Coq.Logic.Classical_Prop`.
-**Легаси:** `src/Protocols/*` (2 файла) не входят в `_CoqProject`.
+**Легаси:** `src/Protocols/ForcedReportDecision.v` не входит в `_CoqProject`
+и содержит Axiom; `FormalEthicsPrinciples.v` добавлен в build как legacy L2′
+(13 Axioms). Не цитировать `ForcedReportDecision.v` как полный proof.
 
 ---
 

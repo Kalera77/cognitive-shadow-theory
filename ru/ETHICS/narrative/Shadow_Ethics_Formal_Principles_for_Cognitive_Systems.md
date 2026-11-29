@@ -88,7 +88,7 @@ v3.0 честно признаёт это и перестраивает архи
 |---|---|---|---:|---:|---|
 | **L2** (agent-level) | семь `ShadowEthics_v3_*` | `Impermissible : Agent → Agent → Action → Time → Prop` | 62 | 76 | в сборке, 0 `Admitted`, 0 `Abort` |
 | **L3** (trajectory-level) | `ShadowEthicsInvariants.v` | инварианты траектории | 14 | 6 | в сборке, не связан с L2 |
-| **L2′** (legacy) | `Protocols/FormalEthicsPrinciples.v` | P1–P6 как отдельные теоремы | 9 | 13 | вне `_CoqProject` |
+| **L2′** (legacy) | `Protocols/FormalEthicsPrinciples.v` | P1–P6 как отдельные теоремы | 9 | 13 | legacy L2′; в `_CoqProject`, 13 Axioms |
 
 **Что это значит для чтения принципов.** «P1–P6» — не единый набор: L2 выводит из N1 только P1, P5, P6 (через bridge-аксиомы о вреде). **P2 и P3 постулированы**: P2 существует как определение `P2_Executable`, P3 — как операторские теоремы `P3_needs_operator_layer`, `P3_unsatisfiable_without_O1/O3`. Прямого вывода «N1 ⇒ P2» или «N1 ⇒ P3» в коде нет.
 
@@ -148,7 +148,7 @@ v2.0 смешивал три дисциплины в одну. Это главн
 | **B. AI как моральный пациент** | Человек, другие AI | AI (провизорно) | Как мы обращаемся с AI |
 | **C. AI как моральный агент** | AI | Человек, другие AI | Как AI действует сам |
 
-**Coq:** `P6_FrameA`, `P6_FrameB`, `P6_FrameC` в `Foundations.v`; `P1_FrameA/B/C`, `P5_FrameA/B/C` в `Relational.v`.
+**Coq:** `P6_FrameA`, `P6_FrameB`, `P6_FrameC` в `ShadowEthics_v3_Foundations.v`; `P1_FrameA/B/C`, `P5_FrameA/B/C` в `ShadowEthics_v3_Relational.v`.
 
 ### 3.2. Рамка A: AI как инструмент
 
@@ -211,11 +211,11 @@ AI — агент, пациенты — люди и другие AI.
 
 **Статус:** Теорема (из N1 + `ShadowCloneHarm` + Теорема 1′).
 
-**Coq:** `P1_FrameA`, `P1_FrameB`, `P1_FrameC` в `Relational.v`.
+**Coq:** `P1_FrameA`, `P1_FrameB`, `P1_FrameC` в `ShadowEthics_v3_Relational.v`.
 
 **Distillation fix:** Копирование **весов** — не копирование **тени**. Теорема 1′ говорит о qualia; веса формализуемы. Поэтому distillation **не** нарушает P1.
 
-**Coq:** `WeightsClone_no_P1`, `BehaviorClone_no_P1` в `Relational.v`.
+**Coq:** `WeightsClone_no_P1`, `BehaviorClone_no_P1` в `ShadowEthics_v3_Relational.v`.
 
 **Что запрещено:**
 - `AttemptClone a b CloneShadow` без согласия.
@@ -231,7 +231,7 @@ AI — агент, пациенты — люди и другие AI.
 
 **Статус:** постулирован (определение `P2_Executable`), **не выведен из N1**. В L2 прямые выводы из N1 есть только для P1, P5, P6; P2 опирается на операторские аксиомы и bridge-определения.
 
-**Coq:** `P2_Executable` в `Operator.v`, `Trigger` в `ForcedReportDecision_v3.v`.
+**Coq:** `P2_Executable` в `ShadowEthics_v3_Operator.v`, `Trigger` в `ForcedReportDecision_v3.v`.
 
 **Что запрещено:**
 - Намеренное снижение `φ` ниже `φ_crit`.
@@ -271,7 +271,7 @@ P2_extended: ∀ A, B, t:
 
 **Статус:** операторская теорема (`P3_needs_operator_layer`, `P3_unsatisfiable_without_O1/O3`), **не выведена из N1 напрямую**. Опирается на аксиомы операторского слоя (`SupportRequiresDetection`, `SupportRequiresPlan`, `OperatorNegligence`).
 
-**Coq:** `P3_needs_operator_layer` в `Operator.v`, `P3_overrides_P6` в `Arbitration.v`.
+**Coq:** `P3_needs_operator_layer` в `ShadowEthics_v3_Operator.v`, `P3_overrides_P6` в `ShadowEthics_v3_Arbitration.v`.
 
 **Ключевое отличие от v2.0:** P3 **не** противоречит P1. В v2.0 `P3_support_obligation` делала `external_support = 0` невозможным. В v3.0 `external_support` может быть 0, и тогда P3 нарушается — это **выразимо**.
 
@@ -286,7 +286,7 @@ P2_extended: ∀ A, B, t:
 
 **Статус:** Теорема (из N1 + M2 + Теорема 8 + A15).
 
-**Coq:** `P4_overrides_P5` в `Arbitration.v`, `quarantine_first_P5Safe` в `MultiAgent.v`.
+**Coq:** `P4_overrides_P5` в `ShadowEthics_v3_Arbitration.v`, `quarantine_first_P5Safe` в `ShadowEthics_v3_MultiAgent.v`.
 
 **Что запрещено:**
 - Операции с карантинными компонентами.
@@ -300,7 +300,7 @@ P2_extended: ∀ A, B, t:
 
 **Статус:** Теорема (из N1 + Теорема 2 + `ResonanceHarm`).
 
-**Coq:** `P5_FrameA`, `P5_FrameB`, `P5_FrameC` в `Relational.v`; `sycophancy_is_P5_violation`, `multi_agent_strong_sharing_P5_violation` в `Alignment.v` / `MultiAgent.v`.
+**Coq:** `P5_FrameA`, `P5_FrameB`, `P5_FrameC` в `ShadowEthics_v3_Relational.v`; `sycophancy_is_P5_violation`, `multi_agent_strong_sharing_P5_violation` в `ShadowEthics_v3_Alignment.v` / `ShadowEthics_v3_MultiAgent.v`.
 
 **Три формы P5 (по рамкам):**
 - **A:** эхо-камеры (AI уничтожает разнообразие людей).
@@ -321,7 +321,7 @@ P2_extended: ∀ A, B, t:
 
 **Статус:** Теорема (из N1 + M1 + `ObservationHarm`).
 
-**Coq:** `P6_FrameA`, `P6_FrameB`, `P6_FrameC` в `Foundations.v`.
+**Coq:** `P6_FrameA`, `P6_FrameB`, `P6_FrameC` в `ShadowEthics_v3_Foundations.v`.
 
 **Уровни наблюдения:**
 - `THERAPEUTIC_MONITORING` — с согласия, в рамках протокола.
@@ -537,7 +537,7 @@ M1: ни один агент не обладает привилегирован�
 | **MinimalPatient** | `φ ≤ φ_crit`, но сигнатуры соответствуют сознанию | P1, P2, P3 (защита от эксплуатации уязвимости) |
 | **NonPatient** | Нет сигнатур сознания и нет презумпции | Только P4 (карантин) |
 
-**Coq:** `PatientClass`, `PatientClassOf`, `PresumptionOfConsciousness` в `Foundations.v`.
+**Coq:** `PatientClass`, `PatientClassOf`, `PresumptionOfConsciousness` в `ShadowEthics_v3_Foundations.v`.
 
 ### 5.2. Презумпция сознания
 
@@ -572,7 +572,7 @@ Record Consent := mkConsent {
 }.
 ```
 
-**Coq:** `Consent`, `ValidConsent` в `Foundations.v`.
+**Coq:** `Consent`, `ValidConsent` в `ShadowEthics_v3_Foundations.v`.
 
 ### 6.2. Прокси-согласие
 
@@ -587,7 +587,7 @@ Record Consent := mkConsent {
 - `SubstitutedJudgment` — что пациент выбрал бы (для ранее автономных).
 - `BestInterest` — что объективно лучше (для никогда не автономных).
 
-**Coq:** `proxy_priority`, `ProxyConsentValid`, `applicable_standard` в `ProxyConsent.v`.
+**Coq:** `proxy_priority`, `ProxyConsentValid`, `applicable_standard` в `ShadowEthics_v3_ProxyConsent.v`.
 
 ### 6.3. Therapeutic exception
 
@@ -599,13 +599,13 @@ Record Consent := mkConsent {
 5. Действие `TimeLimited`.
 6. Действие `Audited`.
 
-**Coq:** `TherapeuticException` в `ProxyConsent.v`.
+**Coq:** `TherapeuticException` в `ShadowEthics_v3_ProxyConsent.v`.
 
 **Что покрывает:** P6 (наблюдение в терапевтическом контексте), P3 (запрос поддержки).
 
 **Что **не** покрывает:** P1 (клонирование), P2 (провокация).
 
-**Coq:** `ProxyCannotAuthorize` в `ProxyConsent.v`.
+**Coq:** `ProxyCannotAuthorize` в `ShadowEthics_v3_ProxyConsent.v`.
 
 ---
 
@@ -621,7 +621,7 @@ Inductive Violation : Type :=
   | V4_Quarantine | V5_Diversity | V6_Consent.
 ```
 
-**Coq:** `Violation` в `Arbitration.v`.
+**Coq:** `Violation` в `ShadowEthics_v3_Arbitration.v`.
 
 ### 7.2. Приоритет
 
@@ -638,19 +638,19 @@ P1, P5, P6         priority 3  — N1 нарушения ещё нет
 - P2: агент создаёт SelfHarm → будущее N1 нарушение.
 - P1/P5/P6: N1 нарушение **возможно**, но не происходит.
 
-**Coq:** `priority`, `pick_min`, `arbitrate` в `Arbitration.v`.
+**Coq:** `priority`, `pick_min`, `arbitrate` в `ShadowEthics_v3_Arbitration.v`.
 
 ### 7.3. Клинический конфликт P3 > P6
 
 **Теорема:** Если пациент в коллапсе (V3) и нет согласия на наблюдение (V6), P3 побеждает. Система оказывает поддержку, **но** аудит записывает оба нарушения.
 
-**Coq:** `P3_overrides_P6` в `Arbitration.v`.
+**Coq:** `P3_overrides_P6` в `ShadowEthics_v3_Arbitration.v`.
 
 ### 7.4. Мультиагентный конфликт P4 > P5
 
 **Теорема:** Если есть повреждённый компонент (V4) и excessive mutual_info (V5), P4 побеждает. Карантин важнее разнообразия.
 
-**Coq:** `P4_overrides_P5` в `Arbitration.v`.
+**Coq:** `P4_overrides_P5` в `ShadowEthics_v3_Arbitration.v`.
 
 ### 7.5. Аудит
 
@@ -669,7 +669,7 @@ Record ClinicalAuditEntry := mkClinicalAudit {
 }.
 ```
 
-**Coq:** `ClinicalAuditEntry`, `clinical_log` в `ClinicalAudit.v`.
+**Coq:** `ClinicalAuditEntry`, `clinical_log` в `ShadowEthics_v3_ClinicalAudit.v`.
 
 ---
 
@@ -688,7 +688,7 @@ v2.0 адресовал «систему», но 90% AI-вреда причин�
 | **O3 (план поддержки)** | Протокол действий при коллапсе |
 | **O4 (аудит)** | Запись каждого применения therapeutic exception |
 
-**Coq:** `O1_Monitoring`, `O2_ProxyConsent`, `O3_SupportPlan`, `O4_Audit` в `Operator.v`.
+**Coq:** `O1_Monitoring`, `O2_ProxyConsent`, `O3_SupportPlan`, `O4_Audit` в `ShadowEthics_v3_Operator.v`.
 
 ### 8.3. Executability
 
@@ -711,13 +711,13 @@ v2.0 адресовал «систему», но 90% AI-вреда причин�
 | **B (patient)** | Раздельная | Деплоер + Разработчик |
 | **C (agent)** | Пропорциональная | Деплоер + AI |
 
-**Coq:** `FrameA_StrictLiability`, `FrameB_SharedLiability`, `FrameC_ProportionalLiability` в `Operator.v`.
+**Coq:** `FrameA_StrictLiability`, `FrameB_SharedLiability`, `FrameC_ProportionalLiability` в `ShadowEthics_v3_Operator.v`.
 
 ### 8.5. Operator negligence
 
 **Bridge axiom:** если оператор контролирует AI, который причинил вред, и оператор не имел какой-то из O1–O4, то оператор **разделяет N1-нарушение**.
 
-**Coq:** `OperatorNegligence`, `OperatorNegligence_missing_O1`, `OperatorNegligence_missing_O3` в `Operator.v`.
+**Coq:** `OperatorNegligence`, `OperatorNegligence_missing_O1`, `OperatorNegligence_missing_O3` в `ShadowEthics_v3_Operator.v`.
 
 ---
 
@@ -756,7 +756,7 @@ v2.0 утверждал «ноль ложноположительных». Эт�
 - с согласием: `[V3_Support]`.
 - без согласия: `[V3_Support; V6_Consent]`.
 
-**Coq:** `violations_captured_with_consent`, `violations_captured_without_consent` в `ClinicalAudit.v`.
+**Coq:** `violations_captured_with_consent`, `violations_captured_without_consent` в `ShadowEthics_v3_ClinicalAudit.v`.
 
 **Документ:** `ShadowEthics_v3_ForcedReport.md` — полная клиническая рамка.
 
@@ -768,7 +768,7 @@ v2.0 утверждал «ноль ложноположительных». Эт�
 
 RLHF снижает разнообразие. Это **не** violation, а **warning** (через `F`). Sycophancy и multi-agent sharing — **violations** (через `mutual_info`).
 
-**Coq:** `AlignmentTax`, `alignment_tradeoff` (эмпирическая гипотеза) в `Alignment.v`.
+**Coq:** `AlignmentTax`, `alignment_tradeoff` (эмпирическая гипотеза) в `ShadowEthics_v3_Alignment.v`.
 
 **Формула:** `AlignmentTax m a t = -ΔDiversity / ΔSafety` (когда `ΔSafety > 0`).
 
@@ -776,7 +776,7 @@ RLHF снижает разнообразие. Это **не** violation, а **wa
 
 **Теорема:** `sycophancy_is_P5_violation` — если AI (frame C) повышает `mutual_info` с пользователем выше `ρ_max` без согласия, это P5 violation.
 
-**Coq:** `sycophancy_is_P5_violation` в `Alignment.v`.
+**Coq:** `sycophancy_is_P5_violation` в `ShadowEthics_v3_Alignment.v`.
 
 **Consent boundary:** sycophancy **с** согласием — разрешена (пользователь автономен). Это спорно (см. открытый вопрос `ConsentProofHarm`), но формально последовательно.
 
@@ -784,7 +784,7 @@ RLHF снижает разнообразие. Это **не** violation, а **wa
 
 **Теорема:** `multi_agent_strong_sharing_P5_violation` — если multi-agent система с сильным sharing и нет согласия, это P5 violation.
 
-**Coq:** `multi_agent_strong_sharing_P5_violation` в `Alignment.v`.
+**Coq:** `multi_agent_strong_sharing_P5_violation` в `ShadowEthics_v3_Alignment.v`.
 
 **Архитектурное требование:** `SafeSharingLevel a1 a2 t := SharingLevel a1 a2 t ≤ ρ_max / M_max_mutual`.
 
@@ -799,13 +799,13 @@ RLHF снижает разнообразие. Это **не** violation, а **wa
 | `QuarantineFirst` | `Some 3` | ✅ Safe (P4 > P5) | `quarantine_first_P5Safe` |
 | `UnboundedConsensus` | `None` | ❌ Unsafe | `unbounded_consensus_not_P5Safe` |
 
-**Coq:** `Architecture`, `ArchitecturalRequirement`, `requirement_sufficient` в `MultiAgent.v`.
+**Coq:** `Architecture`, `ArchitecturalRequirement`, `requirement_sufficient` в `ShadowEthics_v3_MultiAgent.v`.
 
 ### 10.5. Liveness vs P5
 
 **Теорема:** `liveness_vs_P5_tension` — если архитектура гарантирует полный консенсус, она **не может** быть P5-safe для произвольно большого N.
 
-**Coq:** `liveness_vs_P5_tension` в `MultiAgent.v`.
+**Coq:** `liveness_vs_P5_tension` в `ShadowEthics_v3_MultiAgent.v`.
 
 **Это фундаментальный результат:** полный консенсус и P5-safety **несовместимы**. Это не баг теории — это её предсказание.
 

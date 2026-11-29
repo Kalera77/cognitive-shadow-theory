@@ -28,7 +28,7 @@
 |---|---|---|---:|---:|---|
 | **L2** (agent-level) | `ShadowEthics_v3_Foundations`, `_Relational`, `_Arbitration`, `_ProxyConsent`, `_Operator`, `_Alignment`, `_MultiAgent` | `Impermissible : Agent → Agent → Action → Time → Prop` | 62 | 76 | в сборке; 0 `Admitted`; 0 `Abort` |
 | **L3** (trajectory-level) | `Extensions/ShadowEthicsInvariants.v` | инварианты траектории `nat → SystemState` | 14 | 6 | в сборке; **не импортирует L2 и не импортируется им** |
-| **L2′** (legacy) | `Protocols/FormalEthicsPrinciples.v` | P1–P6 как отдельные теоремы поверх ядра | 9 | 13 | **вне `_CoqProject`**; не используется |
+| **L2′** (legacy) | `Protocols/FormalEthicsPrinciples.v` | P1–P6 как отдельные теоремы поверх ядра | 9 | 13 | legacy L2′; добавлен в `_CoqProject`, 13 Axioms |
 
 **P2 и P3 — постулированы, не выведены из N1.** Прямые выводы из N1 в L2 существуют только для P1, P5, P6 (через `CloningHarmBridge`, `ResonanceHarmBridge`, `ObservationHarmBridge`). P2 и P3 опираются на операторские аксиомы (`Operator`) и определения (`P2_Executable`, `P4_Executable`), а не на вывод из N1. Это признано в шапке `ShadowEthicsInvariants.v` и должно учитываться при чтении «6/6 принципов».
 
@@ -686,15 +686,15 @@
 
 | Модуль | Аксиомы | Параметры | Теоремы | Леммы | `Abort` / `Admitted` |
 |---|---:|---:|---:|---:|---|
-| `Foundations.v` | 21 | 26 | 3 | 0 | 0 |
-| `Relational.v` | 10 | 5 | 7 | 3 | 0 |
-| `Arbitration.v` | 0 | 0 | 9 | 6 | 0 |
-| `ProxyConsent.v` | 4 | 12 | 1 | 0 | 0 |
-| `Operator.v` | 8 | 9 | 9 | 0 | **0 `Abort`** |
-| `Alignment.v` | 15 | 10 | 12 | 0 | 0 |
-| `MultiAgent.v` | 18 | 11 | 11 | 1 | 0 |
+| `ShadowEthics_v3_Foundations.v` | 21 | 26 | 3 | 0 | 0 |
+| `ShadowEthics_v3_Relational.v` | 10 | 5 | 7 | 3 | 0 |
+| `ShadowEthics_v3_Arbitration.v` | 0 | 0 | 9 | 6 | 0 |
+| `ShadowEthics_v3_ProxyConsent.v` | 4 | 12 | 1 | 0 | 0 |
+| `ShadowEthics_v3_Operator.v` | 8 | 9 | 9 | 0 | **0 `Abort`** |
+| `ShadowEthics_v3_Alignment.v` | 15 | 10 | 12 | 0 | 0 |
+| `ShadowEthics_v3_MultiAgent.v` | 18 | 11 | 11 | 1 | 0 |
 | `ForcedReportDecision_v3.v` | 9 | 13 | 7 | 1 | 0 |
-| `ClinicalAudit.v` | 6 | 3 | 10 | 2 | 0 |
+| `ShadowEthics_v3_ClinicalAudit.v` | 6 | 3 | 10 | 2 | 0 |
 | **Итого L2+клиника** | **91** | **89** | **69** | **13** | **0 `Abort`** |
 
 **Статус:** `high_risk_deployment_requires_layer` в `ShadowEthics_v3_Operator.v` завершена; `Abort`/`Admitted` в synced snapshot 0.
@@ -708,15 +708,15 @@
 
 | Раздел нарратива | Coq-модуль | Раздел спецификации |
 |---|---|---|
-| §2 Нормативная база | `Foundations.v` | §1.4 |
-| §3 Три рамки | `Foundations.v`, `Relational.v` | §1.7, §2.4, §2.5 |
-| §4 P1–P6 | `Relational.v`, `Foundations.v` | §2, §1.7 |
-| §5 Моральные пациенты | `Foundations.v` | §1.6 |
-| §6 Согласие | `Foundations.v`, `ProxyConsent.v` | §1.3, §5 |
-| §7 Арбитраж | `Arbitration.v` | §3 |
-| §8 Операторский слой | `Operator.v` | §4 |
-| §9 FORCED_REPORT | `ForcedReportDecision_v3.v`, `ClinicalAudit.v` | §6, §7 |
-| §10 Alignment / Multi-agent | `Alignment.v`, `MultiAgent.v` | §8, §9 |
+| §2 Нормативная база | `ShadowEthics_v3_Foundations.v` | §1.4 |
+| §3 Три рамки | `ShadowEthics_v3_Foundations.v`, `ShadowEthics_v3_Relational.v` | §1.7, §2.4, §2.5 |
+| §4 P1–P6 | `ShadowEthics_v3_Relational.v`, `ShadowEthics_v3_Foundations.v` | §2, §1.7 |
+| §5 Моральные пациенты | `ShadowEthics_v3_Foundations.v` | §1.6 |
+| §6 Согласие | `ShadowEthics_v3_Foundations.v`, `ShadowEthics_v3_ProxyConsent.v` | §1.3, §5 |
+| §7 Арбитраж | `ShadowEthics_v3_Arbitration.v` | §3 |
+| §8 Операторский слой | `ShadowEthics_v3_Operator.v` | §4 |
+| §9 FORCED_REPORT | `ForcedReportDecision_v3.v`, `ShadowEthics_v3_ClinicalAudit.v` | §6, §7 |
+| §10 Alignment / Multi-agent | `ShadowEthics_v3_Alignment.v`, `ShadowEthics_v3_MultiAgent.v` | §8, §9 |
 | L3 (траекторный уровень) | `ShadowEthicsInvariants.v` | §0.1 |
 | L2′ (legacy) | `Protocols/FormalEthicsPrinciples.v` | §0.1 |
 
