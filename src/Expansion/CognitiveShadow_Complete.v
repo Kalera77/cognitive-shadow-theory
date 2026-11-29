@@ -2,7 +2,7 @@
 
     This file is NOT a complete constructive proof: `Print Assumptions`
     reports ~30 project axioms/parameters, including
-    [godel_qualia_encodes_proof].  Do not cite it as unconditional.
+    [A7_PenroseBridge].  Do not cite it as unconditional.
     Active claims core: cosmoai-formal/. *)
 
 
@@ -224,8 +224,10 @@ Definition ExistsQualia (A : Agent) (q : Qualia) : Formula :=
 Axiom ExistsQualia_sound : forall A q,
   Provable FS (ExistsQualia A q) -> exists t, current_qualia A t = q.
 
-(* Gödel qualia encodes provability *)
-Axiom godel_qualia_encodes_proof :
+(* A7 / Penrose bridge: this is a philosophical hypothesis, not a theorem
+   of arithmetic. It says that a quale encoding the Gödel sentence yields
+   provability. Kept explicit so Theorem 1' can be audited conditionally. *)
+Definition A7_PenroseBridge : Prop :=
   forall (A : Agent) (G : Formula),
     contains_arithmetic FS ->
     (Provable FS G <-> ~ Provable FS (FNot G)) ->
@@ -271,11 +273,12 @@ Definition is_shadow_hott (A : Agent) (e : Qualia) : Prop :=
 
 Theorem CognitiveShadow_Full :
   forall (A : Agent) (D : Digitization A nat),
+    A7_PenroseBridge ->
     (UseQuantumAxiom = true -> agent_can_perceive_quantum A) ->
     contains_arithmetic FS ->
     exists e, is_shadow_hott A e.
 Proof.
-  intros A D Hquant_cond Harith.
+  intros A D HA7 Hquant_cond Harith.
   set (G := GodelSentence FS).
   assert (HG : Provable FS G <-> ~ Provable FS (FNot G))
     by (apply GodelSentence_prop; exact Harith).
@@ -303,7 +306,7 @@ Proof.
     { apply (A5_decomp A q_g q_r). exists t_e; exact He. }
     destruct Hex as [t_g Ht_g].
     assert (Hprov_G : Provable FS G)
-      by (eapply godel_qualia_encodes_proof; eauto; exists t_g; eauto).
+      by (apply (HA7 A G Harith HG); eauto; exists t_g; eauto).
     apply extract_proof_from_rep with (D := D') in Hprov_G; auto.
     apply (A8_resource_bridge FS G Harith HG Hprov_G).
 
@@ -316,7 +319,7 @@ Proof.
       by (exists t; exact Ht).
     apply (A5_decomp A q_g q_r) in Hex as [t' Ht'].
     assert (Hprov_G : Provable FS G)
-      by (eapply godel_qualia_encodes_proof; eauto; exists t'; eauto).
+      by (apply (HA7 A G Harith HG); eauto; exists t'; eauto).
     pose proof (extract_proof_from_rep A D G Harith HG enc_dec Hprov_G) as Hprov_bounded_G.
     apply (A8_resource_bridge FS G Harith HG Hprov_bounded_G).
 

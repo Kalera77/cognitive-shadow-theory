@@ -734,7 +734,7 @@ Theorem Liberation_Through_Acceptance :
 
 **Воспроизводимость:**
 - Coq 8.18.0 с CIC: canonical corpus собирается (`EXIT 0`), но содержит
-  241 Axiom commands; Theorem 1′/3.8/10/11 — conditional/model.
+  240 Axiom commands; Theorem 1′/3.8/10/11 — conditional/model.
 - TLA⁺ Toolbox/TLC: bounded checks; bridge местами open/refuted, не полная
   верификация.
 - Python 3.10+ с Hypothesis для property-based тестирования.
