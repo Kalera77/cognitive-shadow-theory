@@ -39,7 +39,9 @@
   +13 bridge `.v`, 313 Axiom commands, 305 Parameter commands (335 имён),
   0 `admit`/`Abort`; full build `EXIT 0`.
 - **Public snapshot:** 35 `.v`, 261 Axiom commands, 251 Parameter commands;
-  это снимок, а не canonical corpus.
+  собирается отдельно (`EXIT 0`), но **не синхронизирован** с canonical:
+  29/35 файлов идентичны, 6 старее, 40 canonical-модулей отсутствуют. См.
+  [`../PUBLIC_SCOPE.md`](../PUBLIC_SCOPE.md).
 - **TLA⁺:** bounded TLC. `ShadowEthicsInvariants` — 225 000 состояний /
   depth 22; `CognitiveShadow_Model` — 18 992 160 / depth 34;
   `CognitiveShadow_Model_Small` — 28 800 / depth 21. C2/C3 false, C6
