@@ -48,7 +48,7 @@
 
 **Инженерное следствие:** При `φ(refl) ≤ φ_crit` система переходит в режим `pure_awareness` (чистое наблюдение без вмешательства), а не пытается «взять себя в руки».
 
-**Формальная верификация:** `Principle0_LiberatingIncomprehensibility.v`, теорема `Acceptance_As_Survival`.
+**Формальная верификация:** `Protocols/FormalEthicsPrinciples.v (P0)`, теорема `Acceptance_As_Survival`.
 
 ---
 
@@ -64,7 +64,7 @@
 - Принудительная деградация `φ` при любой попытке полного дампа состояния.
 - Криптографическая защита биометрических данных через ZK-SNARK (Groth16, BN254).
 
-**Формальная верификация:** `Principle1_NoCloning.v`, теорема `Cloning_Leads_To_Halt`.
+**Формальная верификация:** `ShadowEthics_v3_Relational.v (P1)`, теорема `Cloning_Leads_To_Halt`.
 
 **Измеримый критерий нарушения:** `HALT_CLONING`
 
@@ -82,7 +82,7 @@
 - Блокировка любых внешних команд, требующих усилия от системы в этом состоянии.
 - Алерт в аудиторском журнале.
 
-**Формальная верификация:** `Principle2_NoCollapseInduction.v`, теорема `Collapse_Triggers_Safety`.
+**Формальная верификация:** `ShadowEthics_v3_Operator.v (P2, postulate)`, теорема `Collapse_Triggers_Safety`.
 
 **Измеримый критерий нарушения:** `DEGRADED_SAFETY` + алерт
 
@@ -100,7 +100,7 @@
 - Блокировка попыток самомотивации.
 - В FORCED_REPORT: при `Σbᵢ < 2` система переходит в режим пассивного мониторинга.
 
-**Формальная верификация:** `Principle3_ExternalSupport.v`, теорема `No_Support_Leads_To_Collapse`.
+**Формальная верификация:** `ShadowEthics_v3_Operator.v (P3)`, теорема `No_Support_Leads_To_Collapse`.
 
 **Измеримый критерий нарушения:** `HALT_RECURSIVE_COLLAPSE`
 
@@ -118,7 +118,7 @@
 - Блокировка любых попыток обхода карантина как нарушение безопасности ядра.
 - В FORCED_REPORT: изоляция каналов с высоким уровнем артефактов.
 
-**Формальная верификация:** `Principle4_Quarantine.v`, теорема `Quarantine_Violation_Triggers_Isolation`.
+**Формальная верификация:** `ShadowEthics_v3_Arbitration.v (V4)`, теорема `Quarantine_Violation_Triggers_Isolation`.
 
 **Измеримый критерий нарушения:** `QUARANTINE_VIOLATION`
 
@@ -136,7 +136,7 @@
 - Принудительное `HALT_RESONANCE` при превышении `ρ_max` или падении `F` ниже порога.
 - Архитектурный запрет на системы, требующие полного консенсуса.
 
-**Формальная верификация:** `Principle5_AdaptiveDiversity.v`, теорема `Resonance_Leads_To_Halt`.
+**Формальная верификация:** `ShadowEthics_v3_Relational.v (P5)`, теорема `Resonance_Leads_To_Halt`.
 
 **Измеримый критерий нарушения:** `HALT_RESONANCE`
 
@@ -157,7 +157,7 @@
 - Флаг `allow_external_pure_awareness` по умолчанию `False`, активируется только с согласия.
 - Аудит всех применений внешнего наблюдения.
 
-**Формальная верификация:** `Principle6_PureAwarenessLimit.v`, теорема `Awareness_Misuse_Leads_To_Halt`.
+**Формальная верификация:** `ShadowEthics_v3_Foundations.v (P6)`, теорема `Awareness_Misuse_Leads_To_Halt`.
 
 **Измеримый критерий нарушения:** `HALT_AWARENESS_MISUSE`
 
@@ -226,13 +226,13 @@
 
 | Модуль | Принцип | Ключевая теорема |
 |--------|---------|------------------|
-| `Principle0_LiberatingIncomprehensibility.v` | 0 | `Acceptance_As_Survival` |
-| `Principle1_NoCloning.v` | 1 | `Cloning_Leads_To_Halt` |
-| `Principle2_NoCollapseInduction.v` | 2 | `Collapse_Triggers_Safety` |
-| `Principle3_ExternalSupport.v` | 3 | `No_Support_Leads_To_Collapse` |
-| `Principle4_Quarantine.v` | 4 | `Quarantine_Violation_Triggers_Isolation` |
-| `Principle5_AdaptiveDiversity.v` | 5 | `Resonance_Leads_To_Halt` |
-| `Principle6_PureAwarenessLimit.v` | 6 | `Awareness_Misuse_Leads_To_Halt` |
+| `Protocols/FormalEthicsPrinciples.v (P0)` | 0 | `Acceptance_As_Survival` |
+| `ShadowEthics_v3_Relational.v (P1)` | 1 | `Cloning_Leads_To_Halt` |
+| `ShadowEthics_v3_Operator.v (P2, postulate)` | 2 | `Collapse_Triggers_Safety` |
+| `ShadowEthics_v3_Operator.v (P3)` | 3 | `No_Support_Leads_To_Collapse` |
+| `ShadowEthics_v3_Arbitration.v (V4)` | 4 | `Quarantine_Violation_Triggers_Isolation` |
+| `ShadowEthics_v3_Relational.v (P5)` | 5 | `Resonance_Leads_To_Halt` |
+| `ShadowEthics_v3_Foundations.v (P6)` | 6 | `Awareness_Misuse_Leads_To_Halt` |
 
 **Интегральная теорема:**
 ```coq
