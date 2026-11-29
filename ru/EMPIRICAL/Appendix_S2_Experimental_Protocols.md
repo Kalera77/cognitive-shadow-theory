@@ -18,7 +18,7 @@ subject-wise: LIS AUC **0.86**, DOC transfer **0.371/0.214/0.630**,
 
 | Параметр | Статус | Данные |
 |----------|--------|--------|
-| **φ (индекс 1-го порядка)** | ⚠️ Историческая epoch-level; canonical subject-wise | Исторически AUC = 0.947 ± 0.081; canonical LIS AUC = **0.86** (subject-wise) |
+| **φ (индекс 1-го порядка)** | ⚠️ Историческая epoch-level; canonical subject-wise | Исторически AUC = 0.947 ± 0.081; canonical LIS AUC = **0.86** (subject-wise; C/S-only, I default 0.5, p=0.066 на уровне субъектов) |
 | **φ для DOC** | ❌ Не подтверждён | Kruskal-Wallis p = 0.152; корреляции с CRS‑R незначимы |
 | **A (Awareness)** | ✅ Подтверждён | Смешанная модель: p = 0.045 (Pereira) |
 | **T (Temporal Coherence)** | ⚠️ Частично | REM-сон p < 0.001; DOC/CLIS/Pereira — нет различий |
