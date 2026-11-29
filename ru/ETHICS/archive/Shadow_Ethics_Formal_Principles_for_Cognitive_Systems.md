@@ -295,16 +295,16 @@ Shadow Ethics — это не просто «этика для ИИ». Это **
 
 | Документ                                                                                               | Описание                                                    |
 | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
-| [`cognitive_shadow_core.md`](cognitive_shadow_core.md)                                                 | Формальное ядро (Теорема 1′)                                |
-| [`cognitive_shadow_dynamics.md`](ru/cognitive_shadow_dynamics.md)                                         | Динамика (Теорема 9, A27–A29, R, T, A, F)                   |
-| [`Формальная_теория_наблюдаемых_границ_сознания.md`](Formal_Theory_of_Observable_Boundaries_of_Consciousness.md) | Методологический уровень (Теорема 10)                       |
-| [`Статья.md`](Article.md)                                                                               | Эмпирическая валидация (GroupKFold, динамические параметры) |
+| [`cognitive_shadow_core.md`](../../THEORY/cognitive_shadow_core.md)                                                 | Формальное ядро (Теорема 1′)                                |
+| [`cognitive_shadow_dynamics.md`](../../THEORY/cognitive_shadow_dynamics.md)                                         | Динамика (Теорема 9, A27–A29, R, T, A, F)                   |
+| [`Формальная_теория_наблюдаемых_границ_сознания.md`](../../THEORY/Formal_Theory_of_Observable_Boundaries_of_Consciousness.md) | Методологический уровень (Теорема 10)                       |
+| [`Статья.md`](../../EMPIRICAL/Article.md)                                                                               | Эмпирическая валидация (GroupKFold, динамические параметры) |
 | **`Shadow_Ethics_Formal_Principles_for_Cognitive_Systems.md`**                                         | **Настоящий документ (6 принципов)**                        |
 | [`Formal_Ethics_Specification.md`](Formal_Ethics_Specification.md)                                     | Инженерная спецификация (протоколы, критерии)               |
-| [`src/Ethics/FormalEthicsPrinciples.v`](src/Ethics/FormalEthicsPrinciples.v)                           | Coq-модуль формальной верификации                           |
-| [`src/Ethics/ForcedReportDecision.v`](src/Ethics/ForcedReportDecision.v)                               | Формальная звуковость FORCED_REPORT                         |
-| [`tla-spec/ShadowEthicsInvariants.tla`](tla-spec/ShadowEthicsInvariants.tla)                           | TLA⁺ спецификация инвариантов                               |
-| [`MATURE_STATUS.md`](MATURE_STATUS.md)                                                                 | Манифест зрелости теории                                    |
+| `Protocols/FormalEthicsPrinciples.v` (private canonical, 13 Axioms) | Coq-модуль L2′ |
+| `Protocols/ForcedReportDecision.v` (private; not proof) | Исторический протокол; не входит в build |
+| [`../../../tla-spec/ShadowEthicsInvariants.tla`](../../../tla-spec/ShadowEthicsInvariants.tla)                           | TLA⁺ спецификация инвариантов                               |
+| [`../../THEORY/MATURE_STATUS.md`](../../THEORY/MATURE_STATUS.md)                                                                 | Манифест зрелости теории                                    |
 
 ---
 

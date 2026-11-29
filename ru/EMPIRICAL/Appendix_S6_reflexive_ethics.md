@@ -146,7 +146,7 @@ epoch-level** AUC = 0.947 ± 0.081; canonical subject-wise LIS AUC = **0.86**.
 | **2. Запрет провокации** | `ShadowEthics_v3_Operator.v` | P2 — постулат/операторские теоремы, не вывод из N1 |
 | **3. Внешняя поддержка** | `ShadowEthics_v3_Operator.v` | P3 — `P3_needs_operator_layer`, `P3_unsatisfiable_without_O1/O3` |
 | **4. Карантин** | `ShadowEthics_v3_Arbitration.v` | `V4_Quarantine`; приоритеты V1–V6 |
-| **5. Разнообразие** | `ShadowEthics_v3_Relational.v`, `_Alignment.v` | `P5_FrameA/B/C`; `sycophancy_is_P5_violation` |
+| **5. Разнообразие** | `ShadowEthics_v3_Relational.v`, `ShadowEthics_v3_Alignment.v` | `P5_FrameA/B/C`; `sycophancy_is_P5_violation` |
 | **6. Pure awareness** | `ShadowEthics_v3_Foundations.v` | `P6_FrameA/B/C` |
 
 **Важно:** P1/P5/P6 выведены; P2/P3 — постулаты/операторские теоремы.

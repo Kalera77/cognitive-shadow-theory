@@ -331,7 +331,7 @@
 | [`../EMPIRICAL/VALIDATION_PROTOCOL.md`](../EMPIRICAL/VALIDATION_PROTOCOL.md) | Протокол эмпирической валидации |
 | [`../ENTROPYSHIELD/From_Reactive_Monitoring_to_Preemptive_Defense.md`](../ENTROPYSHIELD/From_Reactive_Monitoring_to_Preemptive_Defense.md) | Прикладная платформа (Теорема 3.9) |
 | [`MATURE_STATUS.md`](MATURE_STATUS.md) | Манифест зрелости |
-| [`../docs/AXIOM_REGISTRY.md`](../docs/AXIOM_REGISTRY.md) | Реестр аксиом |
+| [`../CANONICAL_SNAPSHOT_2026-11-29.md`](../CANONICAL_SNAPSHOT_2026-11-29.md) | Канонический счётчик аксиом |
 | [`Formal_Theory_of_Observable_Boundaries_of_Consciousness.md`](Formal_Theory_of_Observable_Boundaries_of_Consciousness.md) | Методологический уровень (Теорема 10) |
 | [`../ETHICS/narrative/Shadow_Ethics_Formal_Principles_for_Cognitive_Systems.md`](../ETHICS/narrative/Shadow_Ethics_Formal_Principles_for_Cognitive_Systems.md) | Этика (v3.1) |
 | [`../EXTENSIONS/integral_model_consciousness.md`](../EXTENSIONS/integral_model_consciousness.md) | Интегральная модель |

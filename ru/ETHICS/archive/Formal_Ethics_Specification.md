@@ -292,14 +292,14 @@ No deadlock detected
 
 | Документ | Описание |
 |----------|----------|
-| [`Shadow_Ethics_Formal_Principles_for_Cognitive_Systems.md`](ru/Shadow_Ethics_Formal_Principles_for_Cognitive_Systems.md) | Исходный документ (5 принципов) |
+| [`Shadow_Ethics_Formal_Principles_for_Cognitive_Systems.md`](../narrative/Shadow_Ethics_Formal_Principles_for_Cognitive_Systems.md) | Исходный документ (5 принципов) |
 | [`Formal_Ethics_Specification.md`](Formal_Ethics_Specification.md) | Настоящий документ (6 принципов + протоколы, версия 2.0) |
-| [`cognitive_shadow_core.md`](ru/cognitive_shadow_core.md) | Теоретическое ядро (Теорема 1′) |
-| [`cognitive_shadow_dynamics.md`](ru/cognitive_shadow_dynamics.md) | Динамика (Теорема 9, A27–A29, R, T, A, F) |
-| [`Формальная_теория_наблюдаемых_границ_сознания.md`](Formal_Theory_of_Observable_Boundaries_of_Consciousness.md) | Методологический уровень |
-| [`Статья.md`](Article.md) | Эмпирическая валидация (GroupKFold, динамические параметры) |
-| [`src/Ethics/FormalEthicsPrinciples.v`](src/Ethics/FormalEthicsPrinciples.v) | Coq-модуль формальной верификации |
-| [`tla-spec/ShadowEthicsInvariants.tla`](tla-spec/ShadowEthicsInvariants.tla) | TLA⁺ спецификация инвариантов |
+| [`cognitive_shadow_core.md`](../../THEORY/cognitive_shadow_core.md) | Теоретическое ядро (Теорема 1′) |
+| [`cognitive_shadow_dynamics.md`](../../THEORY/cognitive_shadow_dynamics.md) | Динамика (Теорема 9, A27–A29, R, T, A, F) |
+| [`Формальная_теория_наблюдаемых_границ_сознания.md`](../../THEORY/Formal_Theory_of_Observable_Boundaries_of_Consciousness.md) | Методологический уровень |
+| [`Статья.md`](../../EMPIRICAL/Article.md) | Эмпирическая валидация (GroupKFold, динамические параметры) |
+| `Protocols/FormalEthicsPrinciples.v` (private canonical; 13 Axioms) | Coq-модуль L2′ |
+| [`../../../tla-spec/ShadowEthicsInvariants.tla`](../../../tla-spec/ShadowEthicsInvariants.tla) | TLA⁺ спецификация инвариантов |
 
 ---
 

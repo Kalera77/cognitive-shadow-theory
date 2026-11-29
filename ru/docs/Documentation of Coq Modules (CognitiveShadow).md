@@ -168,4 +168,4 @@ Bridge-модули: **0 `Axiom`**, 59 утверждений.
 | Классическая логика | требует `Print Assumptions` | — |
 | Сборка | `EXIT 0` | снимок, не canonical |
 
-Полный реестр аксиом — `ru/docs/AXIOM_REGISTRY.md`.
+Полный реестр аксиом перенесён в private (см. `PRIVATE_MATERIAL_MOVED.md`); публичная точка сверки — `../CANONICAL_SNAPSHOT_2026-11-29.md`.
