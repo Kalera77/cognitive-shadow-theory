@@ -10,7 +10,7 @@
 
 Canonical Coq corpus: **75 `.v` в `src` +13 bridge `.v` в `tla-spec`** (CIC,
 Coq 8.18.0); public snapshot — 35 `.v`. Не все модули unconditional: есть
-249 Axiom commands.
+245 Axiom commands.
 Сборка и проверка всех модулей выполняется единой командой `make verify` в воспроизводимом Docker-окружении. Процесс включает:
 - компиляцию каждого `.v` файла с последовательным разрешением зависимостей;
 - проверку всех доказательств (тактики не содержат `admit` или `Abort`, каждый скрипт завершается `Qed`);
@@ -447,12 +447,12 @@ Lemma scalar_model_equivalence : ... (* φ_matrix при равных весах
 
 Приведённые выдержки демонстрируют, что 11 теоретических линий и их
 Coq-модули **сформулированы и собираются** в Coq 8.18+ (canonical: 75 `.v`,
-249 Axiom commands, 305 Parameter commands/335 имён, full build `EXIT 0`).
+245 Axiom commands, 305 Parameter commands/335 имён, full build `EXIT 0`).
 Theorem 1′/3.8/10/11 — conditional/model; Theorem 8 — model theorem с A28;
 `ForcedReportDecision.v` не входит в `_CoqProject` и содержит Axiom;
 `FormalEthicsPrinciples.v` — legacy L2′ с 13 Axioms. Theorem 3.9 имеет
 0 локальных Axioms, но глобальные `M_pos`/`H_min_pos` остаются. Public
-snapshot — 35 `.v`, 197/251.
+snapshot — 35 `.v`, 192/251.
 
 **Цитирование:**  
 ```bibtex

@@ -122,9 +122,9 @@ $$\varphi = \frac{\sum_k \sum_r w_{kr} \cdot (C_{kr} \cdot S_{kr} \cdot I_{kr})^
 Аксиомы A1–A29, Теоремы 1′–11, формальная верификация в Coq 8.18+ и TLA⁺.
 
 **Статус верификации:**
-- Coq (canonical `cognitive-shadow-theorem`): **75 `.v`**, 249 Axiom commands,
+- Coq (canonical `cognitive-shadow-theorem`): **75 `.v`**, 245 Axiom commands,
   305 Parameter commands (335 имён), 0 actual admits; полная сборка — `EXIT 0`.
-- Public snapshot (`cognitive-shadow-theory`): **35 `.v`**, 3 `.tla`, 197 Axiom
+- Public snapshot (`cognitive-shadow-theory`): **35 `.v`**, 3 `.tla`, 192 Axiom
   commands, 251 Parameter commands (280 имён); это снимок, не canonical corpus.
 - Theorem 1′ и Theorem 3.8 — conditional/model formalizations; Theorem 8 —
   model theorem с `A28_plasticity` (плюс отдельная A28-free concrete model);
@@ -221,7 +221,7 @@ conditional. Не цитировать как безусловное доказ�
 
 ### 4.2. Фальсифицируемость каждой аксиомы и параметра
 
-Все Axioms canonical corpus (249 Axiom commands; 197 в public snapshot) и все
+Все Axioms canonical corpus (245 Axiom commands; 197 в public snapshot) и все
 эмпирические параметры имеют явные критерии опровержения:
 
 | Параметр | Критерий фальсификации |
@@ -735,9 +735,9 @@ A30/A31 **раскрывают** целеполагание как аспект 
 Теория когнитивной тени начиналась с простой идеи: если сознание принципиально ненаблюдаемо, то всё, что мы можем измерить, — это её проявления на границе.
 
 Эта идея выросла в:
-- **Canonical formal corpus**: 75 `.v`, 249 Axiom commands, 305 Parameter
+- **Canonical formal corpus**: 75 `.v`, 245 Axiom commands, 305 Parameter
   commands (335 имён), 0 actual admits; full build `EXIT 0`. Public snapshot:
-  35 `.v`, 3 `.tla`, 197/251. Theorem 1′/3.8 conditional; 10/11 conditional;
+  35 `.v`, 3 `.tla`, 192/251. Theorem 1′/3.8 conditional; 10/11 conditional;
   Theorem 8 — model theorem с A28 (Coq/TLA⁺).
 - **Эмпирическую валидацию** на 265 956 эпохах (GroupKFold)
 - **Клинический протокол** FORCED_REPORT

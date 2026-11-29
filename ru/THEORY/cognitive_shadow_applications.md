@@ -414,7 +414,7 @@ P2/P3 постулированы. Формулировка «все шесть �
 
 **Воспроизводимость:**
 Формальный статус: canonical Coq corpus собирается (`EXIT 0`), но содержит
-249 Axiom commands; Theorem 1′/3.8/10/11 — conditional/model; TLA⁺ — bounded
+245 Axiom commands; Theorem 1′/3.8/10/11 — conditional/model; TLA⁺ — bounded
 TLC, bridge местами open/refuted. «Все доказательства верифицированы в Coq и
 TLA+» — неверная формулировка. Код для воспроизведения эмпирических
 результатов доступен в репозитории.
