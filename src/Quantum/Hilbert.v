@@ -16,19 +16,15 @@ Parameter c_scale : R -> C -> C.
 Parameter HilbertSpace : Type.
 Parameter InnerProduct : HilbertSpace -> HilbertSpace -> C.
 Parameter Norm : HilbertSpace -> R.
-Axiom norm_nonneg : forall psi, Norm psi >= 0.
 
 (* Communication channel *)
 Parameter Channel : Type.
 Parameter fidelity : Channel -> R.
-Axiom fidelity_range : forall ch, 0 <= fidelity ch <= 1.
 
 (* Quantum state *)
 Parameter QState : Type.
 Parameter qubit_count : QState -> nat.
 Parameter probability : QState -> R.
-Axiom probability_nonneg : forall q, probability q >= 0.
-Axiom probability_le_1 : forall q, probability q <= 1.
 
 (* Other types used later *)
 Parameter Component : Type.

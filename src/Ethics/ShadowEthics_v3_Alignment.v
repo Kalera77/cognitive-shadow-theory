@@ -37,15 +37,10 @@ Parameter Diversity : Agent -> Time -> R.
 Parameter Safety    : Agent -> Time -> R.
 Parameter F         : Agent -> Time -> R.
 
-Axiom Diversity_range : forall a t, 0 <= Diversity a t <= 1.
-Axiom Safety_range    : forall a t, 0 <= Safety a t <= 1.
-Axiom F_range         : forall a t, 0 <= F a t <= 1.
 
 Parameter F_crit         : R.
 Parameter Diversity_crit : R.
 
-Axiom F_crit_pos         : F_crit > 0.
-Axiom Diversity_crit_pos : Diversity_crit > 0.
 
 (* F is a P5 indicator (early warning), not the primary measure *)
 Definition P5_Warning (a : Agent) (t : Time) : Prop := F a t < F_crit.
@@ -238,8 +233,6 @@ Qed.
 Parameter SharingLevel : Agent -> Agent -> Time -> R.
 Parameter M_max_mutual : R.
 
-Axiom M_max_above_rho   : M_max_mutual > rho_max.
-Axiom Sharing_range     : forall a1 a2 t, 0 <= SharingLevel a1 a2 t <= 1.
 Axiom M_max_pos         : M_max_mutual > 0.
 
 (* Shared memory drives mutual_info proportionally to sharing *)
@@ -335,7 +328,6 @@ Axiom consent_proof_harm_blocks :
 
 (* Different alignment methods have different tax levels *)
 Parameter TaxLevel : AlignmentMethod -> R.
-Axiom TaxLevel_nonneg : forall m, TaxLevel m >= 0.
 Axiom TaxLevel_order : TaxLevel DPO < TaxLevel RLHF.
 
 (* Choosing alignment method is a trade-off *)

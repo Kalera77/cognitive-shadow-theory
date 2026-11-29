@@ -21,9 +21,6 @@ Section RecursiveStability.
   (* Dynamics constants: use GlobalParameters, no local shadowing. *)
 
   Parameter U_max I_max N_max : R.
-  Axiom use_bound : forall A t k, 0 <= use A t k <= U_max.
-  Axiom intent_bound: forall A t k, 0 <= intent A t k <= I_max.
-  Axiom noise_bound : forall A t k, 0 <= noise A t k <= N_max.
   Axiom noise_nonneg : forall A t k, 0 <= noise A t k.
 
   Parameter use_norm intent_norm noise_norm : Component -> R.
@@ -41,8 +38,6 @@ Section RecursiveStability.
     Sel A (S t) k = clamp_01( Sel A t k + epsilon * (use A t k - theta_S) - zeta * noise A t k ).
   Parameter nu mu : R.
   Parameter repair damage : Agent -> nat -> Component -> R.
-  Axiom A27_I_evol : forall (A : Agent) (t : nat) (k : Component),
-    I A (S t) k = I A t k + nu * (1 - I A t k) * repair A t k - mu * I A t k * damage A t k.
   Axiom I_bounded_axiom : forall A t k, 0 <= I A t k <= 1.
 
   (* Minimum and maximum interface values *)
@@ -50,7 +45,6 @@ Section RecursiveStability.
   Axiom c_min_pos : c_min > 0.
   Axiom C_lower : forall A t k, C A t k >= c_min.
   Axiom Sel_lower : forall A t k, Sel A t k >= c_min.
-  Axiom I_lower : forall A t k, I A t k >= c_min.
   Axiom C_upper : forall A t k, C A t k <= 1.
   Axiom Sel_upper : forall A t k, Sel A t k <= 1.
   (* I_upper follows from I_bounded_axiom *)
@@ -61,11 +55,6 @@ Section RecursiveStability.
     else Rpower (c * s * i) (1/3).
 
   (* Lipschitz bound for the cubic root on [c_min^3, 1] *)
-  Axiom Rpower_diff_bound :
-    forall a b : R,
-      c_min^3 <= a <= 1 ->
-      c_min^3 <= b <= 1 ->
-      Rabs (Rpower a (1/3) - Rpower b (1/3)) <= (1 / (3 * c_min^2)) * Rabs (a - b).
 
   (* Reflexive formalizability as phi of (C, Sel, I) for the Refl component *)
   Definition phi_refl (A : Agent) (t : nat) : R :=
@@ -95,7 +84,6 @@ Section RecursiveStability.
 
   (* Critical threshold for phi_refl *)
   Parameter phi_crit : R.
-  Axiom phi_crit_pos : phi_crit > 0.
 
   (* Hypothesis: when phi_refl is low, noise dominates intention *)
   Hypothesis noise_dominance_low_phi :

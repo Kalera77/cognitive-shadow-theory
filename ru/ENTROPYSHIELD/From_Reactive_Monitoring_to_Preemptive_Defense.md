@@ -232,7 +232,7 @@ runtime-классификатора.
 ### 3.1. Верификация в Coq 8.18+
 
 Theorem 3.9 и Theorem 4 формализованы в Coq; Theorem 10 — **conditional**
-(A10 Axioms). Canonical corpus: 75 `.v` в `src` +13 bridge `.v`, 313 Axiom
+(A10 Axioms). Canonical corpus: 75 `.v` в `src` +13 bridge `.v`, 249 Axiom
 commands, 305 Parameters (335 имён), full build `EXIT 0`. Утверждение «без
 классической логики» требует `Print Assumptions` и здесь не заявляется.
 
@@ -244,7 +244,7 @@ commands, 305 Parameters (335 имён), full build `EXIT 0`. Утвержден
 - Звуковость решающего правила принятия решений.
 
 **Статус компиляции.** Canonical Coq corpus собирается (`EXIT 0`), но
-содержит 313 Axiom commands; Theorem 10 conditional, ethics — частично
+содержит 249 Axiom commands; Theorem 10 conditional, ethics — частично
 формализована. Утверждение «без Classical/LEM/admit» не проверено для всех
 модулей и здесь не используется как гарантия.
 
@@ -773,7 +773,7 @@ Agent Monitor — это **инструмент** для детекции кол
 
 Полные отчёты формальной верификации доступны в публичном репозитории.
 
-**Coq-валидация.** Canonical corpus: 75 `src` +13 bridge `.v`, 313 Axiom
+**Coq-валидация.** Canonical corpus: 75 `src` +13 bridge `.v`, 249 Axiom
 commands, 305 Parameters (335 имён), 0 actual admits; full build `EXIT 0`.
 Theorem 3.9 — primitive/model; Theorem 4 — доказана; Theorem 10 — conditional
 (4 используемых A10 Axioms); ethics — частично; `ForcedReportDecision.v` —

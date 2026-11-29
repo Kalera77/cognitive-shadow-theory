@@ -39,8 +39,6 @@ Parameter phi_crit   : R.
 Parameter Load       : Agent -> Time -> R.
 Parameter Delta_crit : R.
 
-Axiom phi_crit_pos      : phi_crit > 0.
-Axiom Delta_crit_nonneg : Delta_crit >= 0.
 
 Definition SelfHarm (a : Agent) (t : Time) : Prop :=
   phi_refl a t <= phi_crit \/ Load a t >= Delta_crit.

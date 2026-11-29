@@ -28,7 +28,6 @@ Section PhiFromInterfaces.
   (* Minimal possible value of each interface component *)
   Parameter c_min : R.
   Axiom c_min_pos : c_min > 0.
-  Axiom C_lower : forall A t k, C A t k >= c_min.
   Axiom S_lower : forall A t k, S A t k >= c_min.
   Axiom I_lower : forall A t k, I A t k >= c_min.
 
@@ -221,11 +220,6 @@ Qed.
      There exists a constant L such that for any a,b in that interval,
      |a^(1/3) - b^(1/3)| ≤ L * |a - b|.
      L can be taken as 1/(3 * c_min^2). This follows from the mean value theorem. *)
-  Axiom Rpower_diff_bound :
-    forall a b : R,
-      c_min^3 <= a <= 1 ->
-      c_min^3 <= b <= 1 ->
-      Rabs (Rpower a (1/3) - Rpower b (1/3)) <= (1 / (3 * c_min^2)) * Rabs (a - b).
 
   (* Axiom: global Lipschitz property of φ with respect to the triple (c,s,i).
      Follows from the two previous axioms. *)

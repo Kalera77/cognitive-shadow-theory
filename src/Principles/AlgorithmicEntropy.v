@@ -26,7 +26,6 @@ Section AlgorithmicEntropy.
   Variable entropy   : ShadowState -> R.
 
   (* Entropy is non‑negative *)
-  Axiom entropy_nonneg : forall s, entropy s >= 0.
   (* Base case of evolution *)
   Axiom evolve_base  : forall s, evolve s 0 = s.
 

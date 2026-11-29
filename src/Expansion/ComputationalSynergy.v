@@ -42,11 +42,9 @@ Section ComputationalSynergy.
   Parameter delta_min_rho : R.          (* minimal allowed mutual information *)
   Parameter rho_max_synergy : R.        (* maximal allowed mutual information *)
   Axiom delta_min_pos : delta_min_rho > 0.
-  Axiom rho_range : delta_min_rho < rho_max_synergy < 1.
   Axiom merge_dim_growth : forall s1 s2,
     (INR (dim_shadow (merge s1 s2)) >= INR (dim_shadow s1) + INR (dim_shadow s2) + 1)%R.
   Parameter gamma_synergy : R.          (* synergy coefficient *)
-  Axiom gamma_range : 0 < gamma_synergy <= 1.
   Parameter phi_sem_above_threshold : ShadowState -> ShadowState -> Prop.
   Axiom quarantine_condition : forall s1 s2, phi_sem_above_threshold s1 s2 -> True.
 

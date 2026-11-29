@@ -59,7 +59,6 @@ Parameter ViewOfShared : Agent -> StateValue -> StateValue.
 
 Parameter delta_share : R.
 Axiom delta_share_pos    : delta_share > 0.
-Axiom delta_share_lt_rho : delta_share < rho_max.
 
 Axiom sharing_in_rounds :
   forall (a1 a2 : Agent) (t : Time) (n : nat),
@@ -200,7 +199,6 @@ Qed.
    ============================================================ *)
 
 Parameter BusAbstraction : R.
-Axiom BusAbstraction_range : 0 <= BusAbstraction <= 1.
 
 Definition BlackboardSafe : Prop :=
   BusAbstraction <= BoundedConsensusThreshold.

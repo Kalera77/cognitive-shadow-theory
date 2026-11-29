@@ -19,13 +19,8 @@ Section InterfacesTheorem6.
   Parameter noise  : Agent -> nat -> Component -> R.
 
   (* Input bounds *)
-  Axiom use_bound   : forall A t k, 0 <= use A t k <= U_max.
-  Axiom intent_bound: forall A t k, 0 <= intent A t k <= I_max.
-  Axiom noise_bound : forall A t k, 0 <= noise A t k <= N_max.
 
   Parameter alpha_comp beta_comp : Component -> R.
-  Axiom alpha_comp_pos : forall k, alpha_comp k > 0.
-  Axiom beta_comp_pos  : forall k, beta_comp k > 0.
 
   Parameter nu mu : R.
   Parameter repair damage : Agent -> nat -> Component -> R.
@@ -69,10 +64,7 @@ Section InterfacesTheorem6.
   Axiom A27_C_evol : forall (A : Agent) (t : nat) (k : Component),
     C A (S t) k = clamp_01( C A t k + gamma * use A t k + delta_ * intent A t k - eta * noise A t k ).
 
-  Axiom A27_I_evol : forall (A : Agent) (t : nat) (k : Component),
-    I A (S t) k = I A t k + nu * (1 - I A t k) * repair A t k - mu * I A t k * damage A t k.
 
-  Axiom I_bounded_axiom : forall A t k, 0 <= I A t k <= 1.
 
   Parameter O_threshold : R.
   Axiom O_threshold_pos : O_threshold > 0.

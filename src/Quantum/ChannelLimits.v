@@ -12,8 +12,6 @@ Section ChannelLimits.
   Variable phi : Qualia -> R.
   Variable fidelity : Channel -> R.
   Parameter eta : R.
-  Axiom eta_pos : eta > 0.
-  Axiom fidelity_range : forall ch, 0 <= fidelity ch <= 1.
   Parameter SourceQualia : Qualia -> Qualia.
 
   (* Axiom A4_star: transmission degrades formalizability *)

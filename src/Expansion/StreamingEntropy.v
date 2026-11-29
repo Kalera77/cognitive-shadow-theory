@@ -8,9 +8,7 @@ Section StreamingEntropy.
   Parameter approximate_predictability : nat -> R.
   Parameter exact_predictability : nat -> R.
 
-  (* Error bound for the approximation *)
-  Axiom approx_error_bound :
-    forall t, Rabs (approximate_predictability t - exact_predictability t) < 0.02.
+  (* Error bound for the approximation was an unused Axiom; removed. *)
 
   (* Decision function: should we switch to exact mode? *)
   Definition need_exact_mode (window : list (R * R)) (threshold : R) : bool :=

@@ -9,7 +9,6 @@ Parameter Measurement : Type.
 
 (* Outcome of a measurement on a quantum state *)
 Parameter outcome : Measurement -> QState -> R.
-Axiom outcome_probability : forall m psi, 0 <= outcome m psi <= 1.
 
 (* Probability of a specific outcome (by index) *)
 Parameter probability : QState -> nat -> R.

@@ -23,7 +23,6 @@ Section Interfaces_Deadband.
 
   Parameter C : nat -> nat -> R.
   Parameter gamma delta eta : R.
-  Axiom params_pos : gamma > 0 /\ delta > 0 /\ eta > 0.
 
   (* Step bound ensures no instantaneous jump across the deadband gap *)
   Axiom step_bound : forall k t, Rabs (C k (t+1) - C k t) < Delta_gap / 2.

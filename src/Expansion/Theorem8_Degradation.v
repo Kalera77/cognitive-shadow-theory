@@ -34,15 +34,10 @@ Section Theorem8_Degradation.
   Context (C Sel I : Agent -> Time -> Component -> R).
   Context (use intent noise : Agent -> Time -> Component -> R).
   Context (alpha_comp beta_comp : Component -> R).
-  Axiom alpha_comp_pos : forall k, alpha_comp k > 0.
-  Axiom beta_comp_pos  : forall k, beta_comp k > 0.
 
   (* Dynamics constants: use GlobalParameters, no local shadowing. *)
 
   Parameter U_max I_max N_max : R.
-  Axiom use_bound : forall A t k, 0 <= use A t k <= U_max.
-  Axiom intent_bound: forall A t k, 0 <= intent A t k <= I_max.
-  Axiom noise_bound : forall A t k, 0 <= noise A t k <= N_max.
 
   Parameter use_norm intent_norm noise_norm : Component -> R.
   Axiom use_norm_bound : forall k, 0 <= use_norm k <= U_max.
@@ -196,8 +191,8 @@ Section Theorem8_Degradation.
   Parameter Delta_crit : R.
   Parameter eta_refl : R.
 
+
   Axiom rho_in_01 : 0 < rho < 1.
-  Axiom Delta_crit_nonneg : Delta_crit >= 0.
   Axiom eta_refl_pos : eta_refl > 0.
 
   (* Axiom A28: plasticity with two regimes *)

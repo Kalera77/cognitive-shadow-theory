@@ -13,7 +13,6 @@ Section QuarantineSynergyLimit.
 
   Variable phi_sem : ShadowState -> R.
   Variable theta : R.
-  Axiom theta_in_01 : 0 < theta < 1.
 
   Definition quarantined (s : ShadowState) : Prop := phi_sem s <= theta.
 

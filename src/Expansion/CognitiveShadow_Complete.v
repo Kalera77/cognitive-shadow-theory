@@ -398,7 +398,6 @@ Qed.
 (* ------------------------------------------------------------------------ *)
 
 Parameter evolve : ShadowState -> nat -> ShadowState.
-Axiom evolve_base : forall s, evolve s 0 = s.
 
 (* Irreversible step is a hypothesis, not a global axiom (P0 audit 26.11):
    as a global axiom over arbitrary evolve/entropy it was refutable. *)

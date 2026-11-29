@@ -76,7 +76,6 @@ Qed.
 (* Channel type and transmission parameters *)
 Parameter Channel : Type.
 Parameter fidelity : Channel -> R.
-Axiom fidelity_range : forall ch, 0 <= fidelity ch <= 1.
 
 Parameter max_fidelity : R.
 Axiom max_fidelity_lt1 : max_fidelity < 1.
@@ -100,16 +99,11 @@ Section InterfaceParams.
   (* Interface dynamics constants *)
   Parameter gamma delta_ eta epsilon zeta : R.
   Axiom gamma_pos   : gamma > 0.
-  Axiom delta_pos   : delta_ > 0.
-  Axiom eta_pos     : eta > 0.
   Axiom epsilon_pos : epsilon > 0.
   Axiom zeta_pos    : zeta > 0.
 
   (* Maximum values of input signals *)
   Parameter U_max I_max N_max : R.
-  Axiom U_max_pos : U_max >= 0.
-  Axiom I_max_pos : I_max >= 0.
-  Axiom N_max_pos : N_max >= 0.
 
   (* Normal values (for Theorem 8) *)
   Parameter use_norm intent_norm noise_norm : R.
@@ -129,7 +123,6 @@ Parameter rho : R.                (* recovery speed *)
 Parameter Delta_crit : R.         (* critical load *)
 Parameter eta_refl : R.           (* degradation coefficient *)
 Axiom rho_in_01 : 0 < rho < 1.
-Axiom Delta_crit_nonneg : Delta_crit >= 0.
 Axiom eta_refl_pos : eta_refl > 0.
 
 (* Fixed resonance constant: definition, not an Axiom. *)

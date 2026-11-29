@@ -135,7 +135,6 @@ Parameter mutual_info : Agent -> Agent -> Time -> R.
 Parameter rho_max     : R.
 
 Axiom rho_max_pos        : rho_max > 0.
-Axiom mutual_info_nonneg : forall a b t, mutual_info a b t >= 0.
 
 (* ResonanceHarm refined:
    a's action causes b to have excessive mutual_info with SOME
