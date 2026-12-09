@@ -2,7 +2,7 @@
 
 **Repo:** `D:\finaction-guard` (WSL `/mnt/d/finaction-guard`)  
 **Branch:** `docs/sync-2026-12-04`  
-**HEAD:** `08b96c9` (pushed; docs sync on top of `0f6a858`)  
+**HEAD:** `0b82869` (pushed; docs sync + enforce readiness on top of `0f6a858`)  
 **CI:** Formal #87 success (tla, tlaps, coq, image); CI #112 success
 (Python 3.11/3.12, postgres, contracts, pkcs11, ui)  
 **Python:** 911 passed, 36 skipped (Windows `.venv`); `ruff check .` clean
@@ -17,7 +17,7 @@ and ran the N2 `trace=shadow` stand soak.
 ## 1. State snapshot
 
 ```text
-branch          docs/sync-2026-12-04 @ 08b96c9, working tree clean, pushed
+branch          docs/sync-2026-12-04 @ 0b82869, working tree clean, pushed
 Formal CI       #87 success (tla, tlaps, coq incl. T3TraceBridge, image) on 0f6a858
 CI              #112 success (Python 3.11/3.12, postgres, contracts, pkcs11, ui)
 TLAPS           9 committed logs, 1588 obligations, 0 failed (unchanged)
@@ -31,6 +31,7 @@ stand           finaction-local-stand is up, trace=shadow (see §5)
 Commits of this session (on top of `5b6c7a7`):
 
 ```text
+0b82869 docs(t3): readiness checklist for trace=enforce [skip ci]
 08b96c9 docs: sync status/index docs after the T3 bridge and soak [skip ci]
 0f6a858 docs(t3): record the bridge, the client-parsing contract and the trace=shadow soak
 96925d5 feat(t3): prove the core-to-trace bridge (C-008 gate position)
@@ -208,6 +209,23 @@ otherwise) and a non-empty `mandate_id` (semantics=enforce requires it at S5).
    core state and the trace gate still passes.
 4. Only then `trace=enforce` (startup will require `core=enforce`; both are read
    at startup, rollback is a flag flip + restart).
+
+Full checklist with acceptance criteria: `docs/T3_ENFORCE_READINESS.md`.
+
+Two things discovered while writing that checklist:
+
+- **Verifier contract gap (blocking for §2).** `--verify-cmd` receives only the
+  23-field record, but S6 signs the canonical body containing
+  `action_id`/`tenant_id`/`agent_id` plus the payload fields. None of those
+  three identifiers is in the record, so a real AIA/HSM verifier cannot rebuild
+  the signed message. `scripts/t3_core_oracle.py` only pins the exit-code
+  contract with a synthetic message over `attestation_hash`. Decide and
+  implement the contract (recommended: pass the exact signed bytes, hash-bound
+  to `attestation_hash`) before wiring the verifier.
+- **Soak coverage.** The current driver produces only ALLOW + settlement; a
+  full cycle needs ASK+approve, DENY, cancel and revoke traces too. `/metrics`
+  has no S8 latency histogram (only counters), and the restart drill needs a
+  slow connector to hit the mid-action window deterministically.
 
 ### Optional / later (unchanged)
 
