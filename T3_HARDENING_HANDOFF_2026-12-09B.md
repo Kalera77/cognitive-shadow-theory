@@ -3,7 +3,8 @@
 **Repo:** `D:\finaction-guard` (WSL `/mnt/d/finaction-guard`)  
 **Branch:** `docs/sync-2026-12-04`  
 **HEAD:** `0f6a858` (pushed)  
-**CI:** Formal #87 (triggered by the push), CI #112 (manual `workflow_dispatch`)
+**CI:** Formal #87 success (tla, tlaps, coq, image); CI #112 success
+(Python 3.11/3.12, postgres, contracts, pkcs11, ui)  
 **Python:** 911 passed, 36 skipped (Windows `.venv`); `ruff check .` clean
 
 This file supersedes `T3_HARDENING_HANDOFF_2026-12-09.md` for "what is next".
@@ -17,13 +18,13 @@ and ran the N2 `trace=shadow` stand soak.
 
 ```text
 branch          docs/sync-2026-12-04 @ 0f6a858, working tree clean, pushed
-Formal CI       #87 (tla, tlaps, coq, image) on 0f6a858
-CI              #112 (manual dispatch) on 0f6a858
+Formal CI       #87 success (tla, tlaps, coq incl. T3TraceBridge, image) on 0f6a858
+CI              #112 success (Python 3.11/3.12, postgres, contracts, pkcs11, ui)
 TLAPS           9 committed logs, 1588 obligations, 0 failed (unchanged)
 TLC             TraceConformance: 2169 generated / 348 distinct, 0 errors
 Coq             T3TraceBridge.v: coqc + coqchk clean, no axioms
 pytest          911 passed / 36 skipped; ruff clean
-push lock       acquired for this push; release after CI
+push lock       released (free)
 stand           finaction-local-stand is up, trace=shadow (see §5)
 ```
 
