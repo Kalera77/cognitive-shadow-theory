@@ -1,5 +1,9 @@
 # T3 hardening — session handoff (2026-12-09)
 
+> Afternoon session: N1 (core→trace bridge) proved, `trace=shadow` stand soak
+> run, verified-core client bug found/fixed. See
+> `T3_HARDENING_HANDOFF_2026-12-09B.md`.
+
 **Repo:** `D:\finaction-guard` (WSL `/mnt/d/finaction-guard`), branch
 `docs/sync-2026-12-04`, commit `fef1e68` (local, not pushed).
 
