@@ -2,7 +2,7 @@
 
 **Repo:** `D:\finaction-guard` (WSL `/mnt/d/finaction-guard`)  
 **Branch:** `docs/sync-2026-12-04`  
-**HEAD:** `0f6a858` (pushed)  
+**HEAD:** `08b96c9` (pushed; docs sync on top of `0f6a858`)  
 **CI:** Formal #87 success (tla, tlaps, coq, image); CI #112 success
 (Python 3.11/3.12, postgres, contracts, pkcs11, ui)  
 **Python:** 911 passed, 36 skipped (Windows `.venv`); `ruff check .` clean
@@ -17,7 +17,7 @@ and ran the N2 `trace=shadow` stand soak.
 ## 1. State snapshot
 
 ```text
-branch          docs/sync-2026-12-04 @ 0f6a858, working tree clean, pushed
+branch          docs/sync-2026-12-04 @ 08b96c9, working tree clean, pushed
 Formal CI       #87 success (tla, tlaps, coq incl. T3TraceBridge, image) on 0f6a858
 CI              #112 success (Python 3.11/3.12, postgres, contracts, pkcs11, ui)
 TLAPS           9 committed logs, 1588 obligations, 0 failed (unchanged)
@@ -31,11 +31,20 @@ stand           finaction-local-stand is up, trace=shadow (see §5)
 Commits of this session (on top of `5b6c7a7`):
 
 ```text
+08b96c9 docs: sync status/index docs after the T3 bridge and soak [skip ci]
 0f6a858 docs(t3): record the bridge, the client-parsing contract and the trace=shadow soak
 96925d5 feat(t3): prove the core-to-trace bridge (C-008 gate position)
 08f12a4 fix(tests): satisfy core=enforce in the trace gate tests
 9449469 fix(t3): keep empty trailing state fields in the verified-core client
 ```
+
+Docs sync (`08b96c9`, no CI by design): `IMPLEMENTATION_STATUS` (was 05.12
+and, by its own rule, would have read the whole T3 cluster as "planned") gained
+the T3 rows and current checks; `PHASE_STATUS` trace-refinement row refreshed;
+`FORMAL_VERIFICATION` §9 documents C-008 + the bridge, and its artifact table
+lists the modules; `FORMAL_EVIDENCE_BUNDLE` has a 2026-12-09 addendum (the
+committed index is the 07.12 snapshot). `REMAINING_WORK_PLAN` is left alone —
+it is explicitly marked a historical plan.
 
 ---
 
