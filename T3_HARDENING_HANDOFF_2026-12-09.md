@@ -9,6 +9,24 @@
 This document replaces `T3_HARDENING_HANDOFF_2026-12-08.md` for the "what is
 next" part. Read §1–§3 first, then §7 for the plan.
 
+> **Update, 2026-12-09 (later): the branch was merged and the two open items of
+> §7 moved on.** `docs/sync-2026-12-04` is merged into `main` (PR #74,
+> `66e420e`); the local branch is stale, work from `main`. The core→trace
+> bridge of §7 N1 is **proved** (`96925d5`, `formal/t3/T3TraceBridge.v`,
+> C-008 evidence updated), the stand soak ran 60/60 with `trace_rejected=0`
+> (`0f6a858`), and the client parsing bug (empty trailing state fields) is
+> fixed (`9449469`). The **verifier contract (variant A)** from
+> `docs/T3_ENFORCE_READINESS.md` §2.1 is implemented in **PR #75**
+> (`feat/t3-verifier-body`, `3057ef3`): `core_check --verify-body` passes the
+> exact S6 signed bytes as `CMD RECORD_PATH < BODY>`, with a reference adapter
+> and a 7/7 drill. Local gate: `make ci` green, 929 passed / 39 skipped, ruff
+> clean. Remaining before `trace=enforce`: long soak over a mixed traffic
+> profile, restart drill, real AIA/HSM adapter wired to
+> `FINACTION_T3_CORE_VERIFIER_COMMAND`. CI note: the self-hosted runner is
+> serialised (dependabot branch runs queue ahead of main/PR runs); the hosted
+> `Security` job cannot start because of the GitHub billing limit, so the local
+> gate and `act` are the source of truth.
+
 ---
 
 ## 1. State snapshot
