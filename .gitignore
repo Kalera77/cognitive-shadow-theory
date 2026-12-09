@@ -12,3 +12,15 @@ ru/EMPIRICAL/SDT_ENT/results/
 # local caches
 __pycache__/
 .pytest_cache/
+# T3 hardening scratch workspace: keep the scripts, ignore build artefacts,
+# proof caches, pytest logs and staged Coq copies.
+t3work/*
+!t3work/*.sh
+!t3work/*.py
+!t3work/*.ps1
+
+# runtime audit logs from local runs
+logs/
+
+# stray empty file created by tooling at the repo root
+/pyproject.toml
